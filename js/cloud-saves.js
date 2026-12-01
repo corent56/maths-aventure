@@ -1,148 +1,187 @@
 /* =====================================================================
-   SAUVEGARDES PARTAGÉES SUR GITHUB (tablette + ordinateurs), protégées par le mot de passe de la famille
-   - Les parties sont rangées dans un dépôt GitHub PRIVÉ (dossier sauvegardes/, un fichier par joueur),
-     distinct du dépôt public du jeu : les prénoms et photos des enfants ne sont jamais publics.
-   - La clé d'accès à ce dépôt (jeton GitHub « fine-grained », limité à ce seul dépôt) est rangée CHIFFRÉE
-     dans js/cloud-config.js (créé avec tools/mot-de-passe.html). Seul le mot de passe de la famille
-     l'ouvre (PBKDF2 + AES-GCM, dans le navigateur). Sur chaque appareil, on tape le mot de passe une fois.
-   - Le joueur le plus récent gagne (champ updated), comme pour le dossier « sauvegardes » du PC.
+   SAUVEGARDES PARTAGÉES (tablette + ordinateurs), CHIFFRÉES, dans le dépôt public du jeu
+   - Les parties sont écrites sur la branche « parties » du dépôt GitHub du jeu (js/cloud-config.js),
+     pas sur « main » : le site n'est pas reconstruit à chaque sauvegarde.
+   - Tout y est CHIFFRÉ avec le mot de passe de la famille (PBKDF2 600 000 tours → clé AES-GCM 256) :
+       cle.json        la clé d'accès GitHub (jeton) chiffrée + le sel du mot de passe
+       parties/<x>.json une partie chiffrée par joueur ; <x> = empreinte du joueur (aucun prénom visible)
+     Sans le mot de passe, on ne voit que du charabia.
+   - Mise en place une fois, depuis le jeu (écran de connexion › « Partager les parties ») : coller un jeton
+     GitHub et choisir le mot de passe. Ensuite chaque appareil demande seulement le mot de passe, une fois.
+   - Le joueur le plus récent gagne (champ updated), sauf la partie qu'un enfant joue sur l'appareil.
    - Sans Internet, le jeu continue normalement ; l'envoi se refait plus tard.
    Utilisé par js/players.js.
    ===================================================================== */
 window.CloudSaves = (function () {
-  const LOCK = window.CLOUD_SAVES || null;      // { repo, iter, salt, iv, data } (js/cloud-config.js)
-  const CFG_KEY = "maths-aventure:cloud";       // { repo, token } une fois déverrouillé sur cet appareil
-  const SYNC_KEY = "maths-aventure:cloud-sync"; // { id: { sha, up } } : dernier état connu de chaque fichier distant
-  const DIR = "sauvegardes";
+  const CONF = window.CLOUD_SAVES || null;       // { repo: "compte/depot", branch: "parties" }
+  const CFG_KEY = "maths-aventure:cloud2";       // { lockId, token, key } une fois déverrouillé sur cet appareil
+  const LOCK_KEY = "maths-aventure:cloud-lock";  // copie de cle.json (pour démarrer sans Internet)
+  const SYNC_KEY = "maths-aventure:cloud-sync2"; // { fichier: { sha, up, id } } dernier état connu de GitHub
   const API = "https://api.github.com";
-  const DELAY = 20000;                          // regroupe les envois pendant le jeu (20 s)
+  const DIR = "parties";
+  const ITER = 600000;
+  const DELAY = 20000;                           // regroupe les envois pendant le jeu (20 s)
 
   const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  let cfg = lsGet(CFG_KEY);
-  // nouvelle clé publiée (autre dépôt) : on redemande le mot de passe
-  if (cfg && LOCK && cfg.repo !== LOCK.repo) { cfg = null; try { localStorage.removeItem(CFG_KEY); } catch (e) {} }
-  let sync = lsGet(SYNC_KEY) || {};
-  let state = "off";        // off | ok | error | offline
-  let lastOk = null, lastErr = "";
+  const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+  try { localStorage.removeItem("maths-aventure:cloud"); localStorage.removeItem("maths-aventure:cloud-sync"); } catch (e) {} // ancienne version
 
-  const configured = () => !!(cfg && cfg.repo && cfg.token);
-  const locked = () => !!LOCK && !configured();
+  let lock = lsGet(LOCK_KEY);   // { salt, iv, data, iter }
+  let cfg = lsGet(CFG_KEY);
+  let sync = lsGet(SYNC_KEY) || {};
+  let aes = null;               // CryptoKey en mémoire
+  let state = "off", lastOk = null, lastErr = "", lockKnown = false;
+
   const b64 = (u8) => { let t = ""; for (let i = 0; i < u8.length; i += 0x8000) t += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(t); };
   const unb64 = (s) => { const t = atob(String(s).replace(/\s/g, "")), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b; };
-  const enc = (s) => b64(new TextEncoder().encode(s));
-  const dec = (s) => new TextDecoder().decode(unb64(s));
-  const saveSync = () => lsSet(SYNC_KEY, sync);
+  const utf8 = (s) => new TextEncoder().encode(s);
+  const unutf8 = (b) => new TextDecoder().decode(b);
+  const hex = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
 
-  /* ---------- mot de passe ---------- */
-  async function keyFrom(password, salt, iter) {
-    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
-    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  const available = () => !!(CONF && CONF.repo && window.crypto && crypto.subtle);
+  const configured = () => !!(available() && lock && cfg && cfg.lockId === lock.data && cfg.token && cfg.key);
+  const locked = () => !!(available() && lock && !configured());
+  const canSetup = () => !!(available() && lockKnown && !lock);
+
+  /* ---------- chiffrement ---------- */
+  async function derive(password, salt, iter) {
+    const base = await crypto.subtle.importKey("raw", utf8(password), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, 256));
   }
-  // Chiffre le jeton (utilisé par tools/mot-de-passe.html)
-  async function seal(repo, token, password, iter) {
-    iter = iter || 600000;
-    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-    const key = await keyFrom(password, salt, iter);
-    const data = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(token)));
-    return { repo, iter, salt: b64(salt), iv: b64(iv), data: b64(data) };
+  const importAes = (raw) => crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+  async function key() { if (!aes && cfg && cfg.key) aes = await importAes(unb64(cfg.key)); return aes; }
+  async function seal(k, text) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    return { iv: b64(iv), data: b64(new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, utf8(text)))) };
   }
-  // Ouvre la clé avec le mot de passe ; marche aussi sans Internet. true si le mot de passe est bon.
-  async function unlock(password) {
-    if (!LOCK || !window.crypto || !crypto.subtle) return false;
-    try {
-      const key = await keyFrom(String(password || ""), unb64(LOCK.salt), LOCK.iter || 600000);
-      const token = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(LOCK.iv) }, key, unb64(LOCK.data)));
-      cfg = { repo: LOCK.repo, token }; lsSet(CFG_KEY, cfg);
-      return true;
-    } catch (e) { return false; }
-  }
-  function forget() { cfg = null; sync = {}; try { localStorage.removeItem(CFG_KEY); localStorage.removeItem(SYNC_KEY); } catch (e) {} state = "off"; }
+  async function open(k, box) { return unutf8(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(box.iv) }, k, unb64(box.data))); }
+  // nom de fichier d'un joueur : empreinte (clé + id), le prénom n'apparaît pas
+  async function fileOf(id) { return hex(await crypto.subtle.digest("SHA-256", utf8(cfg.key + ":" + id))).slice(0, 24) + ".json"; }
 
   /* ---------- GitHub ---------- */
-  async function gh(method, path, body, conf) {
-    const c = conf || cfg;
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+  async function gh(method, path, body, token) {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
     try {
-      const r = await fetch(API + path, {
-        method, cache: "no-store", signal: ctl.signal,
-        headers: Object.assign({ Authorization: "Bearer " + c.token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, body ? { "Content-Type": "application/json" } : {}),
-        body: body ? JSON.stringify(body) : undefined
-      });
+      const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+      const tok = token === undefined ? cfg && cfg.token : token;
+      if (tok) headers.Authorization = "Bearer " + tok;
+      if (body) headers["Content-Type"] = "application/json";
+      const r = await fetch(API + path, { method, cache: "no-store", signal: ctl.signal, headers, body: body ? JSON.stringify(body) : undefined });
       const data = r.status === 204 ? null : await r.json().catch(() => null);
       return { status: r.status, data };
     } finally { clearTimeout(t); }
   }
-  const filePath = (id) => "/repos/" + cfg.repo + "/contents/" + DIR + "/" + encodeURIComponent(id) + ".json";
-  const valid = (p) => p && p.id && p.name && typeof p.state === "object";
+  const contents = (p) => "/repos/" + CONF.repo + "/contents/" + p;
+  const ref = () => "?ref=" + encodeURIComponent(CONF.branch || "parties");
   function fail(e, status) {
     state = (typeof navigator !== "undefined" && !navigator.onLine) || (e && e.name === "AbortError") || !status ? "offline" : "error";
-    lastErr = status === 401 ? "clé refusée (jeton expiré ?)" : status === 403 ? "accès refusé" : status === 404 ? "dépôt introuvable" : status ? "erreur GitHub " + status : "pas de connexion";
+    lastErr = status === 401 ? "clé d'accès refusée (expirée ?)" : status === 403 ? "accès refusé" : status === 404 ? "dépôt introuvable" : status ? "erreur GitHub " + status : "pas de connexion";
   }
   const okNow = () => { state = "ok"; lastOk = new Date(); lastErr = ""; };
 
-  /* Vérifie un dépôt + jeton (tools/mot-de-passe.html). Le dépôt doit être PRIVÉ et le jeton pouvoir écrire. */
-  async function test(repo, token) {
-    repo = String(repo || "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/, "").replace(/\/+$/, "");
-    token = String(token || "").trim();
-    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return { ok: false, msg: "Écris le dépôt sous la forme compte/nom-du-depot." };
-    if (!token) return { ok: false, msg: "Colle le jeton GitHub." };
-    let r;
-    try { r = await gh("GET", "/repos/" + repo, null, { repo, token }); } catch (e) { return { ok: false, msg: "Pas de connexion à GitHub." }; }
-    if (r.status === 401) return { ok: false, msg: "Jeton refusé : vérifie-le (ou il a expiré)." };
-    if (r.status === 404 || r.status === 403) return { ok: false, msg: "Dépôt introuvable avec ce jeton : vérifie le nom, et que le jeton donne accès à ce dépôt." };
-    if (r.status !== 200 || !r.data) return { ok: false, msg: "Réponse inattendue de GitHub (" + r.status + ")." };
-    if (!r.data.private) return { ok: false, msg: "Ce dépôt est PUBLIC : tout le monde pourrait voir les parties des enfants. Utilise un dépôt privé." };
-    if (r.data.permissions && !r.data.permissions.push) return { ok: false, msg: "Ce jeton peut lire mais pas écrire : donne-lui le droit « Contents : Read and write »." };
-    return { ok: true, repo, token };
+  /* Lit cle.json (sans jeton : le dépôt est public). Sans Internet : la copie de l'appareil. */
+  async function init() {
+    if (!available()) return;
+    try {
+      const r = await gh("GET", contents("cle.json") + ref(), null, null); // dépôt public : sans jeton
+      if (r.status === 200 && r.data && r.data.content) { lock = JSON.parse(unutf8(unb64(r.data.content))); lock.sha = r.data.sha; lsSet(LOCK_KEY, lock); lockKnown = true; }
+      else if (r.status === 404) { lock = null; lsDel(LOCK_KEY); lockKnown = true; }
+    } catch (e) { /* hors ligne : on garde la copie */ }
+    if (cfg && lock && cfg.lockId !== lock.data) { cfg = null; aes = null; lsDel(CFG_KEY); sync = {}; lsDel(SYNC_KEY); } // mot de passe changé
   }
 
-  /* Lit le dossier distant. Renvoie { players: joueurs dont le fichier a changé depuis la dernière
-     lecture, ids: tous les joueurs présents }, ou null si GitHub est injoignable. */
+  /* Mot de passe sur cet appareil. true si c'est le bon (vérifié en déchiffrant, marche sans Internet). */
+  async function unlock(password) {
+    if (!lock) return false;
+    try {
+      const raw = await derive(String(password || ""), unb64(lock.salt), lock.iter || ITER);
+      const k = await importAes(raw);
+      const token = await open(k, lock);
+      cfg = { lockId: lock.data, token, key: b64(raw) }; aes = k; lsSet(CFG_KEY, cfg);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* Mise en place (une fois) : vérifie le jeton, chiffre-le avec le mot de passe, écrit cle.json. */
+  async function setup(token, password) {
+    token = String(token || "").trim();
+    if (!token) return { ok: false, msg: "Colle la clé d'accès GitHub." };
+    if (String(password || "").length < 10) return { ok: false, msg: "Mot de passe trop court : 10 caractères minimum (une petite phrase, c'est très bien)." };
+    let r;
+    try { r = await gh("GET", "/repos/" + CONF.repo, null, token); } catch (e) { return { ok: false, msg: "Pas de connexion à GitHub." }; }
+    if (r.status === 401) return { ok: false, msg: "Clé refusée par GitHub : vérifie que tu l'as bien copiée en entier." };
+    if (r.status !== 200 || !r.data) return { ok: false, msg: "Cette clé ne donne pas accès au dépôt " + CONF.repo + " (choisis-le dans « Repository access »)." };
+    if (r.data.permissions && !r.data.permissions.push) return { ok: false, msg: "Cette clé ne peut pas écrire : mets « Contents » sur « Read and write »." };
+    let b;
+    try { b = await gh("GET", "/repos/" + CONF.repo + "/branches/" + encodeURIComponent(CONF.branch || "parties"), null, token); } catch (e) { return { ok: false, msg: "Pas de connexion à GitHub." }; }
+    if (b.status !== 200) return { ok: false, msg: "La branche « " + (CONF.branch || "parties") + " » n'existe pas dans le dépôt." };
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const raw = await derive(String(password), salt, ITER), k = await importAes(raw);
+    const box = await seal(k, token);
+    const newLock = { v: 1, iter: ITER, salt: b64(salt), iv: box.iv, data: box.data };
+    const old = await gh("GET", contents("cle.json") + ref(), null, token).catch(() => ({ status: 0 }));
+    const body = { message: "Cle des sauvegardes", branch: CONF.branch || "parties", content: b64(utf8(JSON.stringify(newLock, null, 2))) };
+    if (old.status === 200 && old.data) body.sha = old.data.sha;
+    const w = await gh("PUT", contents("cle.json"), body, token).catch(() => ({ status: 0 }));
+    if (w.status !== 200 && w.status !== 201) return { ok: false, msg: w.status === 403 ? "Cette clé ne peut pas écrire : mets « Contents » sur « Read and write »." : "GitHub n'a pas accepté l'écriture (" + w.status + ")." };
+    lock = newLock; lock.sha = w.data && w.data.content && w.data.content.sha; lsSet(LOCK_KEY, lock); lockKnown = true;
+    cfg = { lockId: lock.data, token, key: b64(raw) }; aes = k; lsSet(CFG_KEY, cfg);
+    sync = {}; lsSet(SYNC_KEY, sync);
+    okNow();
+    return { ok: true };
+  }
+  function forget() { cfg = null; aes = null; sync = {}; lsDel(CFG_KEY); lsDel(SYNC_KEY); state = "off"; }
+
+  /* ---------- parties ---------- */
+  const valid = (p) => p && p.id && p.name && typeof p.state === "object";
+  const saveSync = () => lsSet(SYNC_KEY, sync);
+
+  /* Lit les parties sur GitHub. Renvoie { players: joueurs dont le fichier a changé, ids: tous les joueurs
+     connus sur GitHub }, ou null si GitHub est injoignable. */
   async function pull() {
     if (!configured()) return null;
     let r;
-    try { r = await gh("GET", "/repos/" + cfg.repo + "/contents/" + DIR); } catch (e) { fail(e, 0); return null; }
+    try { r = await gh("GET", contents(DIR) + ref()); } catch (e) { fail(e, 0); return null; }
     if (r.status === 404) { okNow(); return { players: [], ids: [] }; } // dossier pas encore créé
     if (r.status !== 200 || !Array.isArray(r.data)) { fail(null, r.status); return null; }
     const files = r.data.filter((f) => f.type === "file" && /\.json$/.test(f.name));
-    const players = [];
+    const k = await key(), players = [], present = new Set(files.map((f) => f.name));
     for (const f of files) {
-      const id = f.name.replace(/\.json$/, "");
-      if (sync[id] && sync[id].sha === f.sha) continue;
+      if (sync[f.name] && sync[f.name].sha === f.sha) continue;
       try {
-        const g = await gh("GET", filePath(id));
+        const g = await gh("GET", contents(DIR + "/" + f.name) + ref());
         if (g.status !== 200 || !g.data || !g.data.content) continue;
-        const p = JSON.parse(dec(g.data.content));
-        if (valid(p)) { players.push(p); sync[id] = { sha: g.data.sha, up: p.updated || 0 }; }
-      } catch (e) { /* fichier illisible : ignoré */ }
+        const p = JSON.parse(await open(k, JSON.parse(unutf8(unb64(g.data.content)))));
+        if (valid(p)) { players.push(p); sync[f.name] = { sha: g.data.sha, up: p.updated || 0, id: p.id }; }
+      } catch (e) { /* fichier illisible (autre mot de passe ?) : ignoré */ }
     }
+    for (const n of Object.keys(sync)) if (!present.has(n)) delete sync[n];
     saveSync(); okNow();
-    return { players, ids: files.map((f) => f.name.replace(/\.json$/, "")) };
+    return { players, ids: Object.values(sync).map((s) => s.id) };
   }
-  // Date (updated) de la version de ce joueur qu'on sait être sur GitHub
-  const syncedUp = (id) => (sync[id] ? sync[id].up : -1);
+  async function syncedUp(id) { if (!configured()) return -1; const s = sync[await fileOf(id)]; return s ? s.up : -1; }
 
-  /* Écrit un joueur. Si le fichier a changé ailleurs entre-temps, on relit : le plus récent gagne.
-     Renvoie le joueur distant s'il est plus récent (à reprendre localement), sinon null. */
+  /* Écrit un joueur (chiffré). Conflit (joué ailleurs entre-temps) : on relit ; le plus récent gagne,
+     sauf si l'enfant joue en ce moment avec ce joueur ici. Renvoie le joueur distant à reprendre, sinon null. */
   async function push(p) {
     if (!configured() || !valid(p)) return null;
+    const name = await fileOf(p.id), k = await key();
     for (let attempt = 0; attempt < 3; attempt++) {
+      const box = await seal(k, JSON.stringify(p));
+      const body = { message: "Sauvegarde " + new Date().toISOString().slice(0, 16).replace("T", " "), branch: CONF.branch || "parties", content: b64(utf8(JSON.stringify(box))) };
+      if (sync[name]) body.sha = sync[name].sha;
       let r;
-      const body = { message: "Partie de " + p.name + " (" + new Date().toISOString().slice(0, 16).replace("T", " ") + ")", content: enc(JSON.stringify(p, null, 2)) };
-      if (sync[p.id]) body.sha = sync[p.id].sha;
-      try { r = await gh("PUT", filePath(p.id), body); } catch (e) { fail(e, 0); return null; }
-      if (r.status === 200 || r.status === 201) { sync[p.id] = { sha: r.data && r.data.content && r.data.content.sha, up: p.updated || 0 }; saveSync(); okNow(); return null; }
-      if (r.status === 409 || r.status === 422 || (r.status === 404 && sync[p.id])) {
-        // empreinte périmée (partie jouée sur un autre appareil) : on relit le fichier distant
+      try { r = await gh("PUT", contents(DIR + "/" + name), body); } catch (e) { fail(e, 0); return null; }
+      if (r.status === 200 || r.status === 201) { sync[name] = { sha: r.data && r.data.content && r.data.content.sha, up: p.updated || 0, id: p.id }; saveSync(); okNow(); return null; }
+      if (r.status === 409 || r.status === 422) {
         let g;
-        try { g = await gh("GET", filePath(p.id)); } catch (e) { fail(e, 0); return null; }
-        if (g.status === 404) { delete sync[p.id]; continue; }
+        try { g = await gh("GET", contents(DIR + "/" + name) + ref()); } catch (e) { fail(e, 0); return null; }
+        if (g.status === 404) { delete sync[name]; continue; }
         if (g.status !== 200 || !g.data) { fail(null, g.status); return null; }
         let remote = null;
-        try { remote = JSON.parse(dec(g.data.content)); } catch (e) {}
-        sync[p.id] = { sha: g.data.sha, up: (remote && remote.updated) || 0 }; saveSync();
-        // l'enfant joue en ce moment avec ce joueur sur cet appareil : sa partie en cours gagne
+        try { remote = JSON.parse(await open(k, JSON.parse(unutf8(unb64(g.data.content))))); } catch (e) {}
+        sync[name] = { sha: g.data.sha, up: (remote && remote.updated) || 0, id: p.id }; saveSync();
         const playingHere = window.Players && window.Players.isPlaying && window.Players.isPlaying(p.id);
         if (valid(remote) && (remote.updated || 0) > (p.updated || 0) && !playingHere) { okNow(); return remote; }
         continue;
@@ -183,12 +222,19 @@ window.CloudSaves = (function () {
   function status() {
     if (!configured()) return "";
     const t = lastOk ? lastOk.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
-    if (state === "ok") return "☁️ Partagé sur GitHub" + (t ? " (" + t + ")" : "");
-    if (state === "offline") return "☁️ Hors ligne : envoi sur GitHub dès le retour d'Internet";
-    if (state === "error") return "☁️ GitHub : " + lastErr;
-    return "☁️ Sauvegardes partagées";
+    if (state === "ok") return "☁️ Partagé en ligne" + (t ? " (" + t + ")" : "");
+    if (state === "offline") return "☁️ Hors ligne : envoi dès le retour d'Internet";
+    if (state === "error") return "☁️ Partage : " + lastErr;
+    return "☁️ Parties partagées";
+  }
+  // lien qui pré-remplit la création de la clé d'accès sur GitHub
+  function tokenLink() {
+    const owner = CONF ? CONF.repo.split("/")[0] : "";
+    return "https://github.com/settings/personal-access-tokens/new?name=" + encodeURIComponent("Maths Aventure - sauvegardes") +
+      "&description=" + encodeURIComponent("Sauvegardes partagées du jeu Maths Aventure") + "&target_name=" + encodeURIComponent(owner) +
+      "&expires_in=none&contents=write";
   }
 
-  return { configured, locked, unlock, seal, test, forget, pull, push, syncedUp, queue, flush, status,
-    repo: () => cfg && cfg.repo, state: () => state, hasLock: () => !!LOCK };
+  return { available, configured, locked, canSetup, init, unlock, setup, forget, pull, push, syncedUp, queue, flush, status, tokenLink,
+    repo: () => CONF && CONF.repo, state: () => state };
 })();

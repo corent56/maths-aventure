@@ -193,6 +193,7 @@ window.Players = (function () {
   }
   // Sauvegardes partagées : mot de passe de la famille (une fois par appareil), puis lecture de GitHub.
   async function start() {
+    if (Cloud) await Cloud.init();
     if (Cloud && Cloud.locked()) return showUnlock();
     await cloudSync();
     showLogin();
@@ -213,7 +214,7 @@ window.Players = (function () {
       }
       // parties plus récentes ici (ou absentes de GitHub) : on les envoie
       for (const p of allCached()) {
-        if (!r.ids.includes(p.id) || (p.updated || 0) > Cloud.syncedUp(p.id)) {
+        if (!r.ids.includes(p.id) || (p.updated || 0) > (await Cloud.syncedUp(p.id))) {
           const newer = await Cloud.push(p);
           if (newer) adoptRemote(newer);
         }
@@ -239,6 +240,33 @@ window.Players = (function () {
       '<p class="pl-hint">À taper une seule fois sur cet appareil. Les parties de toute la famille sont ensuite partagées entre la tablette et les ordinateurs.</p>' +
       "</form></div>";
     const i = $("#pl-pass"); if (i) i.focus();
+  }
+  // Mise en place du partage (une fois, par un parent) : clé d'accès GitHub + mot de passe de la famille.
+  function showSetup(msg) {
+    app.innerHTML = '<div class="screen login unlock setup">' +
+      '<header class="bar"><button class="btn-round" data-pl="back" aria-label="Retour">⬅️</button><div class="title">☁️ Partager les parties</div><span></span></header>' +
+      '<form class="pl-form pl-unlock pl-setup" data-pl-form="setup" autocomplete="off">' +
+      '<p class="pl-hint">Pour les parents, une seule fois. Les parties de la famille seront gardées en ligne, <b>chiffrées</b> avec votre mot de passe, et suivront sur la tablette et les ordinateurs.</p>' +
+      '<ol class="pl-steps"><li><a href="' + esc(Cloud.tokenLink()) + '" target="_blank" rel="noopener"><b>Créer la clé d’accès sur GitHub</b></a> (formulaire déjà rempli). ' +
+      "Dans « Repository access », choisir <b>Only select repositories</b> › <b>" + esc(Cloud.repo().split("/")[1]) + "</b>, vérifier « Contents : Read and write », puis <b>Generate token</b> et copier la clé.</li>" +
+      "<li>La coller ici :</li></ol>" +
+      '<input id="pl-token" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Clé d’accès GitHub">' +
+      '<p class="pl-hint">Puis choisir le <b>mot de passe de la famille</b> (10 caractères minimum, une petite phrase c’est très bien) :</p>' +
+      '<input id="pl-p1" type="password" autocomplete="new-password" placeholder="Mot de passe" aria-label="Mot de passe">' +
+      '<input id="pl-p2" type="password" autocomplete="new-password" placeholder="Encore une fois" aria-label="Mot de passe, encore une fois">' +
+      (msg ? '<p class="pl-msg">' + esc(msg) + "</p>" : "") +
+      '<button class="pl-btn" type="submit">Partager les parties</button>' +
+      "</form></div>";
+  }
+  async function trySetup() {
+    const tok = $("#pl-token").value, p1 = $("#pl-p1").value, p2 = $("#pl-p2").value, btn = app.querySelector(".pl-setup .pl-btn");
+    if (p1 !== p2) return showSetup("Les deux mots de passe ne sont pas pareils.");
+    if (btn) { btn.disabled = true; btn.textContent = "Mise en place…"; }
+    const r = await Cloud.setup(tok, p1);
+    if (!r.ok) return showSetup(r.msg);
+    app.innerHTML = '<div class="screen login"><h1 class="logo">☁️ ' + esc(CFG.texts.appTitle) + '</h1><p class="sub">J’envoie les parties de la famille…</p></div>';
+    await cloudSync();
+    showLogin("C’est prêt ! Sur la tablette et les autres ordinateurs, le jeu demandera ce mot de passe une seule fois.");
   }
   async function tryUnlock() {
     const i = $("#pl-pass"), btn = app.querySelector(".pl-unlock .pl-btn");
@@ -492,7 +520,8 @@ window.Players = (function () {
         "<small>" + (p.classe ? "🎒 " + classLabel(p.classe) + " · " : "") + "🪙 " + ((p.state && p.state.coins) || 0) + " · ⭐ " + stars(p.state) + (p.code ? " · 🔒" : "") + "</small></button>").join("") +
       '<button class="pl-card new" data-pl="new"><span class="pl-avatar">➕</span><b>Nouveau joueur</b><small>Crée ton profil</small></button>' +
       "</div>" + folderBar() +
-      '<div class="pl-tools"><label class="pl-link">⬆️ Charger un fichier de sauvegarde<input type="file" accept=".json,application/json" data-pl="import" hidden></label></div>' +
+      '<div class="pl-tools"><label class="pl-link">⬆️ Charger un fichier de sauvegarde<input type="file" accept=".json,application/json" data-pl="import" hidden></label>' +
+      (Cloud && Cloud.canSetup() ? '<button class="pl-link" data-pl="cloud-setup">☁️ Partager les parties entre la tablette et les ordinateurs</button>' : "") + "</div>" +
       "</div>";
   }
 
@@ -569,6 +598,7 @@ window.Players = (function () {
     const act = b.dataset.pl, v = b.dataset.v;
     if (act === "login") return login(b.dataset.id, true);
     if (act === "new") return showCreate();
+    if (act === "cloud-setup") return showSetup();
     if (act === "back") { closeCamera(); return showLogin(); }
     if (act === "folder") return connectFolder().then(() => showLogin());
     if (act === "grant") return permission(true).then(async (st) => { dirState = st; if (st === "granted") await syncFromFolder(); showLogin(); });
@@ -602,6 +632,7 @@ window.Players = (function () {
   });
   app.addEventListener("submit", (e) => {
     if (e.target.matches('[data-pl-form="unlock"]')) { e.preventDefault(); tryUnlock(); }
+    if (e.target.matches('[data-pl-form="setup"]')) { e.preventDefault(); trySetup(); }
   });
   app.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "pl-name") create(); });
 

@@ -443,25 +443,26 @@ Le jeu est publié sur GitHub Pages et s'installe sur la tablette comme une appl
 - **Installer** : sur la tablette, ouvrir l'adresse du jeu dans **Chrome**, puis menu ⋮ › **Ajouter à l'écran
   d'accueil** (ou « Installer l'application »). Le jeu a son icône, s'ouvre en plein écran et **marche sans
   Internet** après la première ouverture : tout le jeu (≈ 17 Mo) est gardé dans la tablette (`sw.js`).
-- **Sauvegardes partagées (tablette + ordinateurs)** : les parties de la famille sont rangées dans un
-  **second dépôt GitHub, privé** (`sauvegardes/<prénom>.json`), jamais dans le dépôt public du jeu.
-  Le jeu y accède avec une clé GitHub rangée **chiffrée** dans `js/cloud-config.js` : seul le **mot de passe
-  de la famille** l'ouvre (PBKDF2 600 000 tours + AES-GCM, dans le navigateur). Chaque appareil demande le mot
-  de passe **une fois**, puis lit GitHub à l'ouverture et à chaque connexion d'un joueur, et envoie la partie
-  pendant le jeu (toutes les 20 s au plus, et dès que l'appli est fermée). Sans Internet, on joue normalement :
-  l'envoi se fait au retour de la connexion. Deux appareils en même temps : la partie la plus récente gagne,
-  sauf celle qu'un enfant est en train de jouer sur l'appareil.
-  Mise en place (une fois) :
-  1. Créer sur github.com un dépôt **privé** vide (par exemple `maths-aventure-sauvegardes`).
-  2. Ouvrir `tools/mot-de-passe.html` (double-clic) et suivre les étapes : jeton GitHub *fine-grained* limité à
-     ce dépôt (droit **Contents : Read and write**), mot de passe de la famille (10 caractères minimum).
-  3. Remplacer `js/cloud-config.js` par le fichier donné, puis publier (`tools\publier.ps1`).
-  4. Sur le PC, lancer « Lancer Maths Aventure » et taper le mot de passe : les parties du dossier
-     `sauvegardes/` partent dans le dépôt privé. Sur la tablette, taper le mot de passe : elles apparaissent.
-  Le jeton n'est utile qu'avec ce dépôt privé ; s'il fuit ou qu'un appareil est perdu, le supprimer sur GitHub
-  et refaire l'étape 2 (nouveau jeton, éventuellement nouveau mot de passe). `js/cloud-config.js` à `null` :
-  chaque appareil garde ses parties (et **⬇️ Ma sauvegarde** / « Charger un fichier » pour les déplacer).
-  Le dossier `sauvegardes/` du PC n'est jamais publié dans le dépôt du jeu (`.gitignore`).
+- **Sauvegardes partagées (tablette + ordinateurs)**, chiffrées, dans le dépôt public du jeu : branche
+  **`parties`** (pas `main` : le site n'est pas reconstruit à chaque sauvegarde). Tout y est **chiffré** avec le
+  **mot de passe de la famille** (PBKDF2 600 000 tours → AES-GCM 256, dans le navigateur) :
+  `cle.json` = la clé d'accès GitHub chiffrée ; `parties/<empreinte>.json` = une partie chiffrée par joueur
+  (aucun prénom visible, messages de commit neutres). Réglage : `js/cloud-config.js` (dépôt + branche).
+  Chaque appareil demande le mot de passe **une fois**, lit les parties à l'ouverture et à chaque connexion d'un
+  joueur, et envoie la partie pendant le jeu (toutes les 20 s au plus, et dès que l'appli est fermée).
+  Sans Internet, on joue normalement : l'envoi se fait au retour de la connexion. Deux appareils en même temps :
+  la partie la plus récente gagne, sauf celle qu'un enfant est en train de jouer sur l'appareil.
+  **Mise en place (une fois, sur le PC)** : lancer « Lancer Maths Aventure » (pour que les parties du dossier
+  `sauvegardes/` soient chargées), puis sur l'écran des joueurs **☁️ Partager les parties…** : le lien ouvre
+  la création de la clé d'accès GitHub (choisir *Only select repositories* › `maths-aventure`, droit
+  **Contents : Read and write**), la coller, choisir le mot de passe (10 caractères minimum). Les parties
+  partent aussitôt ; sur la tablette, il suffit de taper le mot de passe.
+  **Sécurité** : le mot de passe protège les parties ET la clé d'accès (qui peut écrire dans le dépôt du jeu) :
+  prendre une vraie petite phrase, pas un prénom. Appareil perdu ou mot de passe à changer : supprimer la clé
+  sur github.com (Settings › Developer settings › Fine-grained tokens), effacer `cle.json` de la branche
+  `parties`, et refaire la mise en place (les anciennes parties chiffrées sont alors illisibles : les
+  appareils renvoient les leurs).
+  Le dossier `sauvegardes/` du PC n'est jamais publié (`.gitignore`).
 - **Voix** : les voix « Natural » n'existent que dans Edge sous Windows. Sur Android, le jeu prend les voix
   enregistrées (`media/audio/`) quand il y en a, sinon la voix française de la tablette ; chaque personnage
   garde alors son débit et sa hauteur pour qu'on le reconnaisse. Une astuce s'affiche à l'accueil pour choisir
@@ -500,8 +501,8 @@ media/               sons (audio/, animaux/), icônes de l'appli (icones/)
 manifest.webmanifest appli installable (nom, icône, plein écran)
 sw.js                mode hors ligne du jeu en ligne (liste réécrite par tools/publier.ps1)
 tools/publier.ps1    met à jour la version en ligne (GitHub Pages)
-js/cloud-saves.js    sauvegardes partagées dans un dépôt GitHub privé (mot de passe de la famille)
-js/cloud-config.js   clé chiffrée de ce dépôt (créée par tools/mot-de-passe.html)
+js/cloud-saves.js    sauvegardes partagées chiffrées (branche « parties », mot de passe de la famille)
+js/cloud-config.js   dépôt et branche des sauvegardes partagées
 ```
 
 `config.js` est un fichier JS et non `.json` pour que le jeu fonctionne en `file://`
