@@ -1,3 +1,4 @@
-/* Où ranger les sauvegardes partagées (chiffrées) : dépôt GitHub du jeu, branche « parties ».
+/* Où ranger les sauvegardes partagées (chiffrées) : un petit dépôt GitHub À PART, qui ne contient que les
+   parties. La clé d'accès est limitée à ce dépôt : elle ne peut pas modifier le jeu.
    Voir js/cloud-saves.js. null = pas de partage (chaque appareil garde ses parties). */
-window.CLOUD_SAVES = { repo: "corent56/maths-aventure", branch: "parties" };
+window.CLOUD_SAVES = { repo: "corent56/maths-aventure-parties", branch: "main" };

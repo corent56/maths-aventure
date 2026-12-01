@@ -443,25 +443,24 @@ Le jeu est publié sur GitHub Pages et s'installe sur la tablette comme une appl
 - **Installer** : sur la tablette, ouvrir l'adresse du jeu dans **Chrome**, puis menu ⋮ › **Ajouter à l'écran
   d'accueil** (ou « Installer l'application »). Le jeu a son icône, s'ouvre en plein écran et **marche sans
   Internet** après la première ouverture : tout le jeu (≈ 17 Mo) est gardé dans la tablette (`sw.js`).
-- **Sauvegardes partagées (tablette + ordinateurs)**, chiffrées, dans le dépôt public du jeu : branche
-  **`parties`** (pas `main` : le site n'est pas reconstruit à chaque sauvegarde). Tout y est **chiffré** avec le
-  **mot de passe de la famille** (PBKDF2 600 000 tours → AES-GCM 256, dans le navigateur) :
-  `cle.json` = la clé d'accès GitHub chiffrée ; `parties/<empreinte>.json` = une partie chiffrée par joueur
-  (aucun prénom visible, messages de commit neutres). Réglage : `js/cloud-config.js` (dépôt + branche).
+- **Sauvegardes partagées (tablette + ordinateurs)**, chiffrées, dans un petit dépôt GitHub **à part** :
+  [`corent56/maths-aventure-parties`](https://github.com/corent56/maths-aventure-parties) (réglage :
+  `js/cloud-config.js`). Ce dépôt ne contient que les parties : la clé d'accès est limitée à lui et **ne peut
+  pas modifier le jeu**. Tout y est **chiffré** avec le **mot de passe de la famille** (PBKDF2 600 000 tours →
+  AES-GCM 256, dans le navigateur) : `cle.json` = la clé d'accès chiffrée ; `parties/<empreinte>.json` = une
+  partie chiffrée par joueur (aucun prénom visible, messages de commit neutres).
   Chaque appareil demande le mot de passe **une fois**, lit les parties à l'ouverture et à chaque connexion d'un
   joueur, et envoie la partie pendant le jeu (toutes les 20 s au plus, et dès que l'appli est fermée).
   Sans Internet, on joue normalement : l'envoi se fait au retour de la connexion. Deux appareils en même temps :
   la partie la plus récente gagne, sauf celle qu'un enfant est en train de jouer sur l'appareil.
   **Mise en place (une fois, sur le PC)** : lancer « Lancer Maths Aventure » (pour que les parties du dossier
   `sauvegardes/` soient chargées), puis sur l'écran des joueurs **☁️ Partager les parties…** : le lien ouvre
-  la création de la clé d'accès GitHub (choisir *Only select repositories* › `maths-aventure`, droit
-  **Contents : Read and write**), la coller, choisir le mot de passe (10 caractères minimum). Les parties
+  la création de la clé d'accès GitHub (choisir *Only select repositories* › `maths-aventure-parties`, droit
+  **Contents : Read and write**), la coller, choisir le mot de passe (4 caractères minimum). Les parties
   partent aussitôt ; sur la tablette, il suffit de taper le mot de passe.
-  **Sécurité** : le mot de passe protège les parties ET la clé d'accès (qui peut écrire dans le dépôt du jeu) :
-  prendre une vraie petite phrase, pas un prénom. Appareil perdu ou mot de passe à changer : supprimer la clé
-  sur github.com (Settings › Developer settings › Fine-grained tokens), effacer `cle.json` de la branche
-  `parties`, et refaire la mise en place (les anciennes parties chiffrées sont alors illisibles : les
-  appareils renvoient les leurs).
+  Un mot de passe court se devine facilement : il ne protège que la progression des enfants (pas le jeu).
+  Appareil perdu ou mot de passe à changer : supprimer la clé sur github.com (Settings › Developer settings ›
+  Fine-grained tokens), effacer `cle.json` du dépôt des parties, et refaire la mise en place.
   Le dossier `sauvegardes/` du PC n'est jamais publié (`.gitignore`).
 - **Voix** : les voix « Natural » n'existent que dans Edge sous Windows. Sur Android, le jeu prend les voix
   enregistrées (`media/audio/`) quand il y en a, sinon la voix française de la tablette ; chaque personnage
@@ -501,7 +500,7 @@ media/               sons (audio/, animaux/), icônes de l'appli (icones/)
 manifest.webmanifest appli installable (nom, icône, plein écran)
 sw.js                mode hors ligne du jeu en ligne (liste réécrite par tools/publier.ps1)
 tools/publier.ps1    met à jour la version en ligne (GitHub Pages)
-js/cloud-saves.js    sauvegardes partagées chiffrées (branche « parties », mot de passe de la famille)
+js/cloud-saves.js    sauvegardes partagées chiffrées (dépôt maths-aventure-parties, mot de passe de la famille)
 js/cloud-config.js   dépôt et branche des sauvegardes partagées
 ```
 

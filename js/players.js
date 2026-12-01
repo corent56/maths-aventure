@@ -251,7 +251,7 @@ window.Players = (function () {
       "Dans « Repository access », choisir <b>Only select repositories</b> › <b>" + esc(Cloud.repo().split("/")[1]) + "</b>, vérifier « Contents : Read and write », puis <b>Generate token</b> et copier la clé.</li>" +
       "<li>La coller ici :</li></ol>" +
       '<input id="pl-token" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Clé d’accès GitHub">' +
-      '<p class="pl-hint">Puis choisir le <b>mot de passe de la famille</b> (10 caractères minimum, une petite phrase c’est très bien) :</p>' +
+      '<p class="pl-hint">Puis choisir le <b>mot de passe de la famille</b> (4 caractères minimum) :</p>' +
       '<input id="pl-p1" type="password" autocomplete="new-password" placeholder="Mot de passe" aria-label="Mot de passe">' +
       '<input id="pl-p2" type="password" autocomplete="new-password" placeholder="Encore une fois" aria-label="Mot de passe, encore une fois">' +
       (msg ? '<p class="pl-msg">' + esc(msg) + "</p>" : "") +

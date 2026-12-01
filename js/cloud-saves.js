@@ -1,8 +1,7 @@
 /* =====================================================================
-   SAUVEGARDES PARTAGÉES (tablette + ordinateurs), CHIFFRÉES, dans le dépôt public du jeu
-   - Les parties sont écrites sur la branche « parties » du dépôt GitHub du jeu (js/cloud-config.js),
-     pas sur « main » : le site n'est pas reconstruit à chaque sauvegarde.
-   - Tout y est CHIFFRÉ avec le mot de passe de la famille (PBKDF2 600 000 tours → clé AES-GCM 256) :
+   SAUVEGARDES PARTAGÉES (tablette + ordinateurs), CHIFFRÉES, dans un petit dépôt GitHub À PART
+   - Les parties sont écrites dans le dépôt des parties (js/cloud-config.js), qui ne contient rien d'autre :
+     la clé d'accès est limitée à ce dépôt et ne peut pas modifier le jeu.
        cle.json        la clé d'accès GitHub (jeton) chiffrée + le sel du mot de passe
        parties/<x>.json une partie chiffrée par joueur ; <x> = empreinte du joueur (aucun prénom visible)
      Sans le mot de passe, on ne voit que du charabia.
@@ -13,7 +12,7 @@
    Utilisé par js/players.js.
    ===================================================================== */
 window.CloudSaves = (function () {
-  const CONF = window.CLOUD_SAVES || null;       // { repo: "compte/depot", branch: "parties" }
+  const CONF = window.CLOUD_SAVES || null;       // { repo: "compte/depot-des-parties", branch: "main" }
   const CFG_KEY = "maths-aventure:cloud2";       // { lockId, token, key } une fois déverrouillé sur cet appareil
   const LOCK_KEY = "maths-aventure:cloud-lock";  // copie de cle.json (pour démarrer sans Internet)
   const SYNC_KEY = "maths-aventure:cloud-sync2"; // { fichier: { sha, up, id } } dernier état connu de GitHub
@@ -73,7 +72,7 @@ window.CloudSaves = (function () {
     } finally { clearTimeout(t); }
   }
   const contents = (p) => "/repos/" + CONF.repo + "/contents/" + p;
-  const ref = () => "?ref=" + encodeURIComponent(CONF.branch || "parties");
+  const ref = () => "?ref=" + encodeURIComponent(CONF.branch || "main");
   function fail(e, status) {
     state = (typeof navigator !== "undefined" && !navigator.onLine) || (e && e.name === "AbortError") || !status ? "offline" : "error";
     lastErr = status === 401 ? "clé d'accès refusée (expirée ?)" : status === 403 ? "accès refusé" : status === 404 ? "dépôt introuvable" : status ? "erreur GitHub " + status : "pas de connexion";
@@ -107,21 +106,21 @@ window.CloudSaves = (function () {
   async function setup(token, password) {
     token = String(token || "").trim();
     if (!token) return { ok: false, msg: "Colle la clé d'accès GitHub." };
-    if (String(password || "").length < 10) return { ok: false, msg: "Mot de passe trop court : 10 caractères minimum (une petite phrase, c'est très bien)." };
+    if (String(password || "").length < 4) return { ok: false, msg: "Mot de passe trop court : 4 caractères minimum." };
     let r;
     try { r = await gh("GET", "/repos/" + CONF.repo, null, token); } catch (e) { return { ok: false, msg: "Pas de connexion à GitHub." }; }
     if (r.status === 401) return { ok: false, msg: "Clé refusée par GitHub : vérifie que tu l'as bien copiée en entier." };
     if (r.status !== 200 || !r.data) return { ok: false, msg: "Cette clé ne donne pas accès au dépôt " + CONF.repo + " (choisis-le dans « Repository access »)." };
     if (r.data.permissions && !r.data.permissions.push) return { ok: false, msg: "Cette clé ne peut pas écrire : mets « Contents » sur « Read and write »." };
     let b;
-    try { b = await gh("GET", "/repos/" + CONF.repo + "/branches/" + encodeURIComponent(CONF.branch || "parties"), null, token); } catch (e) { return { ok: false, msg: "Pas de connexion à GitHub." }; }
-    if (b.status !== 200) return { ok: false, msg: "La branche « " + (CONF.branch || "parties") + " » n'existe pas dans le dépôt." };
+    try { b = await gh("GET", "/repos/" + CONF.repo + "/branches/" + encodeURIComponent(CONF.branch || "main"), null, token); } catch (e) { return { ok: false, msg: "Pas de connexion à GitHub." }; }
+    if (b.status !== 200) return { ok: false, msg: "La branche « " + (CONF.branch || "main") + " » n'existe pas dans le dépôt." };
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const raw = await derive(String(password), salt, ITER), k = await importAes(raw);
     const box = await seal(k, token);
     const newLock = { v: 1, iter: ITER, salt: b64(salt), iv: box.iv, data: box.data };
     const old = await gh("GET", contents("cle.json") + ref(), null, token).catch(() => ({ status: 0 }));
-    const body = { message: "Cle des sauvegardes", branch: CONF.branch || "parties", content: b64(utf8(JSON.stringify(newLock, null, 2))) };
+    const body = { message: "Cle des sauvegardes", branch: CONF.branch || "main", content: b64(utf8(JSON.stringify(newLock, null, 2))) };
     if (old.status === 200 && old.data) body.sha = old.data.sha;
     const w = await gh("PUT", contents("cle.json"), body, token).catch(() => ({ status: 0 }));
     if (w.status !== 200 && w.status !== 201) return { ok: false, msg: w.status === 403 ? "Cette clé ne peut pas écrire : mets « Contents » sur « Read and write »." : "GitHub n'a pas accepté l'écriture (" + w.status + ")." };
@@ -169,7 +168,7 @@ window.CloudSaves = (function () {
     const name = await fileOf(p.id), k = await key();
     for (let attempt = 0; attempt < 3; attempt++) {
       const box = await seal(k, JSON.stringify(p));
-      const body = { message: "Sauvegarde " + new Date().toISOString().slice(0, 16).replace("T", " "), branch: CONF.branch || "parties", content: b64(utf8(JSON.stringify(box))) };
+      const body = { message: "Sauvegarde " + new Date().toISOString().slice(0, 16).replace("T", " "), branch: CONF.branch || "main", content: b64(utf8(JSON.stringify(box))) };
       if (sync[name]) body.sha = sync[name].sha;
       let r;
       try { r = await gh("PUT", contents(DIR + "/" + name), body); } catch (e) { fail(e, 0); return null; }
