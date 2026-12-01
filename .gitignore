@@ -1,0 +1,5 @@
+# Les parties des enfants ne partent jamais sur Internet.
+sauvegardes/
+*.log
+Thumbs.db
+desktop.ini

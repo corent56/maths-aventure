@@ -1,0 +1,31 @@
+/* =====================================================================
+   DÉFIS : chronomètre, compte à rebours, cartes de départ et de résultat
+   ===================================================================== */
+.timer-zone { justify-content: center; gap: 12px; }
+.timer-ring { --p: 1; position: relative; width: clamp(130px, 34vw, 230px); aspect-ratio: 1; display: grid; place-items: center; }
+.timer-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.timer-ring .tr-bg { fill: #fff; stroke: #e6ecf5; stroke-width: 10; }
+.timer-ring .tr-fg { fill: none; stroke: #f2a900; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p) * 100); transition: stroke-dashoffset 1s linear, stroke .3s; }
+.timer-ring b { position: relative; font-size: clamp(42px, 11vw, 74px); font-weight: 900; line-height: 1; color: #2d3250; }
+.timer-ring small { position: absolute; bottom: 24%; font-weight: 800; font-size: 13px; color: #6b7390; }
+.timer-ring.hurry .tr-fg { stroke: #ff5c5c; }
+.timer-ring.hurry b { color: #e63950; animation: pulse .5s ease-in-out infinite; }
+.timer-score { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-weight: 800; font-size: 15px; color: #4a5372; }
+.timer-score span { background: rgba(255,255,255,.85); padding: 4px 12px; border-radius: 999px; }
+.timer-score #t-score { font-size: 20px; color: #23784a; }
+
+.timed-card .timed-icon { font-size: 64px; line-height: 1; animation: bob 1.6s ease-in-out infinite; }
+.timed-card p { font-size: 18px; }
+.timed-rules { list-style: none; margin: 0; padding: 10px 14px; border-radius: 18px; background: #fff7dc; text-align: left; font-size: 16px; font-weight: 700; display: flex; flex-direction: column; gap: 6px; }
+
+.countdown { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none; font-size: clamp(90px, 26vw, 190px); font-weight: 900;
+  color: #fff; text-shadow: 0 8px 0 #f2a900, 0 14px 30px rgba(0,0,0,.25); background: rgba(30,40,80,.25); }
+.countdown.pop { animation: countPop .7s cubic-bezier(.2,1.4,.4,1); }
+
+.timed-result .timed-big { font-size: 96px; font-weight: 900; line-height: 1; color: #f2a900; text-shadow: 0 5px 0 #c98a00; animation: jumpIn .9s cubic-bezier(.2,1.5,.4,1) .2s both; }
+.timed-result .new-record { font-weight: 900; color: #b77d00; background: #fff1b8; padding: 6px 12px; border-radius: 999px; align-self: center; animation: pop .5s .6s both; }
+.timed-result .coin-reward { animation-delay: .5s; }
+
+@keyframes countPop { 0% { transform: scale(.3); opacity: 0; } 50% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+/* le compagnon de route se place sous les compteurs, sans les cacher */
+.timer-zone .buddy { position: relative; left: auto; bottom: auto; width: clamp(80px, 18vw, 120px); }

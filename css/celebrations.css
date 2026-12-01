@@ -1,0 +1,185 @@
+/* =====================================================================
+   CÉLÉBRATIONS — séries, danses de victoire, album des trophées
+   ===================================================================== */
+
+/* ---------- compteur de série ---------- */
+.combo-meter { position: absolute; right: 14px; top: 78px; z-index: 14; display: flex; align-items: center; gap: 6px; padding: 6px 14px 6px 10px;
+  border-radius: 999px; background: #fff; color: #e8590c; font-weight: 900; box-shadow: 0 4px 0 rgba(0,0,0,.12), 0 6px 16px rgba(232,89,12,.25); pointer-events: none; }
+.combo-meter b { font-size: 24px; line-height: 1; }
+.combo-meter small { font-size: 12px; font-weight: 800; opacity: .75; }
+.combo-meter .cm-fire { font-size: 24px; display: inline-block; animation: cm-flicker .5s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+.combo-meter.bump { animation: cm-bump .35s cubic-bezier(.2,1.8,.4,1); }
+.combo-meter.c2 { background: linear-gradient(135deg, #ff922b, #f03e3e); color: #fff; box-shadow: 0 4px 0 #c92a2a, 0 0 22px rgba(255,120,0,.7); }
+.combo-meter.c2 .cm-fire { animation-duration: .25s; }
+.combo-meter.c3 { color: #fff; background: linear-gradient(90deg, #ff6b6b, #ffd43b, #51cf66, #339af0, #cc5de8, #ff6b6b); background-size: 300% 100%;
+  animation: cm-rainbow 1.6s linear infinite; box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 0 26px rgba(204,93,232,.7); }
+.combo-meter.c3.bump { animation: cm-bump .35s cubic-bezier(.2,1.8,.4,1), cm-rainbow 1.6s linear infinite; }
+.combo-meter.c3 b, .combo-meter.c2 b { text-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.combo-meter.out { animation: cm-out .9s ease-in forwards; background: #e9ecef; color: #868e96; box-shadow: none; }
+.flame-game .combo-meter { top: auto; bottom: 16px; right: 16px; }
+@keyframes cm-flicker { from { transform: scale(1) rotate(-4deg); } to { transform: scale(1.15, 1.25) rotate(4deg); } }
+@keyframes cm-bump { 0% { scale: 1; } 40% { scale: 1.35; } 100% { scale: 1; } }
+@keyframes cm-rainbow { to { background-position: 300% 0; } }
+@keyframes cm-out { 30% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0; transform: translateY(-20px) scale(.7); } }
+
+/* ---------- bandeaux de série ---------- */
+.combo-banner { position: absolute; left: 50%; top: 34%; z-index: 30; transform: translate(-50%, -50%); pointer-events: none; white-space: nowrap; }
+.combo-banner span { display: block; font-weight: 900; color: #fff; padding: 10px 26px; border-radius: 24px; font-size: clamp(24px, 5vw, 36px);
+  background: #ff7a29; box-shadow: 0 6px 0 rgba(0,0,0,.18); text-shadow: 0 2px 0 rgba(0,0,0,.18); animation: cb-in 1.7s cubic-bezier(.2,1.6,.4,1) forwards; }
+.combo-banner.l2 span { background: linear-gradient(135deg, #ff922b, #e03131); font-size: clamp(30px, 6.5vw, 48px); box-shadow: 0 7px 0 #a61e1e, 0 0 40px rgba(255,120,0,.6); }
+.combo-banner.l3 span { font-size: clamp(34px, 8vw, 60px); background: linear-gradient(90deg, #ff6b6b, #ffa94d, #ffd43b, #51cf66, #339af0, #cc5de8); background-size: 200% 100%;
+  box-shadow: 0 8px 0 rgba(0,0,0,.22), 0 0 60px rgba(255,255,255,.8); animation: cb-in-big 2.4s cubic-bezier(.2,1.6,.4,1) forwards, cm-rainbow 1.2s linear infinite; }
+@keyframes cb-in { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 18% { opacity: 1; transform: scale(1.12) rotate(2deg); } 30% { transform: scale(1) rotate(0); }
+  80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(-40px) scale(.9); } }
+@keyframes cb-in-big { 0% { opacity: 0; transform: scale(.2) rotate(-14deg); } 14% { opacity: 1; transform: scale(1.25) rotate(4deg); } 24% { transform: scale(.95) rotate(-2deg); }
+  32% { transform: scale(1.05); } 40%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(-50px) scale(1.1); } }
+
+.combo-rain { position: absolute; top: -40px; z-index: 29; pointer-events: none; animation: combo-rain 2s linear forwards; }
+@keyframes combo-rain { 0% { opacity: 0; transform: translateY(0) rotate(0); } 10% { opacity: 1; } 100% { opacity: 0; transform: translateY(105vh) rotate(260deg); } }
+
+.screen.combo-glow { animation: combo-glow 1.2s ease-out; }
+.screen.combo-shake { animation: combo-shake .5s ease-in-out, combo-glow-rainbow 1.3s ease-out; }
+@keyframes combo-glow { 0% { box-shadow: inset 0 0 0 0 rgba(255,120,0,0); } 30% { box-shadow: inset 0 0 60px 12px rgba(255,120,0,.55); } 100% { box-shadow: inset 0 0 0 0 rgba(255,120,0,0); } }
+@keyframes combo-glow-rainbow { 0% { box-shadow: inset 0 0 0 0 rgba(204,93,232,0); } 30% { box-shadow: inset 0 0 80px 16px rgba(204,93,232,.55); } 100% { box-shadow: inset 0 0 0 0 rgba(204,93,232,0); } }
+@keyframes combo-shake { 15% { transform: translate(-6px, 2px) rotate(-.6deg); } 30% { transform: translate(6px, -2px) rotate(.6deg); } 45% { transform: translate(-4px, 1px); } 60% { transform: translate(3px, 0); } 80% { transform: translate(-1px, 0); } }
+
+/* ---------- danses : une par compagnon ---------- */
+.dance-particle { position: fixed; z-index: 70; font-size: 24px; pointer-events: none; animation: dance-particle 1.6s ease-out both; }
+@keyframes dance-particle { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -130px) scale(1.2) rotate(var(--rot)); } }
+
+.dragon.dancing { overflow: visible; transform-origin: 50% 88%; }
+.dragon.dancing .dragon-body, .dragon.dancing .dragon-head, .dragon.dancing .dragon-tail { animation: none; }
+.dragon.dancing .dragon-magic { opacity: 1; animation: magicGlow 1s ease-in-out infinite; }
+.dragon.dancing .dragon-smile { transform: scale(1.15, 1.25); transform-box: fill-box; transform-origin: center; }
+
+/* Flammèche — la danse du feu : saut, pirouette, bras en l'air, ailes qui battent */
+.dragon.dance-flammeche { animation: dF-jump 1.3s ease-in-out infinite; }
+.dragon.dance-flammeche .arm-right { transform-origin: 191px 184px; animation: dragonWave .32s ease-in-out infinite alternate; }
+.dragon.dance-flammeche .arm-left { transform-origin: 108px 183px; animation: d-arm-left .32s ease-in-out infinite alternate; }
+.dragon.dance-flammeche .wing-left { animation: wingFlap .2s ease-in-out infinite alternate; }
+.dragon.dance-flammeche .wing-right { animation: wingFlapRight .2s ease-in-out infinite alternate; }
+.dragon.dance-flammeche .dragon-tail { animation: d-tail .33s ease-in-out infinite alternate; }
+@keyframes dF-jump { 0%, 100% { transform: translateY(0) scale(1, 1); } 12% { transform: translateY(0) scale(1.1, .88); } 30% { transform: translateY(-34px) scale(.96, 1.05); }
+  45% { transform: translateY(-40px) scale(-1, 1); } 60% { transform: translateY(-14px) scale(1, 1); } 72% { transform: translateY(0) scale(1.08, .9); } 86% { transform: translateY(-10px) rotate(6deg); } }
+
+/* Comète — le ballet des étoiles : elle flotte, tourne la tête, grands battements d'ailes */
+.dragon.dance-chouette { animation: dC-float 2s ease-in-out infinite; }
+.dragon.dance-chouette .dragon-head { transform-origin: 150px 164px; animation: dC-head 1s ease-in-out infinite alternate; }
+.dragon.dance-chouette .wing-left { animation: wingFlap .35s ease-in-out infinite alternate; }
+.dragon.dance-chouette .wing-right { animation: wingFlapRight .35s ease-in-out infinite alternate; }
+.dragon.dance-chouette .arm-right { transform-origin: 191px 184px; animation: dragonWave .5s ease-in-out infinite alternate; }
+.dragon.dance-chouette .arm-left { transform-origin: 108px 183px; animation: d-arm-left .5s ease-in-out infinite alternate; }
+@keyframes dC-float { 0%, 100% { transform: translateY(0) rotate(-5deg); } 25% { transform: translateY(-26px) rotate(0); } 50% { transform: translateY(-34px) rotate(5deg) scale(-1, 1); }
+  75% { transform: translateY(-14px) rotate(0) scale(1, 1); } }
+@keyframes dC-head { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+
+/* Plouf — la danse des vagues : elle roule d'un côté à l'autre comme sur l'eau */
+.dragon.dance-loutre { animation: dL-wave 1.2s ease-in-out infinite; }
+.dragon.dance-loutre .dragon-body { animation: dL-squash .6s ease-in-out infinite alternate; transform-origin: 150px 242px; }
+.dragon.dance-loutre .arm-right { transform-origin: 191px 184px; animation: d-swim-right .6s ease-in-out infinite alternate; }
+.dragon.dance-loutre .arm-left { transform-origin: 108px 183px; animation: d-swim-left .6s ease-in-out infinite alternate; }
+.dragon.dance-loutre .dragon-tail { animation: d-tail-big .6s ease-in-out infinite alternate; }
+.dragon.dance-loutre .dragon-head { transform-origin: 150px 164px; animation: dC-head .6s ease-in-out infinite alternate; }
+@keyframes dL-wave { 0%, 100% { transform: translateX(-16px) rotate(-11deg); } 25% { transform: translateX(0) translateY(-14px) rotate(0); } 50% { transform: translateX(16px) rotate(11deg); } 75% { transform: translateX(0) translateY(-14px) rotate(0); } }
+@keyframes dL-squash { from { transform: scale(1.06, .94); } to { transform: scale(.96, 1.05); } }
+
+/* Brindille — la gigue d'automne : petits sauts gauche-droite, queue qui fouette */
+.dragon.dance-renard { animation: dR-jig .9s ease-in-out infinite; }
+.dragon.dance-renard .dragon-tail { animation: d-tail-big .22s ease-in-out infinite alternate; }
+.dragon.dance-renard .arm-right { transform-origin: 191px 184px; animation: dragonWave .45s ease-in-out infinite alternate; }
+.dragon.dance-renard .arm-left { transform-origin: 108px 183px; animation: d-arm-left .45s ease-in-out infinite alternate-reverse; }
+.dragon.dance-renard .dragon-head { transform-origin: 150px 164px; animation: dC-head .45s ease-in-out infinite alternate; }
+@keyframes dR-jig { 0%, 100% { transform: translate(0, 0) rotate(0); } 15% { transform: translate(-14px, -22px) rotate(-10deg); } 30% { transform: translate(-16px, 0) scale(1.06, .92); }
+  50% { transform: translate(0, 0) rotate(0); } 65% { transform: translate(14px, -22px) rotate(10deg); } 80% { transform: translate(16px, 0) scale(1.06, .92); } }
+
+@keyframes d-arm-left { to { transform: rotate(50deg); } }
+@keyframes d-swim-left { from { transform: rotate(10deg); } to { transform: rotate(-40deg); } }
+@keyframes d-swim-right { from { transform: rotate(-10deg); } to { transform: rotate(40deg); } }
+@keyframes d-tail { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes d-tail-big { from { transform: rotate(-22deg); } to { transform: rotate(24deg); } }
+
+/* ---------- la grande fête « Monde terminé ! » ---------- */
+.world-party { position: fixed; grid-template-columns: minmax(0, 1fr); justify-items: center; background: radial-gradient(ellipse at 50% 35%, #3c1e6e, #0f0a28);
+  overflow-x: hidden; overflow-y: auto; z-index: 40; }
+.wp-lights { position: fixed; }
+.wp-lights { position: absolute; inset: 0; pointer-events: none; }
+.wp-light { position: absolute; top: -10%; left: calc(8% + var(--i) * 17%); width: 120px; height: 130%; transform-origin: 50% 0;
+  background: linear-gradient(to bottom, hsla(calc(var(--i) * 60), 100%, 70%, .55), transparent 80%); filter: blur(6px); mix-blend-mode: screen;
+  animation: wp-sweep 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.4s); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); }
+@keyframes wp-sweep { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+.wp-card { position: relative; z-index: 1; width: min(860px, 100%); text-align: center; color: #fff; animation: pop .6s cubic-bezier(.2,1.5,.4,1); }
+.wp-trophy { font-size: 64px; display: inline-block; animation: wp-trophy 1.6s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(255,210,0,.8)); }
+@keyframes wp-trophy { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.12); } }
+.wp-card h2 { margin: 4px 0; font-size: clamp(30px, 6vw, 48px); color: #ffe066; text-shadow: 0 3px 0 #b7791f, 0 0 26px rgba(255,220,0,.6); }
+.wp-sub { margin: 0 0 8px; font-size: 19px; font-weight: 800; opacity: .95; }
+.wp-floor { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0 14px; padding: 12px 8px 18px; border-radius: 26px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 50px, rgba(255,255,255,.14) 50px 100px), linear-gradient(transparent 60%, rgba(255,255,255,.1)); }
+.wp-dancer { display: flex; flex-direction: column; align-items: center; animation: pop .5s both; animation-delay: calc(var(--i) * .18s); order: 3; }
+.wp-dancer:nth-child(2) { order: 1; }
+.wp-dancer.lead { order: 2; } /* le compagnon de route danse au milieu */
+.wp-fig { width: clamp(110px, 20vw, 160px); }
+.wp-dancer.lead .wp-fig { width: clamp(160px, 30vw, 230px); }
+.wp-fig .dragon { width: 100%; height: auto; display: block; overflow: visible; }
+.wp-dancer b { font-size: 18px; }
+.wp-dancer small { font-size: 13px; opacity: .85; font-style: italic; }
+.wp-close { position: relative; }
+.wp-card { box-sizing: border-box; max-width: calc(100vw - 32px); min-width: 0; }
+@media (max-width: 560px) {
+  .wp-trophy { font-size: 46px; }
+  .wp-sub { font-size: 16px; }
+  .wp-floor { gap: 4px; padding: 8px 4px 12px; }
+  .wp-dancer { width: 46%; }
+  .wp-dancer.lead { width: 100%; }
+  .wp-fig { width: 100px; }
+  .wp-dancer.lead .wp-fig { width: 150px; }
+  .wp-dancer small { font-size: 11.5px; }
+}
+
+.world-card .world-done { position: absolute; top: 10px; right: 10px; padding: 3px 10px; border-radius: 999px; background: #ffd43b; color: #7a4f00; font-weight: 900; font-size: 13px;
+  box-shadow: 0 3px 0 #e0a800; animation: wp-badge 2.4s ease-in-out infinite; z-index: 2; }
+@keyframes wp-badge { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) scale(1.08); } }
+.dance-btn { background: linear-gradient(135deg, #cc5de8, #7048e8); color: #fff; }
+
+/* ---------- album des trophées ---------- */
+.screen.trophies { background: linear-gradient(#fff6e0, #ffe8c2); }
+.tro-summary { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.tro-summary span { background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 900; box-shadow: 0 3px 0 rgba(0,0,0,.08); }
+.tro-summary span.dim { opacity: .45; }
+.tro-group { width: min(980px, 100%); margin: 14px auto 0; }
+.tro-group h2 { margin: 0 0 8px 6px; font-size: 22px; color: #7a4a12; }
+.tro-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 14px 14px 22px; border-radius: 20px;
+  background: linear-gradient(#a0673a, #8a5530); box-shadow: inset 0 -10px 0 #6e4224, 0 8px 18px rgba(80,40,10,.25); }
+.tro-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px 12px; border-radius: 18px; background: #fffaf0;
+  color: #3d2a12; box-shadow: 0 5px 0 rgba(0,0,0,.18); text-align: center; animation: pop .45s both; animation-delay: calc(var(--i) * .06s); }
+.tro-card .tro-medal { font-size: 58px; line-height: 1; display: inline-block; filter: drop-shadow(0 4px 4px rgba(0,0,0,.2)); }
+.tro-card.m-1 .tro-medal { filter: grayscale(1) opacity(.35); }
+.tro-card.m3 { background: linear-gradient(160deg, #f3f0ff, #e5dbff); box-shadow: 0 5px 0 #9775fa, 0 0 22px rgba(151,117,250,.5); }
+.tro-card.m2 { background: linear-gradient(160deg, #fff9db, #ffec99); box-shadow: 0 5px 0 #f0b400; }
+.tro-card.m3 .tro-medal, .tro-card.m2 .tro-medal { animation: tro-shine 3s ease-in-out infinite; }
+@keyframes tro-shine { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) scale(1.06); } }
+.tro-card.spin .tro-medal { animation: tro-spin .9s cubic-bezier(.3,1.4,.5,1); }
+@keyframes tro-spin { from { transform: rotateY(0) scale(1); } 50% { transform: rotateY(360deg) scale(1.3); } to { transform: rotateY(720deg) scale(1); } }
+.tro-card b.tro-title { font-size: 17px; }
+.tro-card .tro-rec { font-size: 30px; font-weight: 900; color: #e8590c; line-height: 1.1; }
+.tro-card .tro-rec small { font-size: 13px; color: #7a5a3a; font-weight: 800; }
+.tro-card .tro-meta { font-size: 12.5px; color: #7a5a3a; font-weight: 700; }
+.tro-steps { display: flex; gap: 4px; justify-content: center; font-size: 12.5px; font-weight: 900; }
+.tro-steps span { display: inline-flex; flex-direction: row; align-items: center; gap: 2px; white-space: nowrap; width: auto; min-width: 0; padding: 2px 5px; border-radius: 10px; background: rgba(0,0,0,.06); }
+.tro-steps span.got { background: #d3f9d8; }
+.tro-next { font-size: 13px; font-weight: 800; color: #2b8a3e; }
+.tro-bars { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin-top: 2px; }
+.tro-bars i { display: block; width: 10px; border-radius: 3px 3px 0 0; background: #ffa94d; height: var(--h); min-height: 3px; }
+.tro-bars i.best { background: #e8590c; }
+.tro-card .tro-go { margin-top: 4px; padding: 6px 14px; font-size: 14px; }
+.tro-empty { text-align: center; font-weight: 800; color: #7a5a3a; }
+
+.timed-medals { display: flex; justify-content: center; gap: 10px; margin: 4px 0 8px; font-weight: 900; }
+.timed-medals span { padding: 3px 9px; border-radius: 10px; background: #f1f3f5; }
+.timed-medals span.got { background: #fff3bf; box-shadow: 0 0 0 2px #fcc419 inset; }
+.medal-won { font-size: 22px; font-weight: 900; margin: 4px 0; }
+.medal-won .mw-icon { display: inline-block; font-size: 46px; vertical-align: middle; animation: tro-spin 1.2s cubic-bezier(.3,1.4,.5,1) .4s both; }
+.medal-won.new { color: #c2255c; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dragon.dancing, .dragon.dancing *, .combo-banner span, .combo-meter, .wp-light, .wp-trophy, .tro-card .tro-medal { animation: none !important; }
+}

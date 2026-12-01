@@ -1,0 +1,233 @@
+/* La clairière des additions — décors et personnage animés sans bibliothèque. */
+.flame-demo { margin-top: 28px; display: flex; align-items: center; gap: 16px; padding: 16px 24px; max-width: calc(100vw - 28px); border: 2px solid #fff9e3; border-radius: 24px; background: #245b51; color: #fffbea; box-shadow: 0 6px 0 #19473f; text-align: left; }
+.flame-demo > span:first-child { font-size: 34px; color: #ffda86; }
+.flame-demo b { display: block; font-size: 20px; }
+.flame-demo small { display: block; margin-top: 4px; font-size: 14px; color: #d1e9dc; }
+.flame-demo > span:last-child { font-size: 26px; margin-left: 6px; }
+.flame-demo:active { transform: translateY(3px); box-shadow: 0 3px 0 #19473f; }
+.flame-modes { background: #f5f1e4; color: #264d44; }
+.flame-mode-main { width: min(900px, 100%); padding: 0 20px 32px; margin: auto; text-align: center; }
+.flame-mode-mascot { width: 160px; margin: 0 auto; }
+.flame-mode-main h1 { margin: 0 0 8px; font-size: clamp(25px, 4vw, 38px); }
+.flame-mode-main > p { color: #71816b; margin: 0 0 24px; }
+.flame-mode-options { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.flame-mode-option { padding: 22px; border: 2px solid #c9dbc2; background: #fffdf2; border-radius: 26px; box-shadow: 0 5px 0 #d4dfc7; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.flame-mode-option[data-flame-mode="ce2"] { border-color: #becfdf; box-shadow: 0 5px 0 #cad7e2; background: #f8fbff; }
+.flame-mode-icon { font-size: 32px; }
+.flame-mode-option b { font-size: 38px; color: #417b65; }
+.flame-mode-option[data-flame-mode="ce2"] b { color: #527aa2; }
+.flame-mode-option strong { font-size: 17px; }
+.flame-mode-option > span:not(.flame-mode-icon) { font-size: 14px; color: #6d7d6c; line-height: 1.5; max-width: 280px; }
+.flame-mode-option small { color: #8a855b; margin-top: auto; padding-top: 10px; font-size: 14px; }
+.flame-mode-option em { background: #e4edd9; border-radius: 16px; padding: 10px 16px; font-size: 15px; font-style: normal; font-weight: 800; }
+.flame-mode-option[data-flame-mode="ce2"] em { background: #e3ecf5; }
+.flame-first-steps { margin-top: 24px; background: transparent; padding: 10px; text-decoration: underline; color: #698065; font-size: 14px; }
+.flame-challenge-intro { padding: 16px; background: #f2f5e9; border-radius: 20px; text-align: center; width: 100%; }
+.flame-challenge-intro b, .flame-challenge-intro span { display: block; }
+.flame-challenge-intro b { font-size: 18px; margin-bottom: 6px; }
+.flame-challenge-intro span { color: #748368; font-size: 14px; }
+.calculation-workshop { padding: 14px; border-radius: 20px; background: #f7f5eb; width: 100%; }
+.calculation-topic { font-size: 11px; letter-spacing: 1px; color: #778367; font-weight: 850; }
+.calculation-step { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e6e6d5; animation: fadeUp .45s both; animation-delay: calc(var(--step) * .6s); }
+.calculation-step > span { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e1ebd3; font-size: 13px; font-weight: 850; }
+.calculation-step > div { min-width: 0; }
+.calculation-step small { display: block; color: #7c856d; font-size: 12px; }
+.calculation-step b { display: block; font-size: clamp(17px, 2vw, 23px); overflow-wrap: anywhere; }
+.calculation-caption { font-size: 12px; color: #788468; text-align: center; margin: 12px 0 0; }
+.calculation-workshop.explained { background: #eef4e4; }
+button:focus-visible { outline: 4px solid #285b9a; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.flame-game { background: #f5f1e4; color: #264d44; --c: #417b65 !important; }
+.flame-game .bar { padding: 16px 24px; }
+.flame-game .bar .title { font-size: clamp(18px, 2.4vw, 25px); }
+.flame-game .btn-round { border: 2px solid #e6e1d0; box-shadow: 0 3px 0 #ddd7c5; }
+.flame-game .tier-tag { background: #e3eddc; font-size: 12px; }
+.flame-game .stars { font-size: 18px; }
+.flame-game .game-grid { max-width: 1240px; padding: 8px 24px 30px; gap: 24px; align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr; }
+.flame-game .quiz { border: 1px solid #e5dfcf; border-radius: 32px; padding: clamp(18px, 2.4vw, 30px); box-shadow: 0 5px 0 #e6e0cf; align-self: stretch; margin: 0; gap: 18px; justify-content: center; }
+.flame-quiz-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.flame-quiz-heading > span { font-size: 11px; letter-spacing: 2px; font-weight: 900; color: #6f8373; }
+.sound-toggle { flex: none; background: #f3f2ea; width: 42px; height: 42px; border-radius: 50%; font-size: 18px; }
+.flame-game .speaker { width: 50px; height: 50px; font-size: 22px; background: #eef2e7; box-shadow: 0 3px 0 #d6dfcc; animation: none; }
+.flame-game .speaker.speaking { animation: voicePulse 1s ease-in-out infinite; }
+.flame-game .prompt { font-size: clamp(35px, 4.2vw, 58px); letter-spacing: -2px; }
+.flame-game .prompt.long { min-width: 0; font-size: clamp(23px, 3vw, 38px); letter-spacing: -1px; line-height: 1.3; text-align: center; }
+.flame-game .answers.choices { margin-top: 0; gap: 14px; }
+.flame-game .choice { min-height: 74px; border: 2px solid #cddcc8; border-radius: 20px; color: #325a4b; background: #f7f9f1; box-shadow: 0 4px 0 #cddcc8; }
+.flame-game .choice:hover:not(:disabled) { background: #edf4df; border-color: #78a476; }
+.flame-game .choice.good { background: #4a936c; color: #fff; border-color: #367653; box-shadow: 0 4px 0 #367653; }
+.flame-game .choice.bad { background: #efede6; color: #8a8d80; border-color: #dddacc; box-shadow: none; }
+.flame-game .hint { font-size: 16px; background: #fff7df; border: 1px solid #ecd6a0; color: #795d32; }
+.flame-help { background: transparent; color: #587251; align-self: center; border-bottom: 1px dashed #a9b69b; padding: 8px 4px; font-weight: 750; font-size: 15px; min-height: 40px; }
+.flame-help:disabled { opacity: .5; cursor: wait; }
+.flame-game .toast { background: #356e55; font-size: clamp(17px, 3vw, 24px); }
+
+/* Scène : ciel de papier, reliefs doux et œuf au premier plan. */
+.flame-scene { min-height: 560px; position: relative; border-radius: 32px; overflow: hidden; isolation: isolate; background: linear-gradient(#e1efe0 0%, #f0f2d7 63%, #c5d59b 63%); border: 1px solid #dce0c8; }
+.flame-scene-title { position: absolute; top: 28px; left: 26px; z-index: 4; right: 24px; }
+.flame-scene-title span { display: block; font-size: 10px; font-weight: 900; letter-spacing: 2.4px; color: #6a8163; }
+.flame-scene-title b { display: block; font-size: clamp(19px, 2.1vw, 26px); line-height: 1.25; margin-top: 7px; max-width: 280px; }
+.flame-sun { position: absolute; width: 100px; height: 100px; border-radius: 50%; background: #ffdd8c; top: 105px; right: 38px; box-shadow: 0 0 0 18px #ffdf852b, 0 0 0 38px #ffe99b22; }
+.flame-cloud { position: absolute; width: 90px; height: 20px; border-radius: 50%; background: #fffdf0; opacity: .7; }
+.flame-cloud::before { content: ""; position: absolute; width: 48px; height: 30px; border-radius: 50%; background: inherit; left: 22px; top: -15px; }
+.cloud-one { top: 158px; left: 24px; animation: cloudDrift 12s ease-in-out infinite alternate; }
+.cloud-two { top: 223px; right: -8px; width: 65px; animation: cloudDrift 15s ease-in-out -5s infinite alternate; }
+.flame-hill { position: absolute; border-radius: 50% 50% 0 0; width: 145%; left: -25%; height: 200px; bottom: 155px; }
+.hill-back { background: #a9c69a; transform: rotate(-12deg); bottom: 170px; left: -40%; }
+.hill-front { background: #bfd19a; transform: rotate(10deg); left: -6%; height: 170px; }
+.flame-character { position: absolute; z-index: 3; width: 75%; max-width: 350px; left: 1%; bottom: 160px; transition: opacity .6s, transform .6s; }
+.dragon { --dragon-skin: #7dc5a2; --dragon-wing: #f3bf87; display: block; width: 100%; overflow: visible; }
+.dragon.form-1 { --dragon-skin: #65b8ad; --dragon-wing: #afd9ea; }
+.dragon.form-2 { --dragon-skin: #5c9a82; --dragon-wing: #f7ce68; }
+.dragon-body { transform-origin: 150px 242px; animation: dragonBreathe 3s ease-in-out infinite; }
+.dragon-head { transform-origin: 150px 164px; animation: headCurious 6s ease-in-out infinite; }
+.dragon-eyes { transform-box: fill-box; transform-origin: center; animation: dragonBlink 5.8s infinite; }
+.dragon-pupils { transform: translateX(var(--look-x, 0px)); transition: transform .25s; }
+.dragon-wing { transform-box: view-box; transform-origin: 110px 180px; transition: transform .6s; }
+.wing-right { transform-origin: 190px 178px; }
+.dragon.form-0 .wing-left { transform: scale(.73); }
+.dragon.form-0 .wing-right { transform: scale(.73); }
+.dragon.form-1 .wing-left { transform: scale(1.08) rotate(-6deg); }
+.dragon.form-1 .wing-right { transform: scale(1.08) rotate(6deg); }
+.dragon.form-2 .wing-left { transform: scale(1.2) rotate(-11deg); }
+.dragon.form-2 .wing-right { transform: scale(1.2) rotate(11deg); }
+.dragon-tail { transform-origin: 196px 227px; animation: tailSway 4s ease-in-out infinite; }
+.dragon-mouth, .dragon-medal, .dragon-magic { opacity: 0; }
+.dragon.form-1 .dragon-fin, .dragon.form-2 .dragon-fin { transform: translateY(-5px) scaleY(1.1); transform-origin: 150px 75px; }
+.dragon.form-2 .dragon-medal { opacity: 1; }
+.dragon.form-2 .dragon-magic { opacity: 1; animation: magicGlow 2.4s infinite alternate; }
+.dragon[data-mood="happy"] .dragon-body, .dragon[data-mood="celebrate"] .dragon-body { animation: dragonHop .8s ease-in-out 2; }
+.dragon[data-mood="happy"] .wing-left, .dragon[data-mood="celebrate"] .wing-left { animation: wingFlap .4s ease-in-out 4 alternate; }
+.dragon[data-mood="happy"] .wing-right, .dragon[data-mood="celebrate"] .wing-right { animation: wingFlapRight .4s ease-in-out 4 alternate; }
+.dragon[data-mood="celebrate"] .dragon-magic { opacity: 1; animation: magicGlow 1s ease-in-out infinite; }
+.dragon[data-mood="happy"] .arm-right, .dragon[data-mood="celebrate"] .arm-right { transform-origin: 191px 184px; animation: dragonWave .7s ease-in-out 3 alternate; }
+.dragon[data-mood="thinking"] .dragon-head { animation: none; transform: rotate(-9deg); }
+.dragon[data-mood="thinking"] .arm-left { transform-origin: 108px 183px; transform: rotate(-35deg) translate(0, -5px); }
+.dragon[data-mood="thinking"] .dragon-brows { transform: translateY(-3px) rotate(-2deg); transform-origin: center; }
+.dragon[data-mood="wonder"] .dragon-head { animation: none; transform: translateY(-4px); }
+.dragon[data-mood="wonder"] .dragon-pupils { transform: translateY(-4px); }
+.dragon.talking .dragon-smile { opacity: 0; }
+.dragon.talking .dragon-mouth { opacity: 1; transform-origin: 155px 165px; animation: dragonTalk .24s ease-in-out infinite alternate; }
+.dragon.talking .dragon-head { animation: headTalk 1.3s ease-in-out infinite; }
+.flame-egg-wrap { position: absolute; z-index: 4; right: 5%; bottom: 180px; display: flex; flex-direction: column; align-items: center; }
+.flame-game .egg-holder { width: clamp(80px, 9vw, 115px); }
+.flame-game .pedestal { width: 115px; height: 15px; background: #e8dcb9; box-shadow: 0 5px 0 #c1b28a; }
+.flame-egg-label { margin-top: 16px; font-size: 11px; font-weight: 800; color: #647c4e; }
+.flame-grass { position: absolute; z-index: 5; bottom: 158px; width: 100%; color: #699650; display: flex; justify-content: space-around; font-size: 22px; pointer-events: none; }
+.flame-grass span { color: #faf3b4; }
+.flame-dialogue { position: absolute; z-index: 6; bottom: 48px; left: 22px; right: 22px; border: 1px solid #ede6d2; border-radius: 22px; background: #fffcee; padding: 14px 18px; min-height: 102px; box-shadow: 0 4px 0 #71884a17; }
+.flame-dialogue::before { content: ""; position: absolute; top: -10px; left: 45px; width: 18px; height: 18px; background: #fffcee; border-top: 1px solid #ede6d2; border-left: 1px solid #ede6d2; transform: rotate(45deg); }
+.flame-speaker { font-size: 10px; letter-spacing: 1.8px; color: #71845b; font-weight: 900; }
+.flame-dialogue p { font-size: 18px; font-weight: 750; line-height: 1.35; margin: 6px 0 0; }
+.flame-progress { position: absolute; bottom: 17px; width: 100%; text-align: center; font-size: 12px; font-weight: 750; color: #5a734c; }
+
+/* Manipulation : même ordre des pommes pendant l'arrivée, le regroupement et le comptage. */
+.apple-workshop { width: 100%; padding: 18px 12px 12px; border-radius: 22px; background: #f7f5eb; }
+.apple-groups { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); align-items: center; gap: 10px; }
+.apple-group { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px 3px; padding: 6px 0; align-content: center; }
+.apple-red { --apple-color: #e77662; }
+.apple-gold { --apple-color: #efb64d; }
+.math-apple { position: relative; display: block; min-width: 0; transform-origin: 50% 80%; animation: appleArrive .55s cubic-bezier(.2,1.4,.5,1) both; animation-delay: calc(var(--i) * .055s); }
+.math-apple svg { display: block; width: 100%; max-height: 42px; overflow: visible; }
+.math-apple small { display: none; position: absolute; top: 16%; left: 50%; transform: translateX(-50%); font-size: 12px; color: #fff; font-weight: 900; text-shadow: 0 1px 2px #795126; }
+.apple-plus { font-size: 24px; color: #89987a; text-align: center; }
+.apple-caption { text-align: center; margin: 10px 0 0; min-height: 22px; font-size: 13px; font-weight: 700; color: #7c826d; }
+.apple-workshop.joined .apple-groups { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px 3px; padding: 0 5px; }
+.apple-workshop.joined .apple-group { display: contents; }
+.apple-workshop.joined .apple-plus { display: none; }
+.apple-workshop.joined .math-apple { animation: none; }
+.apple-workshop.counting small, .apple-workshop.count-finished small { display: block; }
+.apple-workshop.counting .math-apple { opacity: .42; animation: none; }
+.apple-workshop.counting .math-apple.counted { opacity: 1; transform: translateY(-5px) scale(1.13); filter: drop-shadow(0 4px 0 #e5d795); transition: transform .15s; }
+.apple-workshop.counting .apple-caption { font-size: 23px; color: #48704e; }
+.apple-workshop.solved { background: #eef4e4; }
+.apple-workshop.solved .math-apple { animation: appleCelebrate .6s ease-in-out both; animation-delay: calc(var(--i) * .04s); }
+
+/* L'œuf s'ouvre en deux mouvements, puis le dragon salue. */
+.flame-scene.hatching .flame-character { transform: translateY(15px) scale(.9); opacity: .25; }
+.flame-scene.hatching .flame-egg-wrap { right: calc(50% - 85px); bottom: 180px; transition: right .8s, bottom .8s; }
+.flame-scene.hatching .egg-holder { width: 170px; }
+.flame-scene.hatching .egg { animation: eggKnock 1.1s ease-in-out infinite; }
+.flame-scene.peeking .egg-top { transform: translateY(-12px) rotate(-8deg); }
+.flame-scene.peeking .flame-egg-wrap::before { content: ""; position: absolute; top: 80px; z-index: 2; width: 32px; height: 22px; background: #7dc5a2; border: 3px solid #24534b; border-radius: 50% 50% 35% 35%; animation: pawPeek .9s ease-in-out infinite alternate; }
+.flame-scene.hatched-scene .flame-character { opacity: 0; }
+.flame-scene.hatched-scene .flame-egg-wrap::before, .flame-scene.hatched-scene .flame-egg-label { display: none; }
+.flame-scene.hatched-scene .egg { animation: none; }
+.flame-scene.hatched-scene .egg-top { transform: translate(-55%, -100%) rotate(-50deg); }
+.flame-game .emerge { width: 245px; bottom: 22%; }
+.flame-game .emerge .rw-wrap { display: block; }
+.card-rw .dragon { width: 110px; max-width: 100%; margin: auto; }
+.reward-media .dragon { width: 230px; max-width: 100%; }
+.reward-media .rw-wrap:has(.dragon) { border-radius: 0; }
+.flame-game .overlay.reveal { background: #1d453bc9; }
+.flame-game .reward-card { border: 3px solid #cbdabc; background: #fffcef; }
+.flame-game .overlay .rc-title { font-size: 25px; text-wrap: balance; }
+.flame-game .rc-name b { color: #387159; background: none; animation: none; }
+.flame-game .overlay .flame-evolution { color: #7c8868; font-size: 14px; }
+.flame-game .reward-stage { min-height: 220px; }
+.flame-game .big { background: #417b65; }
+.flame-game .big.alt { background: #eee7ce; color: #526441; box-shadow: 0 4px 0 #dcd0ac; }
+
+@keyframes dragonBreathe { 50% { transform: scale(1.015, 1.025); } }
+@keyframes headCurious { 0%, 45%, 100% { transform: rotate(0); } 55%, 75% { transform: rotate(4deg); } }
+@keyframes dragonBlink { 0%, 43%, 47%, 94%, 98%, 100% { transform: scaleY(1); } 45%, 96% { transform: scaleY(.08); } }
+@keyframes tailSway { 50% { transform: rotate(9deg); } }
+@keyframes dragonHop { 0%, 100% { transform: none; } 20% { transform: scale(1.07, .94); } 50% { transform: translateY(-20px) rotate(-3deg); } 80% { transform: scale(1.04, .97); } }
+@keyframes wingFlap { from { transform: rotate(8deg); } to { transform: rotate(-18deg); } }
+@keyframes wingFlapRight { from { transform: rotate(-8deg); } to { transform: rotate(18deg); } }
+@keyframes dragonWave { to { transform: rotate(-50deg); } }
+@keyframes dragonTalk { to { transform: scaleY(.4); } }
+@keyframes headTalk { 50% { transform: translateY(-2px) rotate(2deg); } }
+@keyframes magicGlow { 50% { opacity: .4; transform: translateY(-8px); } }
+@keyframes cloudDrift { to { transform: translateX(28px); } }
+@keyframes voicePulse { 50% { box-shadow: 0 0 0 6px #a5c89644; } }
+@keyframes appleArrive { from { opacity: 0; transform: translateY(-16px) rotate(-12deg) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes appleCelebrate { 50% { transform: translateY(-7px) rotate(8deg); } }
+@keyframes eggKnock { 0%, 50%, 100% { transform: none; } 10%, 30% { transform: rotate(-5deg); } 20%, 40% { transform: rotate(5deg); } }
+@keyframes pawPeek { to { transform: translateY(-9px) rotate(12deg); } }
+
+@media (min-width: 820px) and (min-height: 760px) { .flame-game .game-grid { padding-top: 24px; padding-bottom: 50px; } .flame-scene { min-height: 620px; } .flame-character { width: 78%; max-width: 390px; bottom: 170px; } }
+@media (max-width: 819px) {
+  .flame-game .bar { padding: 10px 14px; }
+  .flame-game .bar .title { font-size: 17px; }
+  .flame-game .stars { font-size: 12px; }
+  .flame-game .game-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 14px; padding: 0 12px 24px; max-width: 620px; }
+  .flame-scene { min-height: 270px; }
+  .flame-scene-title { top: 18px; left: 18px; right: 12px; }
+  .flame-scene-title span { font-size: 9px; letter-spacing: 1.3px; }
+  .flame-scene-title b { font-size: 18px; max-width: 180px; }
+  .flame-sun { width: 50px; height: 50px; top: 70px; right: 80px; }
+  .cloud-one { top: 105px; left: 40%; }
+  .cloud-two { top: 50px; }
+  .flame-hill { bottom: 30px; height: 95px; }
+  .flame-character { width: 180px; left: 1%; bottom: 36px; }
+  .flame-egg-wrap { right: 13%; bottom: 103px; }
+  .flame-game .egg-holder { width: 62px; }
+  .flame-game .pedestal { width: 82px; height: 10px; }
+  .flame-egg-label { margin-top: 9px; font-size: 10px; }
+  .flame-dialogue { bottom: 40px; left: 47%; right: 12px; min-height: 80px; padding: 10px 12px; border-radius: 16px; }
+  .flame-dialogue::before { top: 25px; left: -9px; transform: rotate(-45deg); }
+  .flame-speaker { font-size: 8px; }
+  .flame-dialogue p { font-size: 13px; margin-top: 4px; }
+  .flame-progress { bottom: 11px; font-size: 11px; }
+  .flame-grass { bottom: 28px; font-size: 16px; }
+  .flame-game .quiz { padding: 16px; gap: 12px; border-radius: 26px; }
+  .flame-game .prompt { font-size: 38px; }
+  .flame-game .choice { min-height: 64px; font-size: 32px; }
+  .flame-quiz-heading > span { font-size: 9px; letter-spacing: 1px; }
+  .apple-workshop { padding: 10px; }
+  .apple-group { gap: 5px 2px; }
+  .flame-scene.hatching { min-height: 340px; }
+  .flame-scene.hatching .flame-egg-wrap { bottom: 108px; right: calc(50% - 56px); }
+  .flame-scene.hatching .egg-holder { width: 112px; }
+  .flame-scene.hatching .flame-dialogue { left: 16px; min-height: 54px; bottom: 32px; }
+  .flame-scene.hatching .flame-dialogue::before { display: none; }
+  .flame-scene.peeking .flame-egg-wrap::before { top: 48px; width: 24px; height: 17px; }
+  .flame-game .emerge { width: 185px; }
+}
+@media (max-width: 370px) { .flame-character { width: 158px; left: -6px; } .flame-game .stars { font-size: 10px; } .flame-scene-title b { font-size: 16px; max-width: 155px; } }
+@media (max-width: 600px) { .flame-mode-main { padding: 0 14px 24px; } .flame-mode-mascot { width: 125px; } .flame-mode-options { gap: 12px; } .flame-mode-option { padding: 16px 10px; gap: 8px; } .flame-mode-option b { font-size: 30px; } .flame-mode-option strong { font-size: 14px; } .flame-mode-option > span:not(.flame-mode-icon) { font-size: 12px; } .flame-mode-option em { font-size: 12px; padding: 10px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; scroll-behavior: auto !important; }
+  .flame-game .particle, .flame-game .confetti { display: none; }
+}

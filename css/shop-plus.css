@@ -1,0 +1,106 @@
+/* =====================================================================
+   BOUTIQUE — objets animés, rareté Mythique, promos, collection, défilé
+   (objets : js/wardrobe-items.js)
+   ===================================================================== */
+
+/* ---------- animations des objets (dans les dessins SVG) ----------
+   Les mouvements s'appliquent à des groupes sans attribut transform ;
+   scintillement et pulsation ne jouent que sur l'opacité. */
+.outfit .w-float, .item-icon .w-float { animation: w-float 2.4s ease-in-out infinite; }
+.outfit .w-bob, .item-icon .w-bob { animation: w-bob 1.4s ease-in-out infinite; }
+.outfit .w-boing, .item-icon .w-boing { transform-box: view-box; transform-origin: 0 0; animation: w-boing 1.2s ease-in-out infinite; }
+.outfit .w-boing.d2, .item-icon .w-boing.d2 { animation-delay: -.6s; }
+.outfit .w-swing, .item-icon .w-swing { transform-box: view-box; transform-origin: 0 0; animation: w-swing 1.8s ease-in-out infinite alternate; }
+.outfit .w-spin, .item-icon .w-spin { transform-box: view-box; transform-origin: 0 0; animation: w-spin 1.6s linear infinite; }
+.outfit .w-flap, .item-icon .w-flap { transform-box: view-box; animation: w-flap .9s ease-in-out infinite alternate; }
+.outfit .w-flap.r, .item-icon .w-flap.r { animation-name: w-flap-r; }
+.outfit .w-flicker, .item-icon .w-flicker { transform-box: fill-box; transform-origin: 50% 100%; animation: w-flicker .35s ease-in-out infinite alternate; }
+.outfit .w-flicker.d2, .item-icon .w-flicker.d2 { animation-duration: .25s; }
+.outfit .w-twinkle, .item-icon .w-twinkle { animation: w-twinkle 1.8s ease-in-out infinite; }
+.outfit .w-blink, .item-icon .w-blink { animation: w-blink 1.2s steps(2, jump-none) infinite; }
+.outfit .w-glow, .item-icon .w-glow { animation: w-glow 3s ease-in-out infinite; }
+.outfit .w-pulse, .item-icon .w-pulse { animation: w-pulse 1.6s ease-in-out infinite; }
+.outfit .w-pulse.d2, .item-icon .w-pulse.d2 { animation-delay: -.8s; }
+.outfit .w-zap, .item-icon .w-zap { animation: w-zap 1.4s steps(1, end) infinite; }
+.outfit .w-hue, .item-icon .w-hue { animation: w-hue 4s linear infinite; }
+.outfit .w-swim, .item-icon .w-swim { animation: w-swim 3s ease-in-out infinite; }
+.outfit .w-rise, .item-icon .w-rise { animation: w-rise 3s ease-out infinite; }
+.outfit .w-fall, .item-icon .w-fall { animation: w-fall 4s linear infinite; }
+.outfit .w-shoot, .item-icon .w-shoot { animation: w-shoot 2.6s ease-in infinite; }
+.outfit-aura, .outfit-pet { pointer-events: none; }
+
+@keyframes w-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes w-bob { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px) scale(1.02, .98); } 60% { transform: translateY(0); } }
+@keyframes w-boing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes w-swing { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+@keyframes w-spin { to { transform: rotate(360deg); } }
+@keyframes w-flap { from { transform: rotate(6deg); } to { transform: rotate(-10deg); } }
+@keyframes w-flap-r { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
+@keyframes w-flicker { from { transform: scale(.85, .9); } to { transform: scale(1.1, 1.15); } }
+@keyframes w-twinkle { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes w-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes w-glow { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@keyframes w-pulse { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes w-zap { 0%, 60% { opacity: 0; } 62%, 70% { opacity: 1; } 72% { opacity: .2; } 74%, 82% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes w-hue { to { filter: hue-rotate(360deg); } }
+@keyframes w-swim { 0%, 100% { transform: translateX(-5px); } 50% { transform: translateX(5px) translateY(-3px); } }
+@keyframes w-rise { 0% { opacity: 0; transform: translateY(10px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-70px); } }
+@keyframes w-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(20px, 230px) rotate(240deg); } }
+@keyframes w-shoot { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(160px, 70px); } }
+
+/* ---------- rareté Mythique : cadre arc-en-ciel qui tourne ---------- */
+.shop-item.rar-mythique { border-color: transparent; background:
+  linear-gradient(#fff, #fff) padding-box,
+  conic-gradient(from var(--myth, 0deg), #ff6b6b, #ffd43b, #69db7c, #4dabf7, #cc5de8, #ff6b6b) border-box;
+  box-shadow: 0 4px 0 #9775fa, 0 0 18px rgba(204, 93, 232, .45); animation: myth-turn 4s linear infinite; }
+.shop-item.rar-mythique .rarity { background: linear-gradient(90deg, #ff6b6b, #ffd43b, #69db7c, #4dabf7, #cc5de8); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.3); }
+@property --myth { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes myth-turn { to { --myth: 360deg; } }
+
+/* ---------- promos du jour ---------- */
+.shop-item .deal { position: absolute; top: 14px; right: -8px; z-index: 2; background: #e03131; color: #fff; font-weight: 900; font-size: 12px; font-style: normal;
+  padding: 2px 7px; border-radius: 8px; transform: rotate(10deg); box-shadow: 0 2px 0 #a61e1e; animation: deal-wiggle 1.6s ease-in-out infinite; }
+.shop-item s { opacity: .6; font-size: 12px; margin-right: 3px; }
+@keyframes deal-wiggle { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-4deg) scale(1.1); } }
+.shop-slot.deals { background: linear-gradient(135deg, #ff922b, #e03131); color: #fff; }
+.shop-slot.deals.on { box-shadow: 0 0 0 3px #ffd43b; }
+
+/* ---------- collection, tenue surprise, défilé ---------- */
+.shop-collection { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 800; font-size: 14px; color: #5f3dc4; }
+.shop-collection .bar-c { flex: 1; height: 10px; border-radius: 6px; background: #e5dbff; overflow: hidden; }
+.shop-collection .bar-c i { display: block; height: 100%; background: linear-gradient(90deg, #845ef7, #cc5de8); border-radius: 6px; }
+.shop-fun { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+.shop-fun button { padding: 8px 14px; font-size: 15px; border-radius: 14px; }
+.shop-figure.posing .dragon { animation: none; }
+.catwalk-flash { position: fixed; inset: 0; z-index: 70; background: #fff; pointer-events: none; animation: cw-flash .35s ease-out forwards; }
+@keyframes cw-flash { from { opacity: .85; } to { opacity: 0; } }
+.catwalk-spot { position: absolute; inset: -20px; z-index: 0; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.95), rgba(255,236,153,.5) 40%, transparent 70%); animation: cw-spot 1.2s ease-in-out infinite alternate; }
+@keyframes cw-spot { from { opacity: .6; transform: scale(.95); } to { opacity: 1; transform: scale(1.05); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .outfit *, .item-icon *, .shop-item.rar-mythique, .shop-item .deal, .catwalk-spot { animation: none !important; }
+}
+
+/* ---------- temps de boutique : sablier, badge, vitrine fermée ---------- */
+.shop-timer { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; background: #fff; color: #2f6d5c;
+  font-weight: 900; font-size: 16px; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-variant-numeric: tabular-nums; }
+.shop-timer.low { background: #ffe9c2; color: #b46a00; }
+.shop-timer.last { background: #ffd6d6; color: #c0262d; animation: shopTimerPulse .8s ease-in-out infinite; }
+@keyframes shopTimerPulse { 50% { transform: scale(1.12); } }
+.shop-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.3); font-size: 13px; vertical-align: middle; }
+.shop-badge.closed { background: #6b5b95; }
+.screen.shop-closed { min-height: 100vh; background: linear-gradient(#3b3363, #6b5b95); color: #fff; }
+.closed-main { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 16px; max-width: 560px; margin: 0 auto; }
+.closed-main h2 { margin: 4px 0 0; font-size: 26px; }
+.closed-main p { margin: 0; font-size: 18px; line-height: 1.4; }
+.closed-sign { margin-top: 8px; padding: 10px 26px; border-radius: 14px; background: #c0262d; font-weight: 900; font-size: 28px; letter-spacing: 3px;
+  box-shadow: 0 6px 0 #7d1419; transform-origin: top center; animation: closedSwing 3s ease-in-out infinite; }
+@keyframes closedSwing { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.closed-figure { position: relative; width: 190px; }
+.closed-figure .dragon { width: 100%; height: auto; filter: saturate(.7); }
+.closed-figure .zzz { position: absolute; top: 4px; right: -8px; font-size: 36px; animation: zzzFloat 2.4s ease-in-out infinite; }
+@keyframes zzzFloat { 0% { transform: translate(0,10px) scale(.7); opacity: 0; } 40% { opacity: 1; } 100% { transform: translate(18px,-30px) scale(1.2); opacity: 0; } }
+.closed-count { font-size: 20px !important; }
+.closed-count b { display: inline-block; min-width: 76px; padding: 4px 12px; border-radius: 12px; background: rgba(255,255,255,.18); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .closed-sign, .closed-figure .zzz, .shop-timer.last { animation: none; } }

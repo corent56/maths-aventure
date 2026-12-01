@@ -1,0 +1,121 @@
+/* =====================================================================
+   JOUEURS : « Qui es-tu ? », création de profil, code secret, barre du joueur
+   ===================================================================== */
+.screen.login { align-items: center; padding: 24px 16px 32px; }
+.screen.login:not(.create):not(.code) { justify-content: center; }
+.pl-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 760px; }
+.pl-card { width: 150px; padding: 16px 10px 14px; border-radius: 28px; background: #fff; border: 6px solid #ffb84d; box-shadow: 0 8px 0 rgba(0,0,0,.13);
+  display: flex; flex-direction: column; align-items: center; gap: 4px; animation: cardPop .45s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--i, 0) * .06s); }
+.pl-card:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0,0,0,.13); }
+.pl-card b { font-size: 22px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-card small { font-size: 13px; font-weight: 800; color: #6b7390; }
+.pl-avatar { font-size: 58px; line-height: 1.1; animation: bob 2.4s ease-in-out infinite; }
+.pl-card.new { border-style: dashed; border-color: #9bb8d8; background: rgba(255,255,255,.7); }
+.pl-card.new .pl-avatar { font-size: 42px; line-height: 1.5; animation: none; }
+.pl-msg { margin: 0 0 14px; padding: 8px 16px; border-radius: 16px; background: #fff6cf; border: 2px solid #ffd43b; font-weight: 800; text-align: center; }
+
+.save-bar { margin-top: 26px; max-width: 620px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center;
+  padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,.8); font-size: 15px; font-weight: 700; color: #4a5372; }
+.save-bar.ok { background: #e7f8ee; color: #23784a; }
+.save-bar.warn { background: #fff4e5; color: #8a5a00; }
+.pl-tools { margin-top: 12px; }
+.pl-link { background: transparent; color: #3e5f8a; text-decoration: underline; font-weight: 700; font-size: 14px; cursor: pointer; padding: 6px; }
+.pl-btn { background: #ff9f43; color: #fff; font-weight: 900; font-size: 21px; padding: 15px 26px; border-radius: 20px; box-shadow: 0 6px 0 #d97e22; }
+.pl-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d97e22; }
+.pl-btn.small { font-size: 15px; padding: 9px 14px; border-radius: 14px; box-shadow: 0 4px 0 #d97e22; }
+
+/* création du profil */
+.screen.login .bar { width: 100%; max-width: 720px; }
+.pl-form { width: min(560px, 100%); display: flex; flex-direction: column; gap: 18px; align-items: stretch; }
+.pl-field { display: flex; flex-direction: column; gap: 8px; font-weight: 900; font-size: 19px; }
+.pl-field small { font-weight: 700; font-size: 13px; color: #6b7390; }
+.pl-field input { font: inherit; font-size: 26px; font-weight: 800; padding: 12px 16px; border-radius: 18px; border: 4px solid #cfe0f3; background: #fff; color: #2d3250; }
+.pl-field input:focus { outline: none; border-color: #ff9f43; }
+.pl-field input.bad { border-color: #ff6b6b; animation: nope .4s; }
+.pl-avatars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.pl-av { aspect-ratio: 1; font-size: 30px; border-radius: 16px; background: rgba(255,255,255,.8); border: 3px solid transparent; }
+.pl-av.on { background: #fff; border-color: #ff9f43; box-shadow: 0 4px 0 #f3c08a; transform: scale(1.08); }
+.pl-code-slots { display: flex; align-items: center; gap: 10px; }
+.pl-code-slots i { width: 54px; height: 54px; border-radius: 16px; background: #fff; border: 3px dashed #b5c3d6; display: grid; place-items: center; font-style: normal; font-size: 30px; }
+.pl-code-slots.lg { justify-content: center; }
+.pl-code-slots.lg i { width: 72px; height: 72px; font-size: 40px; }
+.pl-code-slots.bad i { border-color: #ff6b6b; animation: nope .4s; }
+.pl-pics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.pl-pics.lg { grid-template-columns: repeat(3, 1fr); max-width: 320px; margin: 0 auto; }
+.pl-pic { aspect-ratio: 1; font-size: 32px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+.pl-pics.lg .pl-pic { font-size: 44px; }
+.pl-pic:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.12); }
+.pl-pic:disabled { opacity: .4; }
+.pl-form .pl-btn { align-self: center; margin-top: 6px; }
+
+/* barre du joueur sur l'accueil */
+.player-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; padding: 6px 8px 6px 14px;
+  border-radius: 999px; background: rgba(255,255,255,.85); box-shadow: 0 4px 0 rgba(0,0,0,.08); }
+.pb-who { display: flex; align-items: center; gap: 6px; font-size: 20px; margin-right: 4px; }
+.pb-avatar { font-size: 30px; }
+.pb-btn { padding: 8px 12px; border-radius: 999px; background: #eef3fa; font-weight: 800; font-size: 14px; }
+.pb-btn:active { transform: translateY(2px); }
+.save-status { margin: 14px 0 0; font-size: 13px; font-weight: 700; color: #4a5372; opacity: .8; text-align: center; }
+.save-status:empty { display: none; }
+
+@media (max-width: 520px) {
+  .pl-card { width: 132px; }
+  .pl-avatars { grid-template-columns: repeat(4, 1fr); }
+  .pl-pics { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .pl-pic { font-size: 26px; }
+}
+.pl-card.new b { white-space: normal; font-size: 18px; line-height: 1.15; }
+
+/* changer d'avatar */
+.pb-who { background: transparent; padding: 2px 6px 2px 0; border-radius: 999px; }
+.pb-who:active { transform: scale(.96); }
+.pb-avatar { position: relative; }
+.pb-edit { position: absolute; right: -8px; bottom: -4px; font-size: 13px; font-style: normal; background: #fff; border-radius: 50%; padding: 1px 2px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.pl-preview { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 30px; border-radius: 28px; background: #fff; border: 6px solid #ffb84d; box-shadow: 0 8px 0 rgba(0,0,0,.12); }
+.pl-preview .pl-avatar { font-size: 80px; }
+.pl-preview b { font-size: 24px; }
+.pl-preview small { font-weight: 800; color: #6b7390; font-size: 14px; }
+.pl-btn:disabled { opacity: .5; box-shadow: none; cursor: default; }
+
+/* photo comme avatar */
+.pl-photo { width: 1.15em; height: 1.15em; border-radius: 50%; object-fit: cover; display: inline-block; vertical-align: middle;
+  border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); background: #fff; }
+.pl-photo.mini { width: 1.3em; height: 1.3em; border-width: 2px; }
+.pl-preview.small { padding: 8px 18px; }
+.pl-preview.small .pl-avatar { font-size: 64px; }
+.pb-avatar .pl-photo { width: 34px; height: 34px; }
+.pl-photo-tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.pl-btn.small.alt { background: #4d96ff; box-shadow: 0 4px 0 #2f6fd1; cursor: pointer; }
+
+/* caméra */
+.cam-card { gap: 12px; }
+.cam-view { position: relative; width: min(300px, 70vw); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; overflow: hidden; background: #2d3250; border: 6px solid #ffb84d; }
+.cam-view video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.cam-frame { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 4px rgba(255,255,255,.7); pointer-events: none; }
+.cam-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.cam-flash.on { animation: flash .4s ease-out; }
+.save-bar.tip { background: #eef4ff; color: #2f4f86; margin-top: 18px; }
+.save-bar.tip + .save-bar { margin-top: 8px; }
+
+/* classe du joueur */
+.pl-classes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pl-class { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: 22px; background: rgba(255,255,255,.85);
+  border: 4px solid transparent; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
+.pl-class span { font-size: 42px; line-height: 1.1; }
+.pl-class b { font-size: 26px; }
+.pl-class small { font-size: 13px; font-weight: 700; color: #6b7390; }
+.pl-class.on { background: #fff; border-color: #ff9f43; box-shadow: 0 5px 0 #f3c08a; transform: scale(1.03); }
+.pl-field.missing .pl-class { border-color: #ff9b9b; animation: nope .4s; }
+.bad-text { color: #e63950; font-weight: 800; }
+.screen.login.classe .pl-classes { width: min(440px, 100%); }
+.screen.login.classe .pl-class { padding: 22px 10px; }
+.screen.login.classe .pl-class span { font-size: 64px; }
+.pl-hint { margin-top: 16px; max-width: 440px; text-align: center; font-weight: 700; color: #4a5372; }
+.class-chip { margin-left: 8px; padding: 4px 12px; border-radius: 999px; background: #fff; font-weight: 900; font-size: .8em; box-shadow: 0 3px 0 rgba(0,0,0,.1); vertical-align: middle; }
+.other-classes { margin-top: 12px; }
+
+/* mot de passe de la famille (sauvegardes partagées) */
+.pl-unlock { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; align-items: stretch; text-align: center; }
+.pl-unlock input { font: inherit; font-size: 24px; font-weight: 800; padding: 12px 16px; border-radius: 18px; border: 4px solid #cfe0f3; background: #fff; color: #2d3250; text-align: center; }
+.pl-unlock input:focus { outline: none; border-color: #ff9f43; }
+.pl-unlock .pl-btn { align-self: center; }

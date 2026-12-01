@@ -1,0 +1,90 @@
+/* =====================================================================
+   COMPAGNONS — couleurs et formes, décors de leurs scènes, bande d'amis.
+   Les animations (respiration, clignement, parole, joie) viennent de
+   adventure.css : les dessins réutilisent les classes du dragon.
+   ===================================================================== */
+
+/* ---------- couleurs : forme 0 (Facile), 1 (Moyen), 2 (Expert) ---------- */
+.dragon.companion-owl { --dragon-skin: #a995dc; --dragon-wing: #7a67c4; }
+.dragon.companion-owl.form-1 { --dragon-skin: #8fa3e6; --dragon-wing: #4b64c2; }
+.dragon.companion-owl.form-2 { --dragon-skin: #8c7fd2; --dragon-wing: #f2c75c; }
+
+.dragon.companion-otter { --dragon-skin: #c0916a; --dragon-wing: #8d6446; --comp-dark: #8d6446; }
+.dragon.companion-otter.form-1 { --dragon-skin: #b98a64; --dragon-wing: #4fa7d6; }
+.dragon.companion-otter.form-2 { --dragon-skin: #b4855f; --dragon-wing: #f2c75c; }
+
+.dragon.companion-fox { --dragon-skin: #f08a3c; --dragon-wing: #f08a3c; --comp-dark: #6b3a1c; }
+.dragon.companion-fox.form-1 { --dragon-skin: #ea7b33; }
+.dragon.companion-fox.form-2 { --dragon-skin: #f3a640; --comp-dark: #a8641d; }
+
+/* accessoires gagnés en Moyen et Expert (écharpe, lunettes, couronne de fleurs) */
+.dragon .comp-extra { opacity: 0; transform: translateY(-6px); transform-box: fill-box; transform-origin: center; transition: opacity .5s, transform .5s; }
+.dragon.form-1 .comp-extra, .dragon.form-2 .comp-extra { opacity: 1; transform: none; }
+.dragon.form-2 .comp-goggles circle[fill="#bfeaff"] { fill: #ffe89a; }
+.dragon.form-2 .comp-scarf path { fill: #ffd15c; }
+
+/* ---------- décors des scènes ---------- */
+.flame-scene.peeking .flame-egg-wrap::before { background: var(--paw, #7dc5a2); }
+
+/* Comète : la forêt étoilée */
+.flame-scene.scene-foret {
+  background:
+    radial-gradient(circle at 18% 22%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 42% 12%, #fff 0 1.2px, transparent 2px),
+    radial-gradient(circle at 64% 30%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 84% 52%, #fff 0 1.2px, transparent 2px),
+    radial-gradient(circle at 30% 46%, #fff 0 1px, transparent 2px),
+    linear-gradient(#27305f 0%, #4b4f92 63%, #3b5f6e 63%);
+  border-color: #3b4378;
+}
+.scene-foret .flame-scene-title span { color: #c9c6ff; }
+.scene-foret .flame-scene-title b { color: #fff; }
+.scene-foret .flame-sun { background: #fff4c2; box-shadow: 0 0 0 16px #fff4c222, 0 0 40px 30px #fff4c233; }
+.scene-foret .flame-sun::after { content: ""; position: absolute; inset: 0 -12% 0 auto; width: 70%; border-radius: 50%; background: #3e4486; }
+.scene-foret .flame-cloud { opacity: .18; }
+.scene-foret .hill-back { background: #3a4a85; }
+.scene-foret .hill-front { background: #46628a; }
+.scene-foret .flame-grass { color: #a9b9ec; }
+.scene-foret .flame-grass span { color: #fff3a8; }
+.scene-foret .flame-egg-label, .scene-foret .flame-progress { color: #e6e4ff; }
+
+/* Plouf : la rivière chantante */
+.flame-scene.scene-riviere {
+  background: linear-gradient(#d4efff 0%, #eef9ff 55%, #7cc8ea 55%, #5db6e0 63%, #e8d9a8 63%);
+  border-color: #bfdcea;
+}
+.scene-riviere .flame-scene-title span { color: #3f7f9c; }
+.scene-riviere .hill-back { background: #8fc8b0; }
+.scene-riviere .hill-front { background: #a9d7a0; }
+.scene-riviere .flame-grass { color: #4b9a7a; }
+.scene-riviere .flame-grass span { color: #ffffff; }
+.scene-riviere .flame-cloud { opacity: .9; }
+
+/* Brindille : le bois d'automne */
+.flame-scene.scene-automne {
+  background: linear-gradient(#ffe8cc 0%, #fff3dc 63%, #e9b874 63%);
+  border-color: #efd2a9;
+}
+.scene-automne .flame-scene-title span { color: #a55a1f; }
+.scene-automne .flame-sun { background: #ffb85c; box-shadow: 0 0 0 18px #ffb85c2b, 0 0 0 38px #ffc47a22; }
+.scene-automne .hill-back { background: #d9824a; }
+.scene-automne .hill-front { background: #e9a35a; }
+.scene-automne .flame-grass { color: #b5562a; }
+.scene-automne .flame-grass span { color: #ffe08a; }
+
+/* ---------- la bande de compagnons (écran des aventures) ---------- */
+.companion-parade { display: flex; justify-content: center; align-items: flex-end; gap: clamp(2px, 2vw, 20px); margin: 4px auto 14px; }
+.companion-pick { background: transparent; padding: 4px 2px 8px; min-width: 0; border-radius: 22px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  animation: cardPop .5s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--i) * .12s); position: relative; }
+.companion-pick:hover { background: #fffdf2; }
+.companion-pick:active { transform: scale(.96); }
+.companion-figure { display: block; width: clamp(64px, 19vw, 130px); }
+.companion-pick b { font-size: clamp(13px, 2.6vw, 16px); color: #3d5f52; }
+
+/* ---------- choix de difficulté : le compagnon déjà éclos ---------- */
+.tc-figure { width: 120px; margin: -6px auto 0; }
+.tc-figure .rw-wrap { display: block; }
+
+/* ---------- album et carte de récompense ---------- */
+.card-rw .dragon { width: 110px; max-width: 100%; margin: auto; }
+.reward-media .rw-wrap:has(.dragon) { border-radius: 0; }

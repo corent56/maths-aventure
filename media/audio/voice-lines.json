@@ -1,0 +1,2512 @@
+[
+  {
+    "text": "Coucou ! Moi, c'est Flammèche. Tu viens compter avec moi ?",
+    "key": "flame_intro",
+    "mood": "wonder"
+  },
+  {
+    "text": "Oui ! Tu as réuni les deux groupes !",
+    "key": "flame_praise_0",
+    "mood": "praise"
+  },
+  {
+    "text": "Bien joué ! Mon œuf se réveille !",
+    "key": "flame_praise_1",
+    "mood": "praise"
+  },
+  {
+    "text": "Tu as trouvé ! Tape dans ma patte !",
+    "key": "flame_praise_2",
+    "mood": "praise"
+  },
+  {
+    "text": "Bravo ! On fait une belle équipe !",
+    "key": "flame_praise_3",
+    "mood": "praise"
+  },
+  {
+    "text": "Trois réussites à la suite ! Mes ailes en frétillent !",
+    "key": "flame_streak",
+    "mood": "praise"
+  },
+  {
+    "text": "On prend notre temps. Regarde, on peut compter ensemble.",
+    "key": "flame_retry",
+    "mood": "gentle"
+  },
+  {
+    "text": "À toi de jouer. Je te laisse réfléchir !",
+    "key": "flame_think",
+    "mood": "instruction"
+  },
+  {
+    "text": "Oh… Tu entends ? Quelque chose bouge dans l'œuf !",
+    "key": "flame_suspense",
+    "mood": "suspense"
+  },
+  {
+    "text": "Une petite patte… Encore un effort !",
+    "key": "flame_peek",
+    "mood": "wonder"
+  },
+  {
+    "text": "Coucou ! C'est moi, Flammèche ! Grâce à toi, la magie de mon œuf s'est réveillée !",
+    "key": "flame_done_0",
+    "mood": "wonder"
+  },
+  {
+    "text": "Waouh ! Regarde mes nouvelles ailes ! Elles ont grandi grâce à toi !",
+    "key": "flame_done_1",
+    "mood": "wonder"
+  },
+  {
+    "text": "Oh ! Mes ailes brillent comme le soleil ! Tu es un formidable compagnon d'aventure !",
+    "key": "flame_done_2",
+    "mood": "wonder"
+  },
+  {
+    "key": "add_1_1",
+    "text": "Combien font 1 plus 1 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_1_2",
+    "text": "Combien font 1 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_1_3",
+    "text": "Combien font 1 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_1_4",
+    "text": "Combien font 1 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_1_5",
+    "text": "Combien font 1 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_1_6",
+    "text": "Combien font 1 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_1_7",
+    "text": "Combien font 1 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_1_8",
+    "text": "Combien font 1 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_1_9",
+    "text": "Combien font 1 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_1",
+    "text": "Combien font 2 plus 1 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_2",
+    "text": "Combien font 2 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_3",
+    "text": "Combien font 2 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_4",
+    "text": "Combien font 2 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_5",
+    "text": "Combien font 2 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_6",
+    "text": "Combien font 2 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_7",
+    "text": "Combien font 2 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_8",
+    "text": "Combien font 2 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_9",
+    "text": "Combien font 2 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_10",
+    "text": "Combien font 2 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_11",
+    "text": "Combien font 2 plus 11 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_12",
+    "text": "Combien font 2 plus 12 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_13",
+    "text": "Combien font 2 plus 13 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_14",
+    "text": "Combien font 2 plus 14 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_15",
+    "text": "Combien font 2 plus 15 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_16",
+    "text": "Combien font 2 plus 16 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_17",
+    "text": "Combien font 2 plus 17 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_2_18",
+    "text": "Combien font 2 plus 18 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_1",
+    "text": "Combien font 3 plus 1 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_2",
+    "text": "Combien font 3 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_3",
+    "text": "Combien font 3 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_4",
+    "text": "Combien font 3 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_5",
+    "text": "Combien font 3 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_6",
+    "text": "Combien font 3 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_7",
+    "text": "Combien font 3 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_8",
+    "text": "Combien font 3 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_9",
+    "text": "Combien font 3 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_10",
+    "text": "Combien font 3 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_11",
+    "text": "Combien font 3 plus 11 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_12",
+    "text": "Combien font 3 plus 12 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_13",
+    "text": "Combien font 3 plus 13 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_14",
+    "text": "Combien font 3 plus 14 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_15",
+    "text": "Combien font 3 plus 15 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_16",
+    "text": "Combien font 3 plus 16 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_3_17",
+    "text": "Combien font 3 plus 17 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_1",
+    "text": "Combien font 4 plus 1 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_2",
+    "text": "Combien font 4 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_3",
+    "text": "Combien font 4 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_4",
+    "text": "Combien font 4 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_5",
+    "text": "Combien font 4 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_6",
+    "text": "Combien font 4 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_7",
+    "text": "Combien font 4 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_8",
+    "text": "Combien font 4 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_9",
+    "text": "Combien font 4 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_10",
+    "text": "Combien font 4 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_11",
+    "text": "Combien font 4 plus 11 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_12",
+    "text": "Combien font 4 plus 12 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_13",
+    "text": "Combien font 4 plus 13 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_14",
+    "text": "Combien font 4 plus 14 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_15",
+    "text": "Combien font 4 plus 15 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_4_16",
+    "text": "Combien font 4 plus 16 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_1",
+    "text": "Combien font 5 plus 1 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_2",
+    "text": "Combien font 5 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_3",
+    "text": "Combien font 5 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_4",
+    "text": "Combien font 5 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_5",
+    "text": "Combien font 5 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_6",
+    "text": "Combien font 5 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_7",
+    "text": "Combien font 5 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_8",
+    "text": "Combien font 5 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_9",
+    "text": "Combien font 5 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_10",
+    "text": "Combien font 5 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_11",
+    "text": "Combien font 5 plus 11 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_12",
+    "text": "Combien font 5 plus 12 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_13",
+    "text": "Combien font 5 plus 13 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_14",
+    "text": "Combien font 5 plus 14 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_5_15",
+    "text": "Combien font 5 plus 15 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_1",
+    "text": "Combien font 6 plus 1 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_2",
+    "text": "Combien font 6 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_3",
+    "text": "Combien font 6 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_4",
+    "text": "Combien font 6 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_5",
+    "text": "Combien font 6 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_6",
+    "text": "Combien font 6 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_7",
+    "text": "Combien font 6 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_8",
+    "text": "Combien font 6 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_9",
+    "text": "Combien font 6 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_10",
+    "text": "Combien font 6 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_11",
+    "text": "Combien font 6 plus 11 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_12",
+    "text": "Combien font 6 plus 12 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_13",
+    "text": "Combien font 6 plus 13 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_6_14",
+    "text": "Combien font 6 plus 14 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_1",
+    "text": "Combien font 7 plus 1 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_2",
+    "text": "Combien font 7 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_3",
+    "text": "Combien font 7 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_4",
+    "text": "Combien font 7 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_5",
+    "text": "Combien font 7 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_6",
+    "text": "Combien font 7 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_7",
+    "text": "Combien font 7 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_8",
+    "text": "Combien font 7 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_9",
+    "text": "Combien font 7 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_10",
+    "text": "Combien font 7 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_11",
+    "text": "Combien font 7 plus 11 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_12",
+    "text": "Combien font 7 plus 12 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_7_13",
+    "text": "Combien font 7 plus 13 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_1",
+    "text": "Combien font 8 plus 1 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_2",
+    "text": "Combien font 8 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_3",
+    "text": "Combien font 8 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_4",
+    "text": "Combien font 8 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_5",
+    "text": "Combien font 8 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_6",
+    "text": "Combien font 8 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_7",
+    "text": "Combien font 8 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_8",
+    "text": "Combien font 8 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_9",
+    "text": "Combien font 8 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_10",
+    "text": "Combien font 8 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_11",
+    "text": "Combien font 8 plus 11 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_8_12",
+    "text": "Combien font 8 plus 12 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_1",
+    "text": "Combien font 9 plus 1 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_2",
+    "text": "Combien font 9 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_3",
+    "text": "Combien font 9 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_4",
+    "text": "Combien font 9 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_5",
+    "text": "Combien font 9 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_6",
+    "text": "Combien font 9 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_7",
+    "text": "Combien font 9 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_8",
+    "text": "Combien font 9 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_9",
+    "text": "Combien font 9 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_10",
+    "text": "Combien font 9 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_9_11",
+    "text": "Combien font 9 plus 11 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_10_2",
+    "text": "Combien font 10 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_10_3",
+    "text": "Combien font 10 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_10_4",
+    "text": "Combien font 10 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_10_5",
+    "text": "Combien font 10 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_10_6",
+    "text": "Combien font 10 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_10_7",
+    "text": "Combien font 10 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_10_8",
+    "text": "Combien font 10 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_10_9",
+    "text": "Combien font 10 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_10_10",
+    "text": "Combien font 10 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_11_2",
+    "text": "Combien font 11 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_11_3",
+    "text": "Combien font 11 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_11_4",
+    "text": "Combien font 11 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_11_5",
+    "text": "Combien font 11 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_11_6",
+    "text": "Combien font 11 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_11_7",
+    "text": "Combien font 11 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_11_8",
+    "text": "Combien font 11 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_11_9",
+    "text": "Combien font 11 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_12_2",
+    "text": "Combien font 12 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_12_3",
+    "text": "Combien font 12 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_12_4",
+    "text": "Combien font 12 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_12_5",
+    "text": "Combien font 12 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_12_6",
+    "text": "Combien font 12 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_12_7",
+    "text": "Combien font 12 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_12_8",
+    "text": "Combien font 12 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_13_2",
+    "text": "Combien font 13 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_13_3",
+    "text": "Combien font 13 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_13_4",
+    "text": "Combien font 13 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_13_5",
+    "text": "Combien font 13 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_13_6",
+    "text": "Combien font 13 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_13_7",
+    "text": "Combien font 13 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_14_2",
+    "text": "Combien font 14 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_14_3",
+    "text": "Combien font 14 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_14_4",
+    "text": "Combien font 14 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_14_5",
+    "text": "Combien font 14 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_14_6",
+    "text": "Combien font 14 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_15_2",
+    "text": "Combien font 15 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_15_3",
+    "text": "Combien font 15 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_15_4",
+    "text": "Combien font 15 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_15_5",
+    "text": "Combien font 15 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_16_2",
+    "text": "Combien font 16 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_16_3",
+    "text": "Combien font 16 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_16_4",
+    "text": "Combien font 16 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_17_2",
+    "text": "Combien font 17 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_17_3",
+    "text": "Combien font 17 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "add_18_2",
+    "text": "Combien font 18 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_number_1",
+    "text": "1",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_2",
+    "text": "2",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_3",
+    "text": "3",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_4",
+    "text": "4",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_5",
+    "text": "5",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_6",
+    "text": "6",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_7",
+    "text": "7",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_8",
+    "text": "8",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_9",
+    "text": "9",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_10",
+    "text": "10",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_11",
+    "text": "11",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_12",
+    "text": "12",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_13",
+    "text": "13",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_14",
+    "text": "14",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_15",
+    "text": "15",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_16",
+    "text": "16",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_17",
+    "text": "17",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_18",
+    "text": "18",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_19",
+    "text": "19",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_number_20",
+    "text": "20",
+    "mood": "gentle"
+  },
+  {
+    "key": "name_dragon",
+    "text": "Flammèche le dragon",
+    "mood": "wonder"
+  },
+  {
+    "key": "tiers_cp-additions",
+    "text": "Petites additions. Choisis ta difficulté !",
+    "mood": "wonder"
+  },
+  {
+    "text": "Prêt pour le CP plus plus ? On va chercher des astuces pour calculer jusqu'à cent !",
+    "key": "flame_intro_cpplus",
+    "mood": "wonder"
+  },
+  {
+    "text": "Bienvenue dans mon aventure CE2 ! Calculs, tables et partages… On relève le défi ensemble ?",
+    "key": "flame_intro_ce2",
+    "mood": "wonder"
+  },
+  {
+    "text": "On prend notre temps. Je vais te montrer une astuce, étape par étape.",
+    "key": "flame_strategy_retry",
+    "mood": "gentle"
+  },
+  {
+    "text": "Bien joué ! Tu as trouvé la bonne stratégie !",
+    "key": "flame_strategy_praise_0",
+    "mood": "praise"
+  },
+  {
+    "text": "Exact ! Tu fais grandir tes pouvoirs de calcul !",
+    "key": "flame_strategy_praise_1",
+    "mood": "praise"
+  },
+  {
+    "text": "Bravo ! Ce défi ne t'a pas résisté !",
+    "key": "flame_strategy_praise_2",
+    "mood": "praise"
+  },
+  {
+    "text": "Tu as trouvé ! On forme une super équipe !",
+    "key": "flame_strategy_praise_3",
+    "mood": "praise"
+  },
+  {
+    "key": "tiers_flame-cpplus-calculs",
+    "text": "Les défis CP++. Choisis ta difficulté !",
+    "mood": "wonder"
+  },
+  {
+    "key": "tiers_flame-ce2-calculs",
+    "text": "Les défis CE2. Choisis ta difficulté !",
+    "mood": "wonder"
+  },
+  {
+    "key": "flame_cpplus_0_0",
+    "text": "Combien font 6 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_0_help",
+    "text": "Pars de 6 et avance de 2. Tu arrives à 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_1",
+    "text": "Combien font 16 moins 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_1_help",
+    "text": "Pars de 16 et recule de 3. Tu arrives à 13.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_2",
+    "text": "Combien faut-il ajouter à 3 pour faire 20 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_2_help",
+    "text": "Cherche combien il manque pour aller de 3 à 20. Avance de 7, puis de 10. Les deux sauts font 17. Le nombre manquant est 17.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_3",
+    "text": "Combien font 7 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_3_help",
+    "text": "Pars de 7 et avance de 3. Tu arrives à 10.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_4",
+    "text": "Combien font 17 moins 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_4_help",
+    "text": "Pars de 17 et recule de 4. Tu arrives à 13.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_5",
+    "text": "Combien faut-il ajouter à 5 pour faire 20 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_5_help",
+    "text": "Cherche combien il manque pour aller de 5 à 20. Avance de 5, puis de 10. Les deux sauts font 15. Le nombre manquant est 15.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_6",
+    "text": "Combien font 8 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_6_help",
+    "text": "Ajoute d'abord 2 à 8 pour atteindre 10. Puis ajoute les 2 qui restent. Tu obtiens 12.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_7",
+    "text": "Combien font 18 moins 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_7_help",
+    "text": "Pars de 18 et recule de 5. Tu arrives à 13.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_8",
+    "text": "Combien faut-il ajouter à 7 pour faire 20 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_8_help",
+    "text": "Cherche combien il manque pour aller de 7 à 20. Avance de 3, puis de 10. Les deux sauts font 13. Le nombre manquant est 13.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_9",
+    "text": "Combien font 9 plus 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_9_help",
+    "text": "Ajoute d'abord 1 à 9 pour atteindre 10. Puis ajoute les 4 qui restent. Tu obtiens 14.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_10",
+    "text": "Combien font 19 moins 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_10_help",
+    "text": "Pars de 19 et recule de 6. Tu arrives à 13.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_11",
+    "text": "Combien faut-il ajouter à 9 pour faire 20 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_11_help",
+    "text": "Cherche combien il manque pour aller de 9 à 20. Avance de 1, puis de 10. Les deux sauts font 11. Le nombre manquant est 11.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_12",
+    "text": "Combien font 10 plus 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_12_help",
+    "text": "Pars de 10 et avance de 6. Tu arrives à 16.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_13",
+    "text": "Combien font 20 moins 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_13_help",
+    "text": "Pars de 20 et recule de 7. Tu arrives à 13.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_14",
+    "text": "Combien faut-il ajouter à 11 pour faire 20 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_14_help",
+    "text": "Cherche combien il manque pour aller de 11 à 20. Avance de 9. Tu arrives à 20. Le nombre manquant est 9.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_15",
+    "text": "Combien font 11 plus 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_15_help",
+    "text": "Pars de 11 et avance de 2. Tu arrives à 13.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_16",
+    "text": "Combien font 16 moins 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_16_help",
+    "text": "Pars de 16 et recule de 8. Tu arrives à 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_17",
+    "text": "Combien faut-il ajouter à 13 pour faire 20 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_17_help",
+    "text": "Cherche combien il manque pour aller de 13 à 20. Avance de 7. Tu arrives à 20. Le nombre manquant est 7.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_18",
+    "text": "Combien font 12 plus 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_18_help",
+    "text": "Pars de 12 et avance de 3. Tu arrives à 15.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_19",
+    "text": "Combien font 17 moins 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_19_help",
+    "text": "Pars de 17 et recule de 9. Tu arrives à 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_20",
+    "text": "Combien faut-il ajouter à 15 pour faire 20 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_20_help",
+    "text": "Cherche combien il manque pour aller de 15 à 20. Avance de 5. Tu arrives à 20. Le nombre manquant est 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_21",
+    "text": "Combien font 13 plus 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_21_help",
+    "text": "Pars de 13 et avance de 4. Tu arrives à 17.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_22",
+    "text": "Combien font 18 moins 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_22_help",
+    "text": "Pars de 18 et recule de 10. Tu arrives à 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_0_23",
+    "text": "Combien faut-il ajouter à 17 pour faire 20 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_0_23_help",
+    "text": "Cherche combien il manque pour aller de 17 à 20. Avance de 3. Tu arrives à 20. Le nombre manquant est 3.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_0",
+    "text": "Combien font 18 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_0_help",
+    "text": "Ajoute d'abord 2 à 18 pour atteindre 20. Puis ajoute les 5 qui restent. Tu obtiens 25.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_1",
+    "text": "Combien font 25 moins 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_1_help",
+    "text": "Pars de 25 et recule de 7. Tu arrives à 18.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_2",
+    "text": "Combien faut-il ajouter à 12 pour faire 50 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_2_help",
+    "text": "Cherche combien il manque pour aller de 12 à 50. Avance de 8, puis de 30. Les deux sauts font 38. Le nombre manquant est 38.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_3",
+    "text": "Combien font 21 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_3_help",
+    "text": "Pars de 21 et avance de 8. Tu arrives à 29.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_4",
+    "text": "Combien font 28 moins 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_4_help",
+    "text": "Pars de 28 et recule de 8. Tu arrives à 20.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_5",
+    "text": "Combien faut-il ajouter à 16 pour faire 50 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_5_help",
+    "text": "Cherche combien il manque pour aller de 16 à 50. Avance de 4, puis de 30. Les deux sauts font 34. Le nombre manquant est 34.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_6",
+    "text": "Combien font 24 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_6_help",
+    "text": "Ajoute d'abord 6 à 24 pour atteindre 30. Puis ajoute les 3 qui restent. Tu obtiens 33.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_7",
+    "text": "Combien font 31 moins 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_7_help",
+    "text": "Pars de 31 et recule de 9. Tu arrives à 22.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_8",
+    "text": "Combien faut-il ajouter à 20 pour faire 50 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_8_help",
+    "text": "Cherche combien il manque pour aller de 20 à 50. Avance de 10, puis de 20. Les deux sauts font 30. Le nombre manquant est 30.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_9",
+    "text": "Combien font 27 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_9_help",
+    "text": "Pars de 27 et avance de 10. Tu arrives à 37.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_10",
+    "text": "Combien font 34 moins 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_10_help",
+    "text": "Pars de 34 et recule de 10. Tu arrives à 24.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_11",
+    "text": "Combien faut-il ajouter à 24 pour faire 50 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_11_help",
+    "text": "Cherche combien il manque pour aller de 24 à 50. Avance de 6, puis de 20. Les deux sauts font 26. Le nombre manquant est 26.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_12",
+    "text": "Combien font 30 plus 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_12_help",
+    "text": "Pars de 30 et avance de 7. Tu arrives à 37.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_13",
+    "text": "Combien font 37 moins 11 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_13_help",
+    "text": "Décompose 11 en 10 plus 1. Enlève d'abord 10 à 37 : il reste 27. Puis enlève 1. Il reste 26.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_14",
+    "text": "Combien faut-il ajouter à 28 pour faire 50 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_14_help",
+    "text": "Cherche combien il manque pour aller de 28 à 50. Avance de 2, puis de 20. Les deux sauts font 22. Le nombre manquant est 22.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_15",
+    "text": "Combien font 33 plus 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_15_help",
+    "text": "Ajoute d'abord 7 à 33 pour atteindre 40. Puis ajoute les 1 qui restent. Tu obtiens 41.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_16",
+    "text": "Combien font 40 moins 12 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_16_help",
+    "text": "Décompose 12 en 10 plus 2. Enlève d'abord 10 à 40 : il reste 30. Puis enlève 2. Il reste 28.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_17",
+    "text": "Combien faut-il ajouter à 32 pour faire 50 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_17_help",
+    "text": "Cherche combien il manque pour aller de 32 à 50. Avance de 8, puis de 10. Les deux sauts font 18. Le nombre manquant est 18.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_18",
+    "text": "Combien font 36 plus 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_18_help",
+    "text": "Ajoute d'abord 4 à 36 pour atteindre 40. Puis ajoute les 5 qui restent. Tu obtiens 45.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_19",
+    "text": "Combien font 43 moins 13 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_19_help",
+    "text": "Décompose 13 en 10 plus 3. Enlève d'abord 10 à 43 : il reste 33. Puis enlève 3. Il reste 30.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_20",
+    "text": "Combien faut-il ajouter à 36 pour faire 50 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_20_help",
+    "text": "Cherche combien il manque pour aller de 36 à 50. Avance de 4, puis de 10. Les deux sauts font 14. Le nombre manquant est 14.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_21",
+    "text": "Combien font 39 plus 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_21_help",
+    "text": "Pars de 39 et avance de 10. Tu arrives à 49.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_22",
+    "text": "Combien font 46 moins 14 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_22_help",
+    "text": "Décompose 14 en 10 plus 4. Enlève d'abord 10 à 46 : il reste 36. Puis enlève 4. Il reste 32.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_1_23",
+    "text": "Combien faut-il ajouter à 40 pour faire 50 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_1_23_help",
+    "text": "Cherche combien il manque pour aller de 40 à 50. Avance de 10. Tu arrives à 50. Le nombre manquant est 10.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_0",
+    "text": "Combien font 38 plus 13 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_0_help",
+    "text": "Décompose 13 en 10 plus 3. 38 plus 10 font 48. Ajoute encore 3 : tu obtiens 51.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_1",
+    "text": "Combien font 52 moins 12 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_1_help",
+    "text": "Décompose 12 en 10 plus 2. Enlève d'abord 10 à 52 : il reste 42. Puis enlève 2. Il reste 40.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_2",
+    "text": "Combien faut-il ajouter à 23 pour faire 100 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_2_help",
+    "text": "Cherche combien il manque pour aller de 23 à 100. Avance de 7, puis de 70. Les deux sauts font 77. Le nombre manquant est 77.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_3",
+    "text": "Combien font 42 plus 14 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_3_help",
+    "text": "Décompose 14 en 10 plus 4. 42 plus 10 font 52. Ajoute encore 4 : tu obtiens 56.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_4",
+    "text": "Combien font 57 moins 15 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_4_help",
+    "text": "Décompose 15 en 10 plus 5. Enlève d'abord 10 à 57 : il reste 47. Puis enlève 5. Il reste 42.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_5",
+    "text": "Combien faut-il ajouter à 31 pour faire 100 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_5_help",
+    "text": "Cherche combien il manque pour aller de 31 à 100. Avance de 9, puis de 60. Les deux sauts font 69. Le nombre manquant est 69.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_6",
+    "text": "Combien font 46 plus 15 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_6_help",
+    "text": "Décompose 15 en 10 plus 5. 46 plus 10 font 56. Ajoute encore 5 : tu obtiens 61.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_7",
+    "text": "Combien font 62 moins 18 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_7_help",
+    "text": "Décompose 18 en 10 plus 8. Enlève d'abord 10 à 62 : il reste 52. Puis enlève 8. Il reste 44.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_8",
+    "text": "Combien faut-il ajouter à 39 pour faire 100 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_8_help",
+    "text": "Cherche combien il manque pour aller de 39 à 100. Avance de 1, puis de 60. Les deux sauts font 61. Le nombre manquant est 61.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_9",
+    "text": "Combien font 50 plus 16 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_9_help",
+    "text": "Décompose 16 en 10 plus 6. 50 plus 10 font 60. Ajoute encore 6 : tu obtiens 66.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_10",
+    "text": "Combien font 67 moins 21 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_10_help",
+    "text": "Décompose 21 en 20 plus 1. Enlève d'abord 20 à 67 : il reste 47. Puis enlève 1. Il reste 46.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_11",
+    "text": "Combien faut-il ajouter à 47 pour faire 100 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_11_help",
+    "text": "Cherche combien il manque pour aller de 47 à 100. Avance de 3, puis de 50. Les deux sauts font 53. Le nombre manquant est 53.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_12",
+    "text": "Combien font 54 plus 17 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_12_help",
+    "text": "Décompose 17 en 10 plus 7. 54 plus 10 font 64. Ajoute encore 7 : tu obtiens 71.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_13",
+    "text": "Combien font 72 moins 24 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_13_help",
+    "text": "Décompose 24 en 20 plus 4. Enlève d'abord 20 à 72 : il reste 52. Puis enlève 4. Il reste 48.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_14",
+    "text": "Combien faut-il ajouter à 55 pour faire 100 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_14_help",
+    "text": "Cherche combien il manque pour aller de 55 à 100. Avance de 5, puis de 40. Les deux sauts font 45. Le nombre manquant est 45.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_15",
+    "text": "Combien font 58 plus 18 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_15_help",
+    "text": "Décompose 18 en 10 plus 8. 58 plus 10 font 68. Ajoute encore 8 : tu obtiens 76.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_16",
+    "text": "Combien font 77 moins 27 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_16_help",
+    "text": "Décompose 27 en 20 plus 7. Enlève d'abord 20 à 77 : il reste 57. Puis enlève 7. Il reste 50.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_17",
+    "text": "Combien faut-il ajouter à 63 pour faire 100 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_17_help",
+    "text": "Cherche combien il manque pour aller de 63 à 100. Avance de 7, puis de 30. Les deux sauts font 37. Le nombre manquant est 37.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_18",
+    "text": "Combien font 62 plus 19 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_18_help",
+    "text": "Décompose 19 en 10 plus 9. 62 plus 10 font 72. Ajoute encore 9 : tu obtiens 81.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_19",
+    "text": "Combien font 82 moins 30 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_19_help",
+    "text": "Pars de 82 et recule de 30. Tu arrives à 52.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_20",
+    "text": "Combien faut-il ajouter à 71 pour faire 100 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_20_help",
+    "text": "Cherche combien il manque pour aller de 71 à 100. Avance de 9, puis de 20. Les deux sauts font 29. Le nombre manquant est 29.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_21",
+    "text": "Combien font 66 plus 20 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_21_help",
+    "text": "Pars de 66 et avance de 20. Tu arrives à 86.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_22",
+    "text": "Combien font 87 moins 33 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_22_help",
+    "text": "Décompose 33 en 30 plus 3. Enlève d'abord 30 à 87 : il reste 57. Puis enlève 3. Il reste 54.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_cpplus_2_23",
+    "text": "Combien faut-il ajouter à 79 pour faire 100 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_cpplus_2_23_help",
+    "text": "Cherche combien il manque pour aller de 79 à 100. Avance de 1, puis de 20. Les deux sauts font 21. Le nombre manquant est 21.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_0",
+    "text": "Combien font 28 plus 17 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_0_help",
+    "text": "Décompose 17 en 10 plus 7. 28 plus 10 font 38. Ajoute encore 7 : tu obtiens 45.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_1",
+    "text": "Combien font 2 fois 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_1_help",
+    "text": "2 fois 2, c'est 2 groupes de 2. Tu peux additionner 2, 2 fois. Le résultat est 4.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_2",
+    "text": "Combien font 4 divisé par 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_2_help",
+    "text": "Pour partager 4 en 2 parts, cherche 2 fois combien font 4. 2 fois 2 font 4. Chaque part contient 2.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_3",
+    "text": "Combien font 32 moins 27 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_3_help",
+    "text": "Décompose 27 en 20 plus 7. Enlève d'abord 20 à 32 : il reste 12. Puis enlève 7. Il reste 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_4",
+    "text": "Combien font 3 fois 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_4_help",
+    "text": "3 fois 3, c'est 3 groupes de 3. Tu peux additionner 3, 3 fois. Le résultat est 9.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_5",
+    "text": "Combien font 25 divisé par 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_5_help",
+    "text": "Pour partager 25 en 5 parts, cherche 5 fois combien font 25. 5 fois 5 font 25. Chaque part contient 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_6",
+    "text": "Combien font 48 plus 17 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_6_help",
+    "text": "Décompose 17 en 10 plus 7. 48 plus 10 font 58. Ajoute encore 7 : tu obtiens 65.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_7",
+    "text": "Combien font 4 fois 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_7_help",
+    "text": "4 fois 4, c'est 4 groupes de 4. Tu peux additionner 4, 4 fois. Le résultat est 16.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_8",
+    "text": "Combien font 80 divisé par 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_8_help",
+    "text": "Pour partager 80 en 10 parts, cherche 10 fois combien font 80. 10 fois 8 font 80. Chaque part contient 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_9",
+    "text": "Combien font 52 moins 27 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_9_help",
+    "text": "Décompose 27 en 20 plus 7. Enlève d'abord 20 à 52 : il reste 32. Puis enlève 7. Il reste 25.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_10",
+    "text": "Combien font 5 fois 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_10_help",
+    "text": "5 fois 5, c'est 5 groupes de 5. Tu peux additionner 5, 5 fois. Le résultat est 25.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_11",
+    "text": "Combien font 4 divisé par 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_11_help",
+    "text": "Pour partager 4 en 2 parts, cherche 2 fois combien font 4. 2 fois 2 font 4. Chaque part contient 2.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_12",
+    "text": "Combien font 28 plus 17 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_12_help",
+    "text": "Décompose 17 en 10 plus 7. 28 plus 10 font 38. Ajoute encore 7 : tu obtiens 45.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_13",
+    "text": "Combien font 2 fois 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_13_help",
+    "text": "2 fois 6, c'est 2 groupes de 6. Tu peux additionner 6, 2 fois. Le résultat est 12.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_14",
+    "text": "Combien font 25 divisé par 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_14_help",
+    "text": "Pour partager 25 en 5 parts, cherche 5 fois combien font 25. 5 fois 5 font 25. Chaque part contient 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_15",
+    "text": "Combien font 32 moins 27 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_15_help",
+    "text": "Décompose 27 en 20 plus 7. Enlève d'abord 20 à 32 : il reste 12. Puis enlève 7. Il reste 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_16",
+    "text": "Combien font 3 fois 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_16_help",
+    "text": "3 fois 7, c'est 3 groupes de 7. Tu peux additionner 7, 3 fois. Le résultat est 21.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_17",
+    "text": "Combien font 80 divisé par 10 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_17_help",
+    "text": "Pour partager 80 en 10 parts, cherche 10 fois combien font 80. 10 fois 8 font 80. Chaque part contient 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_18",
+    "text": "Combien font 48 plus 17 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_18_help",
+    "text": "Décompose 17 en 10 plus 7. 48 plus 10 font 58. Ajoute encore 7 : tu obtiens 65.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_19",
+    "text": "Combien font 4 fois 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_19_help",
+    "text": "4 fois 8, c'est 4 groupes de 8. Tu peux additionner 8, 4 fois. Le résultat est 32.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_20",
+    "text": "Combien font 4 divisé par 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_20_help",
+    "text": "Pour partager 4 en 2 parts, cherche 2 fois combien font 4. 2 fois 2 font 4. Chaque part contient 2.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_21",
+    "text": "Combien font 52 moins 27 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_21_help",
+    "text": "Décompose 27 en 20 plus 7. Enlève d'abord 20 à 52 : il reste 32. Puis enlève 7. Il reste 25.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_22",
+    "text": "Combien font 5 fois 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_22_help",
+    "text": "5 fois 9, c'est 5 groupes de 9. Tu peux additionner 9, 5 fois. Le résultat est 45.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_0_23",
+    "text": "Combien font 25 divisé par 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_0_23_help",
+    "text": "Pour partager 25 en 5 parts, cherche 5 fois combien font 25. 5 fois 5 font 25. Chaque part contient 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_0",
+    "text": "Combien font 228 plus 117 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_0_help",
+    "text": "Décompose 117 en 110 plus 7. 228 plus 110 font 338. Ajoute encore 7 : tu obtiens 345.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_1",
+    "text": "Combien font 2 fois 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_1_help",
+    "text": "2 fois 2, c'est 2 groupes de 2. Tu peux additionner 2, 2 fois. Le résultat est 4.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_2",
+    "text": "Combien font 4 divisé par 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_2_help",
+    "text": "Pour partager 4 en 2 parts, cherche 2 fois combien font 4. 2 fois 2 font 4. Chaque part contient 2.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_3",
+    "text": "Combien font 332 moins 217 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_3_help",
+    "text": "Décompose 217 en 210 plus 7. Enlève d'abord 210 à 332 : il reste 122. Puis enlève 7. Il reste 115.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_4",
+    "text": "Combien font 3 fois 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_4_help",
+    "text": "3 fois 3, c'est 3 groupes de 3. Tu peux additionner 3, 3 fois. Le résultat est 9.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_5",
+    "text": "Combien font 15 divisé par 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_5_help",
+    "text": "Pour partager 15 en 3 parts, cherche 3 fois combien font 15. 3 fois 5 font 15. Chaque part contient 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_6",
+    "text": "Combien font 448 plus 117 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_6_help",
+    "text": "Décompose 117 en 110 plus 7. 448 plus 110 font 558. Ajoute encore 7 : tu obtiens 565.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_7",
+    "text": "Combien font 4 fois 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_7_help",
+    "text": "4 fois 4, c'est 4 groupes de 4. Tu peux additionner 4, 4 fois. Le résultat est 16.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_8",
+    "text": "Combien font 32 divisé par 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_8_help",
+    "text": "Pour partager 32 en 4 parts, cherche 4 fois combien font 32. 4 fois 8 font 32. Chaque part contient 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_9",
+    "text": "Combien font 552 moins 217 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_9_help",
+    "text": "Décompose 217 en 210 plus 7. Enlève d'abord 210 à 552 : il reste 342. Puis enlève 7. Il reste 335.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_10",
+    "text": "Combien font 5 fois 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_10_help",
+    "text": "5 fois 5, c'est 5 groupes de 5. Tu peux additionner 5, 5 fois. Le résultat est 25.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_11",
+    "text": "Combien font 10 divisé par 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_11_help",
+    "text": "Pour partager 10 en 5 parts, cherche 5 fois combien font 10. 5 fois 2 font 10. Chaque part contient 2.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_12",
+    "text": "Combien font 268 plus 117 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_12_help",
+    "text": "Décompose 117 en 110 plus 7. 268 plus 110 font 378. Ajoute encore 7 : tu obtiens 385.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_13",
+    "text": "Combien font 6 fois 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_13_help",
+    "text": "6 fois 6, c'est 6 groupes de 6. Tu peux additionner 6, 6 fois. Le résultat est 36.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_14",
+    "text": "Combien font 30 divisé par 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_14_help",
+    "text": "Pour partager 30 en 6 parts, cherche 6 fois combien font 30. 6 fois 5 font 30. Chaque part contient 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_15",
+    "text": "Combien font 372 moins 217 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_15_help",
+    "text": "Décompose 217 en 210 plus 7. Enlève d'abord 210 à 372 : il reste 162. Puis enlève 7. Il reste 155.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_16",
+    "text": "Combien font 7 fois 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_16_help",
+    "text": "7 fois 7, c'est 7 groupes de 7. Tu peux additionner 7, 7 fois. Le résultat est 49.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_17",
+    "text": "Combien font 56 divisé par 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_17_help",
+    "text": "Pour partager 56 en 7 parts, cherche 7 fois combien font 56. 7 fois 8 font 56. Chaque part contient 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_18",
+    "text": "Combien font 428 plus 117 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_18_help",
+    "text": "Décompose 117 en 110 plus 7. 428 plus 110 font 538. Ajoute encore 7 : tu obtiens 545.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_19",
+    "text": "Combien font 8 fois 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_19_help",
+    "text": "8 fois 8, c'est 8 groupes de 8. Tu peux additionner 8, 8 fois. Le résultat est 64.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_20",
+    "text": "Combien font 16 divisé par 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_20_help",
+    "text": "Pour partager 16 en 8 parts, cherche 8 fois combien font 16. 8 fois 2 font 16. Chaque part contient 2.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_21",
+    "text": "Combien font 532 moins 217 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_21_help",
+    "text": "Décompose 217 en 210 plus 7. Enlève d'abord 210 à 532 : il reste 322. Puis enlève 7. Il reste 315.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_22",
+    "text": "Combien font 9 fois 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_22_help",
+    "text": "9 fois 9, c'est 9 groupes de 9. Tu peux additionner 9, 9 fois. Le résultat est 81.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_1_23",
+    "text": "Combien font 45 divisé par 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_1_23_help",
+    "text": "Pour partager 45 en 9 parts, cherche 9 fois combien font 45. 9 fois 5 font 45. Chaque part contient 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_0",
+    "text": "Combien font 228 plus 117 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_0_help",
+    "text": "Décompose 117 en 110 plus 7. 228 plus 110 font 338. Ajoute encore 7 : tu obtiens 345.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_1",
+    "text": "Calcule 3 fois 4, puis ajoute 2.",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_1_help",
+    "text": "Fais d'abord la multiplication. 3 fois 4 font 12. Puis ajoute 2. Tu obtiens 14.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_2",
+    "text": "Combien font 4 divisé par 2 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_2_help",
+    "text": "Pour partager 4 en 2 parts, cherche 2 fois combien font 4. 2 fois 2 font 4. Chaque part contient 2.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_3",
+    "text": "Combien font 332 moins 217 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_3_help",
+    "text": "Décompose 217 en 210 plus 7. Enlève d'abord 210 à 332 : il reste 122. Puis enlève 7. Il reste 115.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_4",
+    "text": "Calcule 28 plus 13, puis retire 8.",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_4_help",
+    "text": "Commence par 28 plus 13 : tu obtiens 41. Puis enlève 8. Il reste 33.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_5",
+    "text": "Combien font 15 divisé par 3 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_5_help",
+    "text": "Pour partager 15 en 3 parts, cherche 3 fois combien font 15. 3 fois 5 font 15. Chaque part contient 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_6",
+    "text": "Combien font 448 plus 117 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_6_help",
+    "text": "Décompose 117 en 110 plus 7. 448 plus 110 font 558. Ajoute encore 7 : tu obtiens 565.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_7",
+    "text": "Calcule 5 fois 6, puis ajoute 4.",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_7_help",
+    "text": "Fais d'abord la multiplication. 5 fois 6 font 30. Puis ajoute 4. Tu obtiens 34.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_8",
+    "text": "Combien font 32 divisé par 4 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_8_help",
+    "text": "Pour partager 32 en 4 parts, cherche 4 fois combien font 32. 4 fois 8 font 32. Chaque part contient 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_9",
+    "text": "Combien font 552 moins 217 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_9_help",
+    "text": "Décompose 217 en 210 plus 7. Enlève d'abord 210 à 552 : il reste 342. Puis enlève 7. Il reste 335.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_10",
+    "text": "Calcule 34 plus 15, puis retire 10.",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_10_help",
+    "text": "Commence par 34 plus 15 : tu obtiens 49. Puis enlève 10. Il reste 39.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_11",
+    "text": "Combien font 10 divisé par 5 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_11_help",
+    "text": "Pour partager 10 en 5 parts, cherche 5 fois combien font 10. 5 fois 2 font 10. Chaque part contient 2.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_12",
+    "text": "Combien font 268 plus 117 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_12_help",
+    "text": "Décompose 117 en 110 plus 7. 268 plus 110 font 378. Ajoute encore 7 : tu obtiens 385.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_13",
+    "text": "Calcule 7 fois 8, puis ajoute 6.",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_13_help",
+    "text": "Fais d'abord la multiplication. 7 fois 8 font 56. Puis ajoute 6. Tu obtiens 62.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_14",
+    "text": "Combien font 30 divisé par 6 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_14_help",
+    "text": "Pour partager 30 en 6 parts, cherche 6 fois combien font 30. 6 fois 5 font 30. Chaque part contient 5.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_15",
+    "text": "Combien font 372 moins 217 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_15_help",
+    "text": "Décompose 217 en 210 plus 7. Enlève d'abord 210 à 372 : il reste 162. Puis enlève 7. Il reste 155.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_16",
+    "text": "Calcule 40 plus 17, puis retire 12.",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_16_help",
+    "text": "Commence par 40 plus 17 : tu obtiens 57. Puis enlève 12. Il reste 45.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_17",
+    "text": "Combien font 56 divisé par 7 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_17_help",
+    "text": "Pour partager 56 en 7 parts, cherche 7 fois combien font 56. 7 fois 8 font 56. Chaque part contient 8.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_18",
+    "text": "Combien font 428 plus 117 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_18_help",
+    "text": "Décompose 117 en 110 plus 7. 428 plus 110 font 538. Ajoute encore 7 : tu obtiens 545.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_19",
+    "text": "Calcule 3 fois 5, puis ajoute 8.",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_19_help",
+    "text": "Fais d'abord la multiplication. 3 fois 5 font 15. Puis ajoute 8. Tu obtiens 23.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_20",
+    "text": "Combien font 16 divisé par 8 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_20_help",
+    "text": "Pour partager 16 en 8 parts, cherche 8 fois combien font 16. 8 fois 2 font 16. Chaque part contient 2.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_21",
+    "text": "Combien font 532 moins 217 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_21_help",
+    "text": "Décompose 217 en 210 plus 7. Enlève d'abord 210 à 532 : il reste 322. Puis enlève 7. Il reste 315.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_22",
+    "text": "Calcule 46 plus 19, puis retire 14.",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_22_help",
+    "text": "Commence par 46 plus 19 : tu obtiens 65. Puis enlève 14. Il reste 51.",
+    "mood": "gentle"
+  },
+  {
+    "key": "flame_ce2_2_23",
+    "text": "Combien font 45 divisé par 9 ?",
+    "mood": "instruction"
+  },
+  {
+    "key": "flame_ce2_2_23_help",
+    "text": "Pour partager 45 en 9 parts, cherche 9 fois combien font 45. 9 fois 5 font 45. Chaque part contient 5.",
+    "mood": "gentle"
+  }
+]

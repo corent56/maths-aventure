@@ -1,0 +1,116 @@
+/* =====================================================================
+   Illustrations des nouveaux exercices (js/exercises-plus.js)
+   ===================================================================== */
+.visual { flex-wrap: wrap; gap: 10px; }
+
+/* ranger : 12 < ? < 30 */
+.seq.order { align-items: center; gap: 6px; }
+.seq.order .lt { font-size: clamp(20px, 5vw, 28px); color: #8a94a6; }
+.seq.order span { min-width: 50px; }
+
+/* groupements et partages */
+.groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.grp { display: inline-flex; flex-wrap: wrap; justify-content: center; max-width: 118px; padding: 6px 8px; border: 3px dashed #c9a46b; border-radius: 18px;
+  background: #fff8ea; font-size: clamp(20px, 5vw, 26px); line-height: 1.15; animation: pop .4s both; }
+.grp:nth-child(2) { animation-delay: .08s; } .grp:nth-child(3) { animation-delay: .16s; } .grp:nth-child(4) { animation-delay: .24s; } .grp:nth-child(5) { animation-delay: .32s; }
+.loose { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; max-width: 360px; font-size: clamp(18px, 4.5vw, 24px); }
+.kids { width: 100%; text-align: center; font-size: clamp(28px, 7vw, 36px); letter-spacing: 6px; }
+
+/* fractions */
+.frac { overflow: visible; }
+.frac.bar { width: clamp(200px, 60vw, 300px); }
+.frac.disc { width: clamp(110px, 30vw, 150px); }
+.frac-cmp { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.frac-cmp > div { display: flex; align-items: center; gap: 10px; }
+.frac-cmp b { font-size: 24px; min-width: 44px; }
+.frac-cmp .frac.bar { width: clamp(180px, 50vw, 260px); }
+
+/* solides */
+.solid { width: clamp(120px, 34vw, 170px); overflow: visible; }
+.solid .f, .solid .t, .solid .s { fill: var(--sc); stroke: #2d3250; stroke-width: 2.5; stroke-linejoin: round; }
+.solid .t { fill: color-mix(in srgb, var(--sc) 55%, #fff); }
+.solid .s { fill: color-mix(in srgb, var(--sc) 70%, #000); }
+.solid circle.t { fill: #fff; stroke: none; }
+.solid .h { fill: none; stroke: #2d3250; stroke-width: 2; stroke-dasharray: 5 4; opacity: .6; }
+
+/* quadrillage de repérage */
+.gridmap { border-collapse: collapse; font-size: clamp(20px, 5vw, 28px); }
+.gridmap th { color: #4d96ff; font-size: 16px; font-weight: 900; padding: 2px 6px; }
+.gridmap td { width: clamp(38px, 10vw, 52px); height: clamp(38px, 10vw, 52px); text-align: center; border: 2px solid #c9d8f5; background: #fff; }
+.gridmap td.mark { background: #fff3bf; box-shadow: inset 0 0 0 3px #fcc419; }
+
+/* tableaux et graphiques */
+.data-table { border-collapse: collapse; background: #fff; }
+.data-table th, .data-table td { border: 2px solid #c9d8f5; padding: 6px 10px; text-align: center; }
+.data-table th { font-size: 26px; }
+.data-table th small { display: block; font-size: 12px; color: #6b7280; }
+.data-table td { font-size: 22px; font-weight: 900; }
+.picto { display: flex; flex-direction: column; gap: 4px; background: #fff; border-radius: 14px; padding: 8px 12px; border: 2px solid #c9d8f5; }
+.picto .pr { display: flex; align-items: center; gap: 8px; font-size: clamp(18px, 4.5vw, 24px); }
+.picto .pl { min-width: 104px; font-size: 14px; font-weight: 800; color: #4a5568; text-align: right; }
+.picto .legend, .ch-title { font-size: 13px; font-weight: 800; color: #6b7280; }
+.bars { width: clamp(260px, 72vw, 360px); background: #fff; border-radius: 12px; }
+.bars text { font-family: inherit; }
+.bars .ch-title { text-anchor: middle; fill: #6b7280; }
+.bars .gl { stroke: #e6ebf5; stroke-width: 1; }
+.bars .ax { stroke: #2d3250; stroke-width: 2; }
+.bars .yl { font-size: 11px; font-weight: 800; text-anchor: end; fill: #4a5568; }
+.bars .xl { font-size: 22px; text-anchor: middle; }
+.bars .bar { stroke: rgba(0,0,0,.2); stroke-width: 1.5; }
+.bars .b0 { fill: #ff8a65; } .bars .b1 { fill: #ffd43b; } .bars .b2 { fill: #69db7c; } .bars .b3 { fill: #4dabf7; }
+
+/* multiplication décomposée */
+.decomp { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.decomp span { padding: 6px 10px; border-radius: 12px; background: #eef4ff; border: 2px solid #c9d8f5; font-weight: 900; font-size: clamp(16px, 4vw, 20px); }
+.decomp b { color: #8a94a6; font-size: 20px; }
+
+/* balance */
+.balance { width: clamp(220px, 60vw, 300px); overflow: visible; }
+.balance .foot { fill: #8d6e63; }
+.balance .beam { stroke: #5d4037; stroke-width: 7; stroke-linecap: round; }
+.balance .str { stroke: #8a94a6; stroke-width: 1.5; }
+.balance .pan { fill: #ffcc80; stroke: #8d6e63; stroke-width: 2; }
+.balance .pivot { fill: #5d4037; }
+.balance text { font-size: 28px; text-anchor: middle; }
+.balance .cubes { font-size: 11px; }
+
+/* périmètre */
+.perim { width: clamp(220px, 60vw, 300px); overflow: visible; }
+.perim .g { stroke: #dfe6f3; stroke-width: 1; }
+.perim .shape-p { fill: rgba(77,150,255,.18); stroke: #4d96ff; stroke-width: 4; stroke-linejoin: round; }
+.perim text { font-size: 15px; font-weight: 900; fill: #2d3250; text-anchor: middle; font-family: inherit; }
+
+/* géométrie */
+.geo { width: clamp(120px, 34vw, 170px); overflow: visible; }
+.geo > rect, .geo > polygon, .geo > circle:not(.ctr), .geo > path { fill: color-mix(in srgb, var(--sc) 35%, #fff); stroke: #2d3250; stroke-width: 3.5; stroke-linejoin: round; }
+.geo .mk { fill: none; stroke: #e03131; stroke-width: 2.5; }
+.geo .ctr { fill: #2d3250; }
+.angles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.angle-card { display: flex; flex-direction: column; align-items: center; background: #fff; border: 2px solid #c9d8f5; border-radius: 14px; padding: 2px 4px; }
+.angle-card b { font-size: 18px; }
+.geo.ang { width: clamp(64px, 18vw, 90px); }
+.geo.ang polyline { fill: none; stroke: #2d3250; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.geo.ang circle { fill: #e03131; }
+.mirror { width: clamp(150px, 40vw, 200px); background: #fff; }
+.mirror.lg { width: clamp(220px, 62vw, 300px); }
+.mirror .g { stroke: #dfe6f3; stroke-width: .8; }
+.mirror .on { fill: #4d96ff; }
+.mirror .on.r { fill: #ff922b; }
+.mirror .axis { stroke: #e03131; stroke-width: 2.5; }
+.mirrors { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.mcard { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mcard b { font-size: 18px; }
+
+/* bouton « plus dur » : la question pousse au-delà */
+.prompt-row { position: relative; }
+.push-tag { position: absolute; top: -14px; right: 6px; padding: 2px 10px; border-radius: 999px; background: linear-gradient(135deg, #845ef7, #cc5de8); color: #fff;
+  font-size: 13px; font-weight: 900; box-shadow: 0 3px 0 rgba(0,0,0,.15); animation: pop .4s; pointer-events: none; white-space: nowrap; }
+.push-tag.beyond { background: linear-gradient(135deg, #f76707, #e03131); }
+.elan { display: inline-flex; gap: 1px; margin-left: 6px; font-size: 12px; vertical-align: middle; }
+.elan i { font-style: normal; opacity: .25; }
+.elan i.on { opacity: 1; }
+.push-up { margin: 2px 0; font-weight: 900; color: #7048e8; font-size: 17px; }
+.tc-beyond { margin: 8px 0 0; font-size: 14px; color: #6741d9; font-weight: 700; }
+.est-calc { font-size: clamp(30px, 7vw, 44px); font-weight: 900; color: #2d3250; background: #fff; border: 3px dashed #74c0fc; border-radius: 18px; padding: 6px 18px; }
+.est-calc b { color: #e8590c; }
+.est-tip { width: 100%; text-align: center; font-weight: 800; color: #1971c2; font-size: 15px; }
