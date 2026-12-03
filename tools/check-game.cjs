@@ -10,7 +10,7 @@ const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "..");
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "maths-aventure-check-"));
 const chrome = process.argv[2] || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const browser = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--autoplay-policy=no-user-gesture-required", "--user-data-dir=" + temp, "about:blank"], { windowsHide: true, stdio: "ignore" });
+const browser = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--autoplay-policy=no-user-gesture-required", "--user-data-dir=" + temp, "about:blank"], { windowsHide: true, stdio: "ignore" });
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 let socket;
 async function main() {
@@ -20,15 +20,28 @@ async function main() {
   const port = fs.readFileSync(portFile, "utf8").split("\n")[0];
   const tabs = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   socket = new WebSocket(tabs.find((tab) => tab.type === "page").webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+  const browserClosed = () => new Error("Chrome a fermé la connexion de contrôle.");
+  await new Promise((resolve, reject) => {
+    socket.onopen = resolve;
+    socket.onerror = () => reject(browserClosed());
+    socket.onclose = () => reject(browserClosed());
+  });
   let id = 0;
   const pending = new Map(), errors = [];
+  socket.onclose = () => {
+    for (const task of pending.values()) task.reject(browserClosed());
+    pending.clear();
+  };
   socket.onmessage = (event) => {
     const message = JSON.parse(event.data);
     if (message.id) { const task = pending.get(message.id); pending.delete(message.id); message.error ? task.reject(new Error(JSON.stringify(message.error))) : task.resolve(message.result); }
     if (message.method === "Runtime.exceptionThrown") errors.push(message.params.exceptionDetails);
   };
-  const cdp = (method, params = {}) => new Promise((resolve, reject) => { pending.set(++id, { resolve, reject }); socket.send(JSON.stringify({ id, method, params })); });
+  const cdp = (method, params = {}) => new Promise((resolve, reject) => {
+    if (socket.readyState !== WebSocket.OPEN) return reject(browserClosed());
+    pending.set(++id, { resolve, reject });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
   const evaluate = async (expression) => {
     const r = await cdp("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
     if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails));
@@ -122,7 +135,8 @@ async function main() {
   await until('!!document.querySelector(".world-card")');
   await evaluate("GameAudio.setMuted(true)");
   await click('[data-p="cp"]');
-  await click('[data-l="5"]');
+  const additions = await evaluate('GAME_CONFIG.profiles.find(p => p.id === "cp").levels.findIndex(l => l.id === "cp-additions")');
+  await click('[data-l="' + additions + '"]');
   await click('[data-t="0"]');
   for (let i = 0; i < 6; i++) {
     const old = await evaluate('document.querySelector("#prompt").textContent');
@@ -180,6 +194,7 @@ async function main() {
   const initialCP = await evaluate('localStorage.getItem(GAME_CONFIG.storageKey)');
   for (const mode of ["cpplus", "ce2"]) {
     await click('[data-flame-mode="' + mode + '"]');
+    await click('[data-l="0"]');
     assert.equal(await evaluate('document.querySelectorAll(".tier-btn:not(:disabled)").length'), 1, "Progression indépendante du nouveau mode.");
     await click('[data-t="0"]');
     const seen = new Set();
@@ -215,7 +230,9 @@ async function main() {
     await click('[data-act="map"]');
     await click('[data-act="home"]');
     await click('[data-act="flame-demo"]');
-    assert.equal(await evaluate(`document.querySelector('[data-flame-mode="${mode}"] small').textContent.includes('3 / 3')`), true);
+    const stars = await evaluate(`document.querySelector('[data-flame-mode="${mode}"] small').textContent`);
+    const maxStars = await evaluate(`GAME_CONFIG.flameModes.find(p => p.mode === ${JSON.stringify(mode)}).levels.reduce((sum, level) => sum + level.tiers.length, 0)`);
+    assert.ok(stars.includes("3 / " + maxStars));
     console.log("OK mode " + mode + " : trois difficultés, familles variées, aide adaptée et sauvegarde indépendante.");
   }
   await cdp("Page.reload");
@@ -224,9 +241,39 @@ async function main() {
   await evaluate("GameAudio.setMuted(true)");
   await click('[data-act="flame-demo"]');
   await click('[data-flame-mode="ce2"]');
+  await click('[data-l="0"]');
   assert.equal(await evaluate('document.querySelectorAll(".tier-btn:not(:disabled)").length'), 3);
   assert.equal(errors.length, 0, JSON.stringify(errors));
   console.log("OK les modes et leurs étoiles sont conservés après rechargement.");
+
+  await click('[data-act="home"]');
+  await click('[data-act="songs"]');
+  await evaluate("GameAudio.setMuted(false)");
+  const firstSong = '.song-card[data-singer="flammeche"]';
+  const secondSong = '.song-card[data-singer="loutre"]';
+  const songAudio = (card) => 'document.querySelector(' + JSON.stringify(card + " audio") + ')';
+  assert.equal(await evaluate('[...document.querySelectorAll(".song-card audio")].every(a => a.paused)'), true);
+  await click(firstSong + " .song-play");
+  await until(songAudio(firstSong) + ".currentTime > .1");
+  await evaluate(songAudio(firstSong) + ".currentTime = MATH_SONGS[0].cues[3][0] + .1");
+  await until('document.querySelector(".song-playing .song-cue strong").textContent === "1 + 9 = 10"');
+  await capture("chansons-desktop", 1280, 860);
+  await capture("chansons-mobile", 320, 740);
+  await click(secondSong + " .song-play");
+  await until(songAudio(secondSong) + ".currentTime > .1");
+  assert.equal(await evaluate(songAudio(firstSong) + ".paused"), true);
+  await evaluate("GameAudio.setMuted(true)");
+  assert.equal(await evaluate(songAudio(secondSong) + ".paused"), true);
+  await click(secondSong + " .song-play");
+  assert.equal(await evaluate(songAudio(secondSong) + ".paused"), true);
+  await evaluate("GameAudio.setMuted(false)");
+  await click(secondSong + " .song-play");
+  await until("!" + songAudio(secondSong) + ".paused");
+  await evaluate("window.lastSong = " + songAudio(secondSong));
+  await click('[data-act="home"]');
+  assert.equal(await evaluate("lastSong.paused"), true);
+  assert.equal(errors.length, 0, JSON.stringify(errors));
+  console.log("OK chansons : lecture à la demande, paroles synchronisées, pause, sourdine et retour à l’accueil.");
   console.log("CAPTURES " + temp);
 }
 main().catch((error) => { console.error(error); process.exitCode = 1; }).finally(() => { if (socket) socket.close(); browser.kill(); });

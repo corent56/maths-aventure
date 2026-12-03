@@ -1,0 +1,67 @@
+.home-shop .songs-btn { background: #6635b1; box-shadow: 0 5px 0 #462484; }
+.home-shop .songs-btn:active { box-shadow: 0 2px 0 #462484; }
+.songs-screen { background: linear-gradient(145deg, #f1e9ff 6%, #fff8df 93%); }
+.songs-screen .bar { grid-template-columns: 56px 1fr 56px; }
+.songs-screen .title { margin: 0; }
+body:has(.songs-screen) .fx-sound { inset: 10px 14px auto auto; width: 52px; height: 52px; }
+.songs-grid {
+  width: min(840px, 100%);
+  margin: 20px auto 0;
+  padding: 0 18px 78px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: 20px;
+}
+.song-card {
+  --song-ink: #552891;
+  --song-halo: #e8d8ff;
+  background: #fff;
+  border: 2px solid var(--song-halo);
+  border-radius: 26px;
+  box-shadow: 0 7px 0 rgba(68, 34, 96, .13);
+  overflow: hidden;
+}
+.song-card[data-singer="loutre"] { --song-ink: #146176; --song-halo: #d3f0f7; }
+.song-art {
+  display: grid;
+  place-items: center;
+  height: 126px;
+  background: radial-gradient(ellipse at center, #fff 0%, var(--song-halo) 78%);
+}
+.song-art .dragon { width: 144px; height: 114px; }
+.song-playing .song-art .dragon { animation: song-bob 1.1s ease-in-out infinite; }
+@keyframes song-bob { 50% { transform: translateY(-4px) rotate(3deg); } }
+.song-body { display: grid; padding: 18px; gap: 9px; }
+.song-topic, .song-singer { margin: 0; color: var(--song-ink); font-size: .95rem; font-weight: 700; }
+.song-body h2 { margin: 0; font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.1; }
+.song-play {
+  min-height: 48px;
+  margin: 6px 0 0;
+  border-radius: 15px;
+  background: var(--song-ink);
+  color: #fff;
+  font-weight: 800;
+}
+.song-progress { width: 100%; height: 7px; accent-color: var(--song-ink); }
+.song-cue {
+  display: grid;
+  align-content: center;
+  min-height: 105px;
+  border-radius: 15px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--song-halo) 60%, white);
+  text-align: center;
+}
+.song-cue p { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+.song-cue strong { color: var(--song-ink); font-size: 1.25rem; }
+.song-status { margin: 0; color: #762442; font-size: .9rem; }
+.song-status:empty { display: none; }
+.song-lyrics summary { width: fit-content; min-height: 30px; cursor: pointer; color: var(--song-ink); font-weight: 700; }
+.song-lyrics ul { margin: 4px 0 0; padding: 0; list-style: none; line-height: 1.65; }
+@media (max-width: 430px) {
+  .songs-grid { margin-top: 8px; padding-inline: 12px; }
+  .song-art { height: 97px; }
+  .song-art .dragon { height: 92px; }
+  .song-body { padding: 14px; }
+}

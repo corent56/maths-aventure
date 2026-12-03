@@ -15,7 +15,7 @@ window.GAME_CONFIG = {
     // "files"     : fichiers pré-générés  -> filesBasePath + <audioKey> + filesExt
     // "api"       : API TTS (ElevenLabs, OpenAI… via votre proxy) -> apiEndpoint
     provider: "webspeech",
-    // Les fichiers du pilote sont prioritaires, même avec le fournisseur Web Speech.
+    // Les clips du bon personnage sont prioritaires, même avec Web Speech.
     recordedManifest: {},
     moods: {
       instruction: { rate: 0.92, pitch: 1.03 },
@@ -24,15 +24,14 @@ window.GAME_CONFIG = {
       suspense: { rate: 0.85, pitch: 0.98 },
       wonder: { rate: 0.94, pitch: 1.12 }
     },
-    /* La troupe : une voix naturelle par personnage (voix « Natural » de Microsoft Edge).
-       voices : noms essayés dans l'ordre ; rate / pitch : débit et hauteur (1 = normal).
-       Sans voix naturelle (autre navigateur, pas d'internet) : MP3 enregistrés puis voix du système. */
+    /* Les voix « Natural » pour les répliques générées en jouant.
+       rate / pitch : débit et hauteur (1 = normal). */
     cast: {
-      narrateur: { voices: ["Denise Online", "Vivienne"], rate: 1, pitch: 1 },              // la conteuse, claire et chaleureuse
-      flammeche: { voices: ["Eloise Online", "Eloise"], rate: 1.05, pitch: 1.1 },           // petite dragonne pétillante
-      chouette: { voices: ["Ariane Online", "Vivienne", "Charline Online"], rate: 0.94, pitch: 1.08 }, // Comète, chouette savante (accent suisse)
-      loutre: { voices: ["Sylvie Online", "Charline Online"], rate: 1.12, pitch: 1.15 },    // Plouf, loutre québécoise toute excitée
-      renard: { voices: ["Rémy", "Henri Online", "Antoine Online"], rate: 1.08, pitch: 1.12 } // Brindille, renard farceur
+      narrateur: { voices: ["Denise Online", "Vivienne"], rate: 1, pitch: 1 },
+      flammeche: { voices: ["Eloise"], rate: 1.02, pitch: 1.04 },
+      chouette: { voices: ["Charline", "Vivienne", "Ariane"], rate: 0.92, pitch: 1 },
+      loutre: { voices: ["Sylvie", "Charline"], rate: 1.04, pitch: 1.05 },
+      renard: { voices: ["Rémy", "Remy", "Henri", "Antoine"], rate: 0.99, pitch: 1 }
     },
     lang: "fr-FR",
     rate: 0.9,

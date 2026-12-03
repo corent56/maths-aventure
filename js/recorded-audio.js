@@ -1,19 +1,58 @@
-// Voix française de synthèse pré-générée : Denise (Microsoft Edge).
+// Voix françaises pré-générées. Généré par tools/generate-voice.py.
 window.GAME_CONFIG.audio.recordedManifest = {
-  "flame_praise_0": "Oui ! Tu as réuni les deux groupes !",
-  "flame_praise_1": "Bien joué ! Mon œuf se réveille !",
-  "flame_intro": "Coucou ! Moi, c'est Flammèche. Tu viens compter avec moi ?",
-  "flame_praise_3": "Bravo ! On fait une belle équipe !",
-  "flame_praise_2": "Tu as trouvé ! Tape dans ma patte !",
-  "flame_streak": "Trois réussites à la suite ! Mes ailes en frétillent !",
-  "flame_think": "À toi de jouer. Je te laisse réfléchir !",
-  "flame_suspense": "Oh… Tu entends ? Quelque chose bouge dans l'œuf !",
-  "flame_retry": "On prend notre temps. Regarde, on peut compter ensemble.",
-  "flame_peek": "Une petite patte… Encore un effort !",
-  "flame_done_1": "Waouh ! Regarde mes nouvelles ailes ! Elles ont grandi grâce à toi !",
-  "flame_done_0": "Coucou ! C'est moi, Flammèche ! Grâce à toi, la magie de mon œuf s'est réveillée !",
+  "flame_praise_0": {
+    "text": "Oui ! Tu as réuni les deux groupes !",
+    "speaker": "flammeche"
+  },
+  "flame_praise_1": {
+    "text": "Bien joué ! Mon œuf se réveille !",
+    "speaker": "flammeche"
+  },
+  "flame_intro": {
+    "text": "Coucou ! Moi, c'est Flammèche. Tu viens compter avec moi ?",
+    "speaker": "flammeche"
+  },
+  "flame_praise_3": {
+    "text": "Bravo ! On fait une belle équipe !",
+    "speaker": "flammeche"
+  },
+  "flame_praise_2": {
+    "text": "Tu as trouvé ! Tape dans ma patte !",
+    "speaker": "flammeche"
+  },
+  "flame_streak": {
+    "text": "Trois réussites à la suite ! Mes ailes en frétillent !",
+    "speaker": "flammeche"
+  },
+  "flame_think": {
+    "text": "À toi de jouer. Je te laisse réfléchir !",
+    "speaker": "flammeche"
+  },
+  "flame_suspense": {
+    "text": "Oh… Tu entends ? Quelque chose bouge dans l'œuf !",
+    "speaker": "flammeche"
+  },
+  "flame_retry": {
+    "text": "On prend notre temps. Regarde, on peut compter ensemble.",
+    "speaker": "flammeche"
+  },
+  "flame_peek": {
+    "text": "Une petite patte… Encore un effort !",
+    "speaker": "flammeche"
+  },
+  "flame_done_1": {
+    "text": "Waouh ! Regarde mes nouvelles ailes ! Elles ont grandi grâce à toi !",
+    "speaker": "flammeche"
+  },
+  "flame_done_0": {
+    "text": "Coucou ! C'est moi, Flammèche ! Grâce à toi, la magie de mon œuf s'est réveillée !",
+    "speaker": "flammeche"
+  },
   "add_1_1": "Combien font 1 plus 1 ?",
-  "flame_done_2": "Oh ! Mes ailes brillent comme le soleil ! Tu es un formidable compagnon d'aventure !",
+  "flame_done_2": {
+    "text": "Oh ! Mes ailes brillent comme le soleil ! Tu es un formidable compagnon d'aventure !",
+    "speaker": "flammeche"
+  },
   "add_1_2": "Combien font 1 plus 2 ?",
   "add_1_3": "Combien font 1 plus 3 ?",
   "add_1_4": "Combien font 1 plus 4 ?",
@@ -183,35 +222,116 @@ window.GAME_CONFIG.audio.recordedManifest = {
   "add_17_2": "Combien font 17 plus 2 ?",
   "add_17_3": "Combien font 17 plus 3 ?",
   "add_18_2": "Combien font 18 plus 2 ?",
-  "flame_number_1": "1",
-  "flame_number_2": "2",
-  "flame_number_3": "3",
-  "flame_number_4": "4",
-  "flame_number_5": "5",
-  "flame_number_6": "6",
-  "flame_number_7": "7",
-  "flame_number_8": "8",
-  "flame_number_9": "9",
-  "flame_number_10": "10",
-  "flame_number_11": "11",
-  "flame_number_12": "12",
-  "flame_number_13": "13",
-  "flame_number_14": "14",
-  "flame_number_15": "15",
-  "flame_number_16": "16",
-  "flame_number_17": "17",
-  "flame_number_18": "18",
-  "flame_number_20": "20",
-  "flame_number_19": "19",
+  "flame_number_1": {
+    "text": "1",
+    "speaker": "flammeche"
+  },
+  "flame_number_2": {
+    "text": "2",
+    "speaker": "flammeche"
+  },
+  "flame_number_3": {
+    "text": "3",
+    "speaker": "flammeche"
+  },
+  "flame_number_4": {
+    "text": "4",
+    "speaker": "flammeche"
+  },
+  "flame_number_5": {
+    "text": "5",
+    "speaker": "flammeche"
+  },
+  "flame_number_6": {
+    "text": "6",
+    "speaker": "flammeche"
+  },
+  "flame_number_7": {
+    "text": "7",
+    "speaker": "flammeche"
+  },
+  "flame_number_8": {
+    "text": "8",
+    "speaker": "flammeche"
+  },
+  "flame_number_9": {
+    "text": "9",
+    "speaker": "flammeche"
+  },
+  "flame_number_10": {
+    "text": "10",
+    "speaker": "flammeche"
+  },
+  "flame_number_11": {
+    "text": "11",
+    "speaker": "flammeche"
+  },
+  "flame_number_12": {
+    "text": "12",
+    "speaker": "flammeche"
+  },
+  "flame_number_13": {
+    "text": "13",
+    "speaker": "flammeche"
+  },
+  "flame_number_14": {
+    "text": "14",
+    "speaker": "flammeche"
+  },
+  "flame_number_15": {
+    "text": "15",
+    "speaker": "flammeche"
+  },
+  "flame_number_16": {
+    "text": "16",
+    "speaker": "flammeche"
+  },
+  "flame_number_17": {
+    "text": "17",
+    "speaker": "flammeche"
+  },
+  "flame_number_18": {
+    "text": "18",
+    "speaker": "flammeche"
+  },
+  "flame_number_20": {
+    "text": "20",
+    "speaker": "flammeche"
+  },
+  "flame_number_19": {
+    "text": "19",
+    "speaker": "flammeche"
+  },
   "name_dragon": "Flammèche le dragon",
   "tiers_cp-additions": "Petites additions. Choisis ta difficulté !",
-  "flame_intro_cpplus": "Prêt pour le CP plus plus ? On va chercher des astuces pour calculer jusqu'à cent !",
-  "flame_strategy_retry": "On prend notre temps. Je vais te montrer une astuce, étape par étape.",
-  "flame_intro_ce2": "Bienvenue dans mon aventure CE2 ! Calculs, tables et partages… On relève le défi ensemble ?",
-  "flame_strategy_praise_0": "Bien joué ! Tu as trouvé la bonne stratégie !",
-  "flame_strategy_praise_1": "Exact ! Tu fais grandir tes pouvoirs de calcul !",
-  "flame_strategy_praise_2": "Bravo ! Ce défi ne t'a pas résisté !",
-  "flame_strategy_praise_3": "Tu as trouvé ! On forme une super équipe !",
+  "flame_intro_cpplus": {
+    "text": "Prêt pour le CP plus plus ? On va chercher des astuces pour calculer jusqu'à cent !",
+    "speaker": "flammeche"
+  },
+  "flame_strategy_retry": {
+    "text": "On prend notre temps. Je vais te montrer une astuce, étape par étape.",
+    "speaker": "flammeche"
+  },
+  "flame_intro_ce2": {
+    "text": "Bienvenue dans mon aventure CE2 ! Calculs, tables et partages… On relève le défi ensemble ?",
+    "speaker": "flammeche"
+  },
+  "flame_strategy_praise_0": {
+    "text": "Bien joué ! Tu as trouvé la bonne stratégie !",
+    "speaker": "flammeche"
+  },
+  "flame_strategy_praise_1": {
+    "text": "Exact ! Tu fais grandir tes pouvoirs de calcul !",
+    "speaker": "flammeche"
+  },
+  "flame_strategy_praise_2": {
+    "text": "Bravo ! Ce défi ne t'a pas résisté !",
+    "speaker": "flammeche"
+  },
+  "flame_strategy_praise_3": {
+    "text": "Tu as trouvé ! On forme une super équipe !",
+    "speaker": "flammeche"
+  },
   "tiers_flame-cpplus-calculs": "Les défis CP++. Choisis ta difficulté !",
   "flame_cpplus_0_0": "Combien font 6 plus 2 ?",
   "tiers_flame-ce2-calculs": "Les défis CE2. Choisis ta difficulté !",
@@ -501,5 +621,417 @@ window.GAME_CONFIG.audio.recordedManifest = {
   "flame_ce2_2_21_help": "Décompose 217 en 210 plus 7. Enlève d'abord 210 à 532 : il reste 322. Puis enlève 7. Il reste 315.",
   "flame_ce2_2_22_help": "Commence par 46 plus 19 : tu obtiens 65. Puis enlève 14. Il reste 51.",
   "flame_ce2_2_23": "Combien font 45 divisé par 9 ?",
-  "flame_ce2_2_23_help": "Pour partager 45 en 9 parts, cherche 9 fois combien font 45. 9 fois 5 font 45. Chaque part contient 5."
+  "flame_ce2_2_23_help": "Pour partager 45 en 9 parts, cherche 9 fois combien font 45. 9 fois 5 font 45. Chaque part contient 5.",
+  "flame_greeting": {
+    "text": "Coucou ! Moi, c'est Flammèche. On part à l'aventure ?",
+    "speaker": "flammeche"
+  },
+  "quip_flammeche_praise_0": {
+    "text": "Bravo ! Ça chauffe dans ma tête de dragon !",
+    "speaker": "flammeche"
+  },
+  "quip_flammeche_praise_1": {
+    "text": "Youpi ! Je crache des étincelles de joie !",
+    "speaker": "flammeche"
+  },
+  "quip_flammeche_praise_2": {
+    "text": "Trop fort ! Tu mérites une médaille en écailles !",
+    "speaker": "flammeche"
+  },
+  "quip_flammeche_praise_3": {
+    "text": "Génial ! Mes ailes font la danse du feu !",
+    "speaker": "flammeche"
+  },
+  "quip_flammeche_retry_0": {
+    "text": "Oups ! J'ai soufflé trop fort sur les chiffres. On réessaie ?",
+    "speaker": "flammeche"
+  },
+  "quip_flammeche_retry_1": {
+    "text": "Même les dragons se trompent. Allez, encore une fois !",
+    "speaker": "flammeche"
+  },
+  "quip_flammeche_poke_0": {
+    "text": "Hihi ! Ça chatouille mes écailles !",
+    "speaker": "flammeche"
+  },
+  "quip_flammeche_poke_1": {
+    "text": "Attention, je vais éternuer du feu !",
+    "speaker": "flammeche"
+  },
+  "quip_flammeche_poke_2": {
+    "text": "Encore un calcul ? Je suis tout chaud !",
+    "speaker": "flammeche"
+  },
+  "name_chouette": {
+    "text": "Comète la chouette",
+    "speaker": "narrateur"
+  },
+  "owl_greeting": {
+    "text": "Hou hou ! C'est moi, Comète la chouette. On part à l'aventure ?",
+    "speaker": "chouette"
+  },
+  "owl_intro": {
+    "text": "Hou hou ! Moi, c'est Comète. On compte les étoiles ensemble ?",
+    "speaker": "chouette"
+  },
+  "owl_praise_0": {
+    "text": "Hou hou ! Bravo, tu as trouvé !",
+    "speaker": "chouette"
+  },
+  "owl_praise_1": {
+    "text": "Tes calculs brillent comme des étoiles !",
+    "speaker": "chouette"
+  },
+  "owl_praise_2": {
+    "text": "Bien vu ! Même la lune est impressionnée !",
+    "speaker": "chouette"
+  },
+  "owl_praise_3": {
+    "text": "Super ! Mon œuf se met à scintiller !",
+    "speaker": "chouette"
+  },
+  "owl_streak": {
+    "text": "Trois réussites d'affilée ! Mes plumes en frissonnent !",
+    "speaker": "chouette"
+  },
+  "owl_retry": {
+    "text": "Doucement… La nuit est longue, on a tout notre temps. Regardons ensemble.",
+    "speaker": "chouette"
+  },
+  "owl_think": {
+    "text": "Je t'écoute réfléchir… Prends ton temps.",
+    "speaker": "chouette"
+  },
+  "owl_suspense": {
+    "text": "Chut… Tu entends ? L'œuf bouge sous les étoiles !",
+    "speaker": "chouette"
+  },
+  "owl_peek": {
+    "text": "Une petite plume… Encore un effort !",
+    "speaker": "chouette"
+  },
+  "owl_done_0": {
+    "text": "Hou hou ! C'est moi, Comète ! Grâce à toi, mon œuf s'est ouvert sous les étoiles !",
+    "speaker": "chouette"
+  },
+  "owl_done_1": {
+    "text": "Regarde ! Mes ailes ont pris la couleur de la nuit !",
+    "speaker": "chouette"
+  },
+  "owl_done_2": {
+    "text": "Mes ailes brillent comme une étoile filante ! Merci, mon ami !",
+    "speaker": "chouette"
+  },
+  "owl_intro_cpplus": {
+    "text": "Bienvenue dans la forêt étoilée ! On cherche des astuces pour calculer jusqu'à cent ?",
+    "speaker": "chouette"
+  },
+  "owl_intro_ce2": {
+    "text": "Hou hou ! Calculs, tables et partages t'attendent sous les étoiles. Prêt ?",
+    "speaker": "chouette"
+  },
+  "owl_strategy_retry": {
+    "text": "Pas de souci. Je vais t'éclairer avec une astuce, étape par étape.",
+    "speaker": "chouette"
+  },
+  "owl_strategy_praise_0": {
+    "text": "Bien raisonné ! Tu es une vraie chouette du calcul !",
+    "speaker": "chouette"
+  },
+  "owl_strategy_praise_1": {
+    "text": "Exact ! Ton esprit brille dans la nuit !",
+    "speaker": "chouette"
+  },
+  "owl_strategy_praise_2": {
+    "text": "Bravo ! Ce défi n'a pas résisté à ta sagesse !",
+    "speaker": "chouette"
+  },
+  "owl_strategy_praise_3": {
+    "text": "Tu as trouvé ! On forme une équipe lumineuse !",
+    "speaker": "chouette"
+  },
+  "quip_chouette_praise_0": {
+    "text": "Hou hou ! Quelle chouette réponse !",
+    "speaker": "chouette"
+  },
+  "quip_chouette_praise_1": {
+    "text": "Par mes plumes, c'est parfait !",
+    "speaker": "chouette"
+  },
+  "quip_chouette_praise_2": {
+    "text": "Même la lune applaudit !",
+    "speaker": "chouette"
+  },
+  "quip_chouette_praise_3": {
+    "text": "Bravo ! Tu es plus sage qu'une vieille chouette !",
+    "speaker": "chouette"
+  },
+  "quip_chouette_retry_0": {
+    "text": "Hou… presque ! Ouvre bien tes yeux de chouette.",
+    "speaker": "chouette"
+  },
+  "quip_chouette_retry_1": {
+    "text": "Pas grave, même les chouettes se trompent la nuit.",
+    "speaker": "chouette"
+  },
+  "quip_chouette_poke_0": {
+    "text": "Hou hou ! Qui me chatouille ?",
+    "speaker": "chouette"
+  },
+  "quip_chouette_poke_1": {
+    "text": "Doucement, tu ébouriffes mes plumes !",
+    "speaker": "chouette"
+  },
+  "quip_chouette_poke_2": {
+    "text": "Tu sais que je dors le jour, normalement ?",
+    "speaker": "chouette"
+  },
+  "name_loutre": {
+    "text": "Plouf la loutre",
+    "speaker": "narrateur"
+  },
+  "otter_greeting": {
+    "text": "Plouf ! C'est moi, Plouf la loutre. On plonge dans l'aventure ?",
+    "speaker": "loutre"
+  },
+  "otter_intro": {
+    "text": "Plouf ! Moi, c'est Plouf. Tu viens jouer avec les nombres au bord de l'eau ?",
+    "speaker": "loutre"
+  },
+  "otter_praise_0": {
+    "text": "Splash ! Bien joué !",
+    "speaker": "loutre"
+  },
+  "otter_praise_1": {
+    "text": "Bravo ! Ça mérite un grand plongeon !",
+    "speaker": "loutre"
+  },
+  "otter_praise_2": {
+    "text": "Tu as trouvé ! Tape dans ma patte !",
+    "speaker": "loutre"
+  },
+  "otter_praise_3": {
+    "text": "Génial ! Mon œuf fait des bulles !",
+    "speaker": "loutre"
+  },
+  "otter_streak": {
+    "text": "Trois réussites à la suite ! Je fais des pirouettes dans l'eau !",
+    "speaker": "loutre"
+  },
+  "otter_retry": {
+    "text": "Pas de panique, on nage doucement. Regardons ensemble.",
+    "speaker": "loutre"
+  },
+  "otter_think": {
+    "text": "À toi ! Je flotte tranquillement pendant que tu réfléchis.",
+    "speaker": "loutre"
+  },
+  "otter_suspense": {
+    "text": "Oh ! Tu entends ? Ça fait des bulles dans l'œuf !",
+    "speaker": "loutre"
+  },
+  "otter_peek": {
+    "text": "Une petite moustache… Encore un effort !",
+    "speaker": "loutre"
+  },
+  "otter_done_0": {
+    "text": "Plouf ! C'est moi, Plouf la loutre ! Grâce à toi, mon œuf s'est ouvert au bord de la rivière !",
+    "speaker": "loutre"
+  },
+  "otter_done_1": {
+    "text": "Regarde mes lunettes de plongée ! Je peux nager encore plus vite !",
+    "speaker": "loutre"
+  },
+  "otter_done_2": {
+    "text": "Ma queue brille comme un trésor ! Tu es un champion !",
+    "speaker": "loutre"
+  },
+  "otter_intro_cpplus": {
+    "text": "Bienvenue à la rivière ! On plonge dans les calculs jusqu'à cent ?",
+    "speaker": "loutre"
+  },
+  "otter_intro_ce2": {
+    "text": "Plouf ! Retenues, tables et partages… On saute dans l'aventure CE2 ?",
+    "speaker": "loutre"
+  },
+  "otter_strategy_retry": {
+    "text": "On ne coule pas ! Je te montre une astuce, étape par étape.",
+    "speaker": "loutre"
+  },
+  "otter_strategy_praise_0": {
+    "text": "Splash ! Tu as trouvé la bonne astuce !",
+    "speaker": "loutre"
+  },
+  "otter_strategy_praise_1": {
+    "text": "Exact ! Tu nages comme un poisson dans les calculs !",
+    "speaker": "loutre"
+  },
+  "otter_strategy_praise_2": {
+    "text": "Bravo ! Ce défi a pris l'eau !",
+    "speaker": "loutre"
+  },
+  "otter_strategy_praise_3": {
+    "text": "Tu as trouvé ! On fait une super équipe !",
+    "speaker": "loutre"
+  },
+  "quip_loutre_praise_0": {
+    "text": "Plouf ! En plein dans le mille !",
+    "speaker": "loutre"
+  },
+  "quip_loutre_praise_1": {
+    "text": "Splendide ! Je fais une roulade dans l'eau !",
+    "speaker": "loutre"
+  },
+  "quip_loutre_praise_2": {
+    "text": "Ça glisse tout seul, bravo !",
+    "speaker": "loutre"
+  },
+  "quip_loutre_praise_3": {
+    "text": "Bravo ! Je tape dans mes pattes de joie !",
+    "speaker": "loutre"
+  },
+  "quip_loutre_retry_0": {
+    "text": "Oups ! Ce calcul a glissé comme un poisson. On le rattrape ?",
+    "speaker": "loutre"
+  },
+  "quip_loutre_retry_1": {
+    "text": "Pas de panique, on replonge !",
+    "speaker": "loutre"
+  },
+  "quip_loutre_poke_0": {
+    "text": "Hihi ! Mes moustaches frétillent !",
+    "speaker": "loutre"
+  },
+  "quip_loutre_poke_1": {
+    "text": "Splash ! Tu m'as éclaboussée !",
+    "speaker": "loutre"
+  },
+  "quip_loutre_poke_2": {
+    "text": "On va nager après les calculs ?",
+    "speaker": "loutre"
+  },
+  "name_renard": {
+    "text": "Brindille le renard",
+    "speaker": "narrateur"
+  },
+  "fox_greeting": {
+    "text": "Salut ! Moi, c'est Brindille le renard. On file à l'aventure ?",
+    "speaker": "renard"
+  },
+  "fox_intro": {
+    "text": "Salut ! Moi, c'est Brindille. Tu viens chasser les nombres avec moi ?",
+    "speaker": "renard"
+  },
+  "fox_praise_0": {
+    "text": "Bien joué, rusé comme un renard !",
+    "speaker": "renard"
+  },
+  "fox_praise_1": {
+    "text": "Hop ! Encore une bonne réponse !",
+    "speaker": "renard"
+  },
+  "fox_praise_2": {
+    "text": "Bravo ! Ma queue remue de joie !",
+    "speaker": "renard"
+  },
+  "fox_praise_3": {
+    "text": "Génial ! Mon œuf se met à rouler !",
+    "speaker": "renard"
+  },
+  "fox_streak": {
+    "text": "Trois réussites d'affilée ! Tu es plus rapide que le vent !",
+    "speaker": "renard"
+  },
+  "fox_retry": {
+    "text": "Pas grave ! Même les renards se trompent. Cherchons ensemble.",
+    "speaker": "renard"
+  },
+  "fox_think": {
+    "text": "Je te laisse flairer la bonne réponse…",
+    "speaker": "renard"
+  },
+  "fox_suspense": {
+    "text": "Oh ! Tu entends ? L'œuf gratte de l'intérieur !",
+    "speaker": "renard"
+  },
+  "fox_peek": {
+    "text": "Une petite oreille pointue… Encore un effort !",
+    "speaker": "renard"
+  },
+  "fox_done_0": {
+    "text": "Salut ! C'est moi, Brindille ! Grâce à toi, mon œuf s'est ouvert dans les feuilles !",
+    "speaker": "renard"
+  },
+  "fox_done_1": {
+    "text": "Regarde ma couronne de fleurs ! Elle a poussé grâce à toi !",
+    "speaker": "renard"
+  },
+  "fox_done_2": {
+    "text": "Mon pelage brille comme l'automne doré ! Tu es un vrai champion !",
+    "speaker": "renard"
+  },
+  "fox_intro_cpplus": {
+    "text": "Bienvenue dans le bois d'automne ! On trouve des astuces pour calculer jusqu'à cent ?",
+    "speaker": "renard"
+  },
+  "fox_intro_ce2": {
+    "text": "Salut ! Tables, retenues et partages… On relève le défi CE2 ?",
+    "speaker": "renard"
+  },
+  "fox_strategy_retry": {
+    "text": "On ne lâche rien ! Je te montre une astuce, étape par étape.",
+    "speaker": "renard"
+  },
+  "fox_strategy_praise_0": {
+    "text": "Rusé ! Tu as trouvé la bonne stratégie !",
+    "speaker": "renard"
+  },
+  "fox_strategy_praise_1": {
+    "text": "Exact ! Tu as du flair pour les calculs !",
+    "speaker": "renard"
+  },
+  "fox_strategy_praise_2": {
+    "text": "Bravo ! Ce défi n'a pas résisté !",
+    "speaker": "renard"
+  },
+  "fox_strategy_praise_3": {
+    "text": "Tu as trouvé ! On fait une super équipe !",
+    "speaker": "renard"
+  },
+  "quip_renard_praise_0": {
+    "text": "Malin comme un renard !",
+    "speaker": "renard"
+  },
+  "quip_renard_praise_1": {
+    "text": "Hop hop hop, bien joué !",
+    "speaker": "renard"
+  },
+  "quip_renard_praise_2": {
+    "text": "Ma queue frétille de bonheur !",
+    "speaker": "renard"
+  },
+  "quip_renard_praise_3": {
+    "text": "Rusé ! Tu as tout compris !",
+    "speaker": "renard"
+  },
+  "quip_renard_retry_0": {
+    "text": "Hé hé, ce calcul a voulu te piéger ! On recommence ?",
+    "speaker": "renard"
+  },
+  "quip_renard_retry_1": {
+    "text": "Presque ! Même les renards ratent parfois une poule.",
+    "speaker": "renard"
+  },
+  "quip_renard_poke_0": {
+    "text": "Hé ! Ne tire pas ma queue !",
+    "speaker": "renard"
+  },
+  "quip_renard_poke_1": {
+    "text": "Chut… je prépare une farce !",
+    "speaker": "renard"
+  },
+  "quip_renard_poke_2": {
+    "text": "Tu veux voir mon tour de magie ? Plus tard !",
+    "speaker": "renard"
+  }
 };

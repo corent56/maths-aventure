@@ -7,27 +7,35 @@
 window.GameAudio = (function () {
   const C = window.GAME_CONFIG.audio;
   const hasTTS = typeof window !== "undefined" && "speechSynthesis" in window;
-  let voice = null, token = 0, currentEl = null, ctx = null, cancelPlayback = null, request = null;
+  let voice = null, token = 0, ctx = null, effectsGain = null, cancelPlayback = null, request = null;
   const blobCache = new Map();
   const missingFiles = new Set();
-  let muted = false;
+  let muted = false, speaking = false;
+
+  function mixEffects() {
+    if (effectsGain) effectsGain.gain.setTargetAtTime(muted ? 0 : speaking ? 0.32 : 1, ctx.currentTime, 0.025);
+  }
 
   function announce(active, seg) {
+    speaking = active;
+    mixEffects();
     window.dispatchEvent(new CustomEvent("game-voice", { detail: { active, mood: seg && seg.mood, text: seg && seg.text } }));
   }
 
+  const isNatural = (v) => /natural|online|neural/i.test(v.name);
   function pickVoice() {
     if (!hasTTS) return;
     let vs = [];
     try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
     const l2 = C.lang.slice(0, 2).toLowerCase();
-    const fr = vs.filter((v) => (v.lang || "").toLowerCase().startsWith(l2));
-    if (!fr.length) return;
+    const fr = vs.filter((v) => (v.lang || "").toLowerCase().startsWith(l2) &&
+      (v.localService === true || (v.localService !== false && !isNatural(v))));
+    voice = null;
     for (const name of C.preferredVoices || []) {
       const v = fr.find((x) => x.name.indexOf(name) !== -1);
       if (v) { voice = v; return; }
     }
-    voice = fr.find((v) => v.lang.replace("_", "-").toLowerCase() === C.lang.toLowerCase()) || fr[0];
+    voice = fr.find((v) => v.lang.replace("_", "-").toLowerCase() === C.lang.toLowerCase()) || fr[0] || null;
   }
   /* ---- distribution des voix : chaque personnage a la sienne ----
      Dans Microsoft Edge, le navigateur fournit des voix françaises « Natural »
@@ -36,17 +44,18 @@ window.GameAudio = (function () {
   const CAST = C.cast || {};
   const MOOD_REL = { instruction: [1, 1], praise: [1.05, 1.05], gentle: [0.95, 1], suspense: [0.9, 0.96], wonder: [0.98, 1.05] };
   const KEY_SPEAKER = [[/^owl_/, "chouette"], [/^otter_/, "loutre"], [/^fox_/, "renard"]];
-  let castCache = {}, naturalOff = false;
-  const isNatural = (v) => /natural|online|neural/i.test(v.name);
+  let castCache = {};
+  const unavailableVoices = new Set();
+  const voiceKey = (v) => v.voiceURI || v.name;
   function castVoice(speaker) {
-    if (naturalOff || !hasTTS) return null;
+    if (!hasTTS || window.navigator?.onLine === false) return null;
     if (speaker in castCache) return castCache[speaker];
     const role = CAST[speaker] || CAST.narrateur || {};
     let vs = [];
     try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
-    const fr = vs.filter((v) => /^fr/i.test(v.lang || "") && isNatural(v));
+    const fr = vs.filter((v) => /^fr/i.test(v.lang || "") && isNatural(v) && !unavailableVoices.has(voiceKey(v)));
     let found = null;
-    for (const name of role.voices || []) { found = fr.find((v) => v.name.indexOf(name) !== -1); if (found) break; }
+    for (const name of role.voices || []) { found = fr.find((v) => v.name.toLowerCase().includes(name.toLowerCase())); if (found) break; }
     // voix demandée absente : on garde la voix de la conteuse, mais avec le débit et la hauteur du personnage
     if (!found && speaker !== "narrateur" && fr.length) { const n = castVoice("narrateur"); return (castCache[speaker] = n && { voice: n.voice, rate: role.rate || n.rate, pitch: role.pitch || n.pitch }); }
     castCache[speaker] = found ? { voice: found, rate: role.rate || 1, pitch: role.pitch || 1 } : null;
@@ -58,8 +67,7 @@ window.GameAudio = (function () {
     const k = seg.key || "";
     for (const [re, who] of KEY_SPEAKER) if (re.test(k)) return who;
     if (/^flame_/.test(k)) {
-      const A = window.FlameAdventure;
-      return (A && A.current && A.current() && A.current().id) || "flammeche";
+      return window.FlameAdventure?.current?.()?.id || "flammeche";
     }
     return "narrateur";
   }
@@ -69,13 +77,29 @@ window.GameAudio = (function () {
   if (hasTTS) {
     pickVoice();
     try { speechSynthesis.onvoiceschanged = () => { pickVoice(); castCache = {}; }; } catch (e) {}
+    window.addEventListener("online", () => { unavailableVoices.clear(); castCache = {}; });
   }
 
   /* ---- fournisseurs : chacun renvoie une Promise résolue en fin de lecture ---- */
   function sayWebSpeech(seg, my, cast) {
     return new Promise((resolve) => {
       if (!hasTTS || !seg.text || my !== token || muted) return resolve();
-      let finish = resolve;
+      let guard, started = false, settled = false;
+      const finish = (retry = false) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(guard);
+        if (cancelPlayback === finish) cancelPlayback = null;
+        if (retry && my === token) {
+          unavailableVoices.add(voiceKey(cast.voice));
+          castCache = {};
+        }
+        resolve(retry ? "retry" : undefined);
+      };
+      const timeout = () => {
+        finish(!!cast && !started);
+        try { speechSynthesis.cancel(); } catch (e) {}
+      };
       try {
         const u = new SpeechSynthesisUtterance(seg.text);
         if (cast) {
@@ -93,20 +117,19 @@ window.GameAudio = (function () {
           u.pitch = Math.max(0.5, Math.min(1.8, (seg.pitch || mood.pitch || C.pitch || 1) * (role.pitch || 1)));
           if (voice) u.voice = voice;
         }
-        let started = false;
-        u.onstart = () => { started = true; };
-        const done = (ev) => {
-          clearTimeout(guard); if (cancelPlayback === done) cancelPlayback = null;
-          // voix en ligne injoignable (pas d'internet) : on repasse aux voix enregistrées / locales
-          if (cast && ev && ev.type === "error" && !started && ev.error !== "interrupted" && ev.error !== "canceled") { naturalOff = true; return resolve("retry"); }
-          resolve();
+        const durationLimit = 2500 + seg.text.length * 160;
+        guard = setTimeout(timeout, cast ? 2400 : durationLimit);
+        u.onstart = () => {
+          if (settled) return;
+          started = true;
+          clearTimeout(guard);
+          guard = setTimeout(timeout, durationLimit);
         };
-        const guard = setTimeout(() => { try { speechSynthesis.cancel(); } catch (e) {} done(); }, 2500 + seg.text.length * 160);
-        finish = done;
-        cancelPlayback = done;
-        u.onend = u.onerror = done;
+        u.onend = () => finish();
+        u.onerror = (ev) => finish(!!cast && ev.error !== "interrupted" && ev.error !== "canceled");
+        cancelPlayback = finish;
         speechSynthesis.speak(u);
-      } catch (e) { finish(); }
+      } catch (e) { finish(!!cast); }
     });
   }
 
@@ -114,10 +137,8 @@ window.GameAudio = (function () {
     return new Promise((resolve, reject) => {
       if (my !== token || muted) return resolve();
       const el = new window.Audio(url);
-      currentEl = el;
       const done = (err) => {
         clearTimeout(guard); el.onended = el.onerror = null;
-        if (currentEl === el) currentEl = null;
         if (cancelPlayback === cancel) cancelPlayback = null;
         err ? reject(err) : resolve();
       };
@@ -125,18 +146,23 @@ window.GameAudio = (function () {
       const guard = setTimeout(() => { el.pause(); done(new Error("audio timeout")); }, 30000);
       cancelPlayback = cancel;
       el.onended = () => done();
-      el.onerror = () => done(new Error("audio"));
-      const pr = el.play();
-      if (pr && pr.catch) pr.catch((e) => done(e));
+      el.onerror = () => done(el.error || new Error("audio"));
+      try {
+        const pr = el.play();
+        if (pr && pr.catch) pr.catch((e) => done(e));
+      } catch (e) { done(e); }
     });
   }
 
-  function sayFile(seg, my) {
-    if (!seg.key || missingFiles.has(seg.key)) return sayWebSpeech(seg, my);
-    return playUrl(C.filesBasePath + seg.key + (C.filesExt || ".mp3"), my).catch(() => {
-      missingFiles.add(seg.key);
-      return sayWebSpeech(seg, my);
-    });
+  async function tryFile(seg, my) {
+    if (!seg.key || missingFiles.has(seg.key)) return false;
+    try {
+      await playUrl(C.filesBasePath + seg.key + (C.filesExt || ".mp3"), my);
+      return true;
+    } catch (err) {
+      if (err?.code === 3 || err?.code === 4 || err?.name === "NotSupportedError") missingFiles.add(seg.key);
+      return false;
+    }
   }
 
   async function sayApi(seg, my) {
@@ -162,14 +188,11 @@ window.GameAudio = (function () {
     } catch (e) { if (my === token) await sayWebSpeech(seg, my); }
   }
 
-  const providers = { webspeech: sayWebSpeech, files: sayFile, api: sayApi };
-
   function stop() {
     token++;
     if (request) { request.abort(); request = null; }
     if (cancelPlayback) { cancelPlayback(); cancelPlayback = null; }
     if (hasTTS) { try { speechSynthesis.cancel(); } catch (e) {} }
-    if (currentEl) { try { currentEl.pause(); } catch (e) {} currentEl = null; }
     announce(false);
   }
 
@@ -178,21 +201,39 @@ window.GameAudio = (function () {
     const my = token;
     if (muted) return;
     const segs = [].concat(segments).filter(Boolean).map((s) => (typeof s === "string" ? { text: s } : s));
-    const say = providers[C.provider] || providers.webspeech;
+    const say = C.provider === "api" ? sayApi : sayWebSpeech;
     for (const s of segs) {
       if (my !== token) return;
       announce(true, s);
-      const cast = castVoice(speakerOf(s));
-      if (cast && (await sayWebSpeech(s, my, cast)) !== "retry") continue;
+      const speaker = speakerOf(s);
       const recorded = (C.recordedManifest || {})[s.key];
-      await (recorded === s.text ? sayFile(s, my) : say(s, my));
+      const exact = !!recorded && (recorded.text ?? recorded) === s.text;
+      const matchingVoice = exact && (recorded.speaker || "narrateur") === speaker;
+      if (matchingVoice && await tryFile(s, my)) continue;
+      if (my !== token) return;
+      const cast = castVoice(speaker);
+      if (cast && (await sayWebSpeech(s, my, cast)) !== "retry") continue;
+      if (my !== token) return;
+      if (!matchingVoice && (exact || (C.provider === "files" && !recorded)) && await tryFile(s, my)) continue;
+      if (my === token) await say(s, my);
     }
     if (my === token) announce(false);
   }
-  let speaking = false;
-  window.addEventListener("game-voice", (e) => { speaking = !!(e.detail && e.detail.active); });
 
   /* ---- bruitages (synthèse WebAudio, remplaçables par fichiers) ---- */
+  function startEffects() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!ctx) {
+      ctx = new AC();
+      effectsGain = ctx.createGain();
+      effectsGain.gain.value = speaking ? 0.32 : 1;
+      effectsGain.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return true;
+  }
+
   function tone(freq, at, dur, type, vol) {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type || "sine"; o.frequency.value = freq;
@@ -200,7 +241,7 @@ window.GameAudio = (function () {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(ctx.destination);
+    o.connect(g); g.connect(effectsGain);
     o.start(t); o.stop(t + dur + 0.05);
   }
   function sweep(f1, f2, at, dur, type, vol) {
@@ -212,7 +253,7 @@ window.GameAudio = (function () {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol || 0.1, t + dur * 0.8);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(ctx.destination);
+    o.connect(g); g.connect(effectsGain);
     o.start(t); o.stop(t + dur + 0.05);
   }
   // Souffle filtré (whoosh) : bruit blanc dont la fréquence glisse.
@@ -224,7 +265,7 @@ window.GameAudio = (function () {
     const t = ctx.currentTime + at;
     bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + dur);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.1, t + dur * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+    src.connect(bp); bp.connect(g); g.connect(effectsGain);
     src.start(t); src.stop(t + dur + 0.05);
   }
   const SFX = {
@@ -260,10 +301,7 @@ window.GameAudio = (function () {
   function tune(notes) {
     if (!C.sfx || muted) return;
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ctx = ctx || new AC();
-      if (ctx.state === "suspended") ctx.resume();
+      if (!startEffects()) return;
       notes.forEach((n) => (n[0] < 0 ? noise(n[1], n[2], -n[0], -n[0] * 3, n[4] || 0.05) : tone(n[0], n[1], n[2], n[3] || "triangle", n[4] || 0.08)));
     } catch (e) {}
   }
@@ -273,13 +311,17 @@ window.GameAudio = (function () {
     const file = (C.sfxFiles || {})[name];
     if (file) { try { const a = new window.Audio(file); const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} return; }
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ctx = ctx || new AC();
-      if (ctx.state === "suspended") ctx.resume();
-      if (SFX[name]) SFX[name](arg);
+      if (SFX[name] && startEffects()) SFX[name](arg);
     } catch (e) {}
   }
 
-  return { speak, stop, sfx, tune, isSpeaking: () => speaking, hasNaturalVoices, setMuted(value) { muted = !!value; if (muted) stop(); }, isMuted: () => muted };
+  function setMuted(value) {
+    if (muted === !!value) return;
+    muted = !!value;
+    if (muted) stop();
+    else mixEffects();
+    window.dispatchEvent(new CustomEvent("game-mute", { detail: muted }));
+  }
+
+  return { speak, stop, sfx, tune, isSpeaking: () => speaking, hasNaturalVoices, setMuted, isMuted: () => muted };
 })();

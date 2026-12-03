@@ -7,6 +7,7 @@
   const TYPES = window.EXERCISE_TYPES;
   const Snd = window.GameAudio;
   const Adventure = window.FlameAdventure;
+  const Songs = window.GameSongs;
   const { pick, fmt, shuffle } = window.GAME_UTILS;
   const TX = Object.assign({ albumNew: "Nouveau !", albumUp: "Plus fort !", skipLater: "On garde ce calcul pour plus tard. Essayons-en un autre !" }, CFG.texts);
   const GP = Object.assign({ maxWrongBeforeReveal: 3, nextDelayMs: 1400, crackStages: 6, streakEvery: 3, unlockAll: false }, CFG.gameplay);
@@ -266,6 +267,7 @@
   }
 
   function showHome() {
+    Songs?.stop();
     Snd.stop();
     // Tous les mondes ont la même carte. On montre ceux de la classe du joueur (CP ou CE2).
     const me = window.Players.current() || {}, cls = me.classe;
@@ -295,14 +297,18 @@
       (cls ? '<button class="pl-link other-classes" data-act="toggle-classes">' + (showAllClasses ? "Voir seulement les mondes du " + clsName : "👀 Voir aussi les mondes des autres classes") + "</button>" : "") +
       '<div class="home-shop">' + coinPill() + '<button class="shop-btn" data-act="shop" data-from="home">🛍️ La boutique' + shopBadge() + "</button>" +
       '<button class="shop-btn friends flame-demo" data-act="flame-demo">🐲 Mes compagnons</button>' +
+      (Songs ? '<button class="shop-btn songs-btn" data-act="songs">🎵 Chansons</button>' : "") +
       '<button class="shop-btn trophies-btn" data-act="trophies" data-from="home">🏆 Mes trophées</button></div>' +
       '<button class="mega-btn" data-act="megas"><span class="mega-btn-ico">🦁</span><span><b>Méga défis</b><small>Une notion de la classe du dessus, un problème difficile… et un animal à gagner !</small></span></button>' +
       '<p class="save-status">' + esc(window.Players.status()) + "</p>" +
-      '<p class="voice-tip" hidden>' + (/Android|iPad|iPhone/i.test(navigator.userAgent)
+      '<p class="voice-tip" hidden>' + (/Android/i.test(navigator.userAgent)
         ? "🗣️ Astuce : pour une voix plus douce, va dans les <b>Paramètres</b> de la tablette › <b>Synthèse vocale</b>, choisis le moteur <b>Google</b> et la langue <b>Français</b>."
-        : "🗣️ Astuce : ouvre le jeu avec <b>Microsoft Edge</b> pour entendre la vraie voix de chaque personnage.") + "</p>" +
+        : "🗣️ Pour les phrases générées pendant le jeu, <b>Microsoft Edge</b> peut proposer des voix françaises supplémentaires.") + "</p>" +
       '<div class="home-foot"><button class="reset" data-act="reset">' + TX.reset + '</button><button class="credits-link" data-act="credits">ℹ️ Crédits</button></div></div>';
-    if (pendingParty) setTimeout(() => { if (!G) playPendingParty(); }, 700);
+    if (pendingParty) {
+      const home = $(".home");
+      setTimeout(() => { if (home.isConnected && !G) playPendingParty(); }, 700);
+    }
     // Sans voix naturelles (autre navigateur que Edge), un petit conseil s'affiche.
     setTimeout(() => { const tip = $(".voice-tip"); if (tip && "speechSynthesis" in window && !Snd.hasNaturalVoices()) tip.hidden = false; }, 1500);
   }
@@ -469,10 +475,15 @@
   const companionSays = (c, text) => ({ text, mood: "praise", speaker: c.id, pitch: c.greeting && c.greeting.pitch, rate: c.greeting && c.greeting.rate });
   // Petites phrases du compagnon de route (config texts.quips), sinon les phrases communes
   const quipOf = (kind, list, prefix) => {
-    const q = ((TX.quips || {})[buddyId()] || {})[kind];
-    if (q && q.length && Math.random() < 0.5) return { text: pick(q), mood: kind === "retry" ? "gentle" : "praise", speaker: buddyId() };
+    const speaker = buddyId();
+    const mood = kind === "retry" ? "gentle" : "praise";
+    const q = (TX.quips?.[speaker] || {})[kind];
+    if (q?.length && Math.random() < 0.5) {
+      const i = Math.floor(Math.random() * q.length);
+      return { text: q[i], key: "quip_" + speaker + "_" + kind + "_" + i, mood, speaker };
+    }
     const i = Math.floor(Math.random() * list.length);
-    return { text: list[i], key: prefix + i, mood: kind === "retry" ? "gentle" : "praise", speaker: buddyId() };
+    return { text: list[i], key: prefix + i, mood, speaker };
   };
 
   /* ---------- TEMPS DE BOUTIQUE ----------
@@ -887,7 +898,9 @@
       "<h2>🔊 Cris d'animaux</h2><p>Vrais enregistrements venant de Wikimedia Commons, utilisés sans modification (seul un extrait est joué). Merci à leurs auteurs :</p><ul>" + rows + "</ul>" +
       "<p><small>Licences : CC0 et domaine public (libres), CC BY (citer l'auteur), CC BY-SA (citer l'auteur, partage dans les mêmes conditions). " +
       "Quand un fichier manque, l'animal garde un cri synthétisé par le jeu.</small></p>" +
-      "<h2>🗣️ Voix et dessins</h2><p>Voix de synthèse du navigateur (voix « Natural » de Microsoft Edge quand elles sont disponibles). Les dessins sont des emojis du système.</p>" +
+      "<h2>🗣️ Voix et chansons</h2><p>Les quatre compagnons utilisent des voix de synthèse enregistrées avec Piper. Les anciens enregistrements et certaines lectures générées pendant le jeu utilisent les voix de Microsoft Edge ou de l’appareil.</p>" +
+      "<p>Les paroles, les mélodies et l’accompagnement des deux comptines ont été composés pour Maths Aventure. Le chant est synthétique.</p>" +
+      '<p>Piper utilise les corpus vocaux <a href="https://datashare.ed.ac.uk/handle/10283/2353">SIWIS</a> et <a href="https://www.openslr.org/94/">Multilingual LibriSpeech</a> (CC BY 4.0), ainsi que <a href="https://github.com/marytts/upmc-jessica-data">UPMC Jessica</a> et <a href="https://github.com/marytts/upmc-pierre-data">UPMC Pierre</a> (CC BY-SA 4.0).</p>' +
       "</main></div>";
   }
 
@@ -1080,7 +1093,7 @@
       let line;
       if (G.level.adventure) {
         const praise = ex.schoolMode ? Adventure.modeLines.praise : Adventure.lines.praise;
-        line = streakMsg ? { text: noEmoji(streakMsg), mood: "praise" } : praise[(G.ok - 1) % praise.length];
+        line = streakMsg ? { text: noEmoji(streakMsg), mood: "praise", speaker: Adventure.current().id } : praise[(G.ok - 1) % praise.length];
         Adventure.react(streakMsg ? "celebrate" : "happy", line.text);        const apples = $(".apple-workshop");
         if (apples) {
           Adventure.joinApples(apples).then(() => { if (apples.isConnected) apples.classList.add("solved"); });
@@ -1302,6 +1315,7 @@
     if (b.dataset.k !== undefined) return onKey(b.dataset.k);
     switch (b.dataset.act) {
       case "flame-demo": return showFlameModes();
+      case "songs": G = null; return Songs?.show(app);
       case "megas": G = null; Snd.sfx("tap"); return window.MegaDefis ? window.MegaDefis.show() : null;
       case "trophies": trophyNav.from = b.dataset.from || "home"; Snd.sfx("tap"); return showTrophies();
       case "trophies-back": return trophyNav.from === "map" && current ? showMap(current) : showHome();

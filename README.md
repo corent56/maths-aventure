@@ -32,8 +32,9 @@ d'étoile ni de déblocage. Le même niveau, ouvert depuis la carte CP, conserve
   **Comptons ensemble** propose l'aide ; elle démarre aussi après une erreur. En Expert, les pommes apparaissent seulement à ce moment-là.
 - Éclosion avec suspense, petite patte sous la coquille et apparition du dragon. Trois formes : bébé,
   ailes bleues plus grandes, puis ailes dorées et médaille. Ces formes se retrouvent dans l'album.
-- **502 fichiers MP3 français de synthèse** (voix Denise, Microsoft Edge), fournis dans `media/audio/`.
-  Questions, explications, nombres et réactions sont disponibles hors ligne. Les intentions utilisent des textes et des rythmes différents.
+- **605 fichiers MP3 de synthèse en français** dans `media/audio/`. Les compagnons ont des voix Piper distinctes.
+  Les questions et les explications enregistrées auparavant utilisent Denise (Microsoft Edge). Les clips sont
+  disponibles hors ligne et le volume des bruitages baisse automatiquement pendant les dialogues.
   Le fichier `js/recorded-audio.js` associe chaque son à son texte exact : modifier une réplique réactive la voix du navigateur
   pour cette réplique jusqu'à sa régénération. Les autres étapes des parcours historiques gardent la voix du navigateur.
 - La question suivante attend la fin de l'encouragement. Une sortie de l'écran arrête les dialogues et les aides en cours.
@@ -62,9 +63,9 @@ donc les sauvegardes existantes ne changent pas.
   par forme et les décors sont dans `css/companions.css`.
 - **Attribution** : la table `LEVEL_COMPANIONS` en bas de `js/companions.js` associe un identifiant d'étape à un
   compagnon. Une étape absente de la table garde Flammèche.
-- **Voix** : les répliques des nouveaux compagnons n'ont pas encore de MP3. Elles passent par la voix du navigateur,
-  avec un timbre propre à chacun (hauteur et débit). `node tools/export-voice.cjs` les inclut désormais : la
-  régénération ci-dessous crée leurs MP3 (même voix Denise pour tous).
+- **Voix.** Les présentations, les encouragements et les dialogues de Flammèche, Comète, Plouf et Brindille
+  ont leurs propres enregistrements français. Si une phrase est générée en cours de jeu, la synthèse du navigateur
+  prend le relais.
 - **Ajouter un compagnon** : appeler `FlameAdventure.register("id", { name, fullName, emoji, rewardId, eggColor,
   paw, sceneClass, sceneTitle, sceneTagline, greeting, evolution, draw, lines, modeLines })` sur le modèle de
   Comète, puis l'ajouter dans `LEVEL_COMPANIONS`.
@@ -221,6 +222,17 @@ Le module `js/celebrations.js` (styles dans `css/celebrations.css`) :
   - Toucher un trophée le fait tourner et annonce le record ; « ⏱️ Jouer » lance le défi.
   - Une nouvelle médaille est fêtée à la fin du chrono.
   - L'historique est enregistré dans la sauvegarde du joueur (`trophies`).
+
+### Chansons
+
+Le bouton **🎵 Chansons** sur l'accueil ouvre deux comptines originales d'une trentaine de secondes.
+
+- **La ronde du dix**, avec Flammèche, chante les paires de nombres qui font dix.
+- **La rivière des deux**, avec Plouf, chante la table de 2 et les nombres pairs jusqu'à vingt.
+
+Les paroles et les calculs défilent avec la musique. Le bouton **Paroles** donne le texte en entier. La lecture
+démarre sur demande et se met en pause quand on coupe le son. Elle s'arrête quand on revient à l'accueil.
+Les MP3 sont fournis pour le double-clic, le lanceur local et l'appli installable.
 
 ### Joueurs et sauvegardes
 
@@ -403,20 +415,21 @@ Tout est dans `js/mega.js` (leçons, générateurs de questions, problèmes au f
 `css/mega.css`. Pour ajouter un méga défi, il suffit d'ajouter une entrée dans `MEGAS` : son animal s'ajoute au
 tirage.
 
-### Régénérer les voix (facultatif)
+### Régénérer les voix et les chansons (facultatif)
 
-Avec Node.js et Python disponibles :
+Avec Node.js et Python 3.10 ou plus récent, télécharger les modèles Piper dans un dossier de travail. La synthèse fonctionne
+ensuite localement, avec Piper et Praat. Les paroles, la mélodie et l'accompagnement sont dans `tools/generate-songs.py`.
 
 ```sh
 node tools/export-voice.cjs
-python -m pip install edge-tts==7.3.1
-python tools/generate-voice.py
+python -m pip install piper-tts==1.8.0 numpy praat-parselmouth imageio-ffmpeg
+python -m piper.download_voices --data-dir chemin/vers/modeles fr_FR-siwis-medium fr_FR-upmc-medium fr_FR-mls-medium
+python -B tools/generate-voice.py --models chemin/vers/modeles
+python -B tools/generate-songs.py --models chemin/vers/modeles
 ```
 
-La génération envoie les textes du jeu au service vocal en ligne de Microsoft Edge, puis conserve les MP3 localement.
-Elle ne transmet aucune sauvegarde. Ce service est nécessaire seulement pour régénérer les sons ; sa disponibilité
-ne conditionne pas la lecture des fichiers déjà fournis. La voix reste synthétique et son interprétation peut encore
-être affinée après écoute. Les fichiers peuvent aussi être remplacés par des enregistrements avec les mêmes noms.
+Les modèles restent dans le dossier de travail. Les MP3, leurs index et les paroles synchronisées font partie du
+jeu. Les anciens MP3 dont le texte correspond sont réutilisés pour la narration.
 
 ### Vérification navigateur
 
@@ -427,7 +440,7 @@ node tools/check-flame-modes.cjs
 
 Ce contrôle utilise Chrome sous Windows (chemin personnalisable en premier argument), un profil temporaire et le jeu
 en `file://`. Il joue les trois difficultés du pilote et des deux nouveaux modes, vérifie les aides, les annulations,
-les transformations, les sauvegardes indépendantes, les fichiers audio et l'absence de débordement horizontal
+les transformations, les sauvegardes indépendantes, les fichiers audio, le lecteur de chansons et l'absence de débordement horizontal
 à plusieurs tailles d'écran. Le second contrôle vérifie les réponses et les étapes des 144 questions.
 Les captures restent dans le dossier temporaire indiqué.
 
@@ -442,7 +455,7 @@ double-cliquant sur `index.html`, avec une sauvegarde moins automatique.
 Le jeu est publié sur GitHub Pages et s'installe sur la tablette comme une appli.
 - **Installer** : sur la tablette, ouvrir l'adresse du jeu dans **Chrome**, puis menu ⋮ › **Ajouter à l'écran
   d'accueil** (ou « Installer l'application »). Le jeu a son icône, s'ouvre en plein écran et **marche sans
-  Internet** après la première ouverture : tout le jeu (≈ 17 Mo) est gardé dans la tablette (`sw.js`).
+  Internet** après la première ouverture. Le jeu et les sons sont gardés sur la tablette (`sw.js`).
 - **Sauvegardes partagées (tablette + ordinateurs)**, chiffrées, dans un petit dépôt GitHub **à part** :
   [`corent56/maths-aventure-parties`](https://github.com/corent56/maths-aventure-parties) (réglage :
   `js/cloud-config.js`). Ce dépôt ne contient que les parties : la clé d'accès est limitée à lui et **ne peut
@@ -462,10 +475,9 @@ Le jeu est publié sur GitHub Pages et s'installe sur la tablette comme une appl
   Appareil perdu ou mot de passe à changer : supprimer la clé sur github.com (Settings › Developer settings ›
   Fine-grained tokens), effacer `cle.json` du dépôt des parties, et refaire la mise en place.
   Le dossier `sauvegardes/` du PC n'est jamais publié (`.gitignore`).
-- **Voix** : les voix « Natural » n'existent que dans Edge sous Windows. Sur Android, le jeu prend les voix
-  enregistrées (`media/audio/`) quand il y en a, sinon la voix française de la tablette ; chaque personnage
-  garde alors son débit et sa hauteur pour qu'on le reconnaisse. Une astuce s'affiche à l'accueil pour choisir
-  le moteur Google en français.
+- **Voix.** Sur Android, le jeu utilise les voix enregistrées (`media/audio/`) lorsqu'elles correspondent aux
+  répliques. La voix française de la tablette lit les phrases générées en cours de jeu. Une astuce à l'accueil
+  indique comment choisir le moteur Google en français.
 - **Mettre à jour la version en ligne** après une modification :
   `powershell -ExecutionPolicy Bypass -File tools\publier.ps1`. Le script met à jour la liste du mode hors ligne
   (et son numéro de version, pour que les tablettes récupèrent la nouvelle version), enregistre les changements
@@ -677,31 +689,28 @@ reward: { id: "dragon", name: "Flammèche", type: "video", src: "media/rewards/d
 
 ## Voix off
 
-### La troupe : une voix naturelle par personnage
+### La troupe
 
-Ouvert dans **Microsoft Edge** (le lanceur `Lancer Maths Aventure.bat` choisit Edge automatiquement s'il est installé), le
-jeu utilise les voix françaises « Natural » fournies par Edge. Chaque personnage a la sienne :
+Les dialogues enregistrés des compagnons sont reconnus par leur texte et leur personnage. Les timbres viennent
+des modèles vocaux suivants.
 
-| Personnage | Voix | Caractère |
+| Personnage | Modèle des enregistrements | Caractère |
 |---|---|---|
-| La conteuse (questions, consignes) | Denise | claire et chaleureuse |
-| Flammèche, le dragon | Eloise (voix d'enfant) | pétillante |
-| Comète, la chouette | Ariane (Suisse) | savante, un peu plus posée |
-| Plouf, la loutre | Sylvie (Québec) | rapide et toute excitée |
-| Brindille, le renard | Rémy | farceur |
+| La conteuse | Denise (Microsoft Edge) | claire et chaleureuse |
+| Flammèche, le dragon | Piper SIWIS | pétillante |
+| Comète, la chouette | Piper UPMC Jessica | posée |
+| Plouf, la loutre | Piper Multilingual LibriSpeech | enjouée |
+| Brindille, le renard | Piper UPMC Pierre | farceur |
 
 - **Qui parle ?** Le compagnon de route (choisi en boutique) félicite, encourage et donne les indices. La conteuse lit les
   questions. Dans les aventures, c'est le compagnon de l'aventure qui parle.
 - **Des phrases rigolotes** : en plus des « Bravo ! », chaque compagnon a ses répliques (`texts.quips` dans
   `config.js`) : « Bravo ! Ça chauffe dans ma tête de dragon ! », « Plouf ! En plein dans le mille ! »… Quand on le
   chatouille, il répond à voix haute avec ses blagues, sans couper une consigne en cours.
-- **Tout est dit avec ces voix**, même les questions tirées au hasard, car la voix est produite au moment de jouer.
-  Ces voix demandent une connexion internet (c'est Edge qui les fournit).
-- **Sans ces voix** (autre navigateur, ou pas d'internet), le jeu revient tout seul aux MP3 enregistrés de
-  `media/audio/`, puis à la voix du système. Un petit conseil sur l'accueil propose alors d'ouvrir le jeu avec Edge.
-- On change la troupe dans `audio.cast` de `config.js` : `voices` (noms essayés dans l'ordre), `rate` (débit) et
-  `pitch` (hauteur). Les 13 voix françaises d'Edge : Denise, Eloise, Henri, Vivienne, Rémy (France), Charline,
-  Gérard (Belgique), Sylvie, Jean, Antoine, Thierry (Québec), Ariane, Fabrice (Suisse).
+- Les voix naturelles du navigateur peuvent lire les phrases générées pendant le jeu. Si elles sont indisponibles,
+  le jeu utilise l'enregistrement correspondant s'il existe, puis la synthèse de l'appareil.
+- Les noms, débits et hauteurs des voix générées pendant le jeu se règlent dans `audio.cast` de `js/config.js`.
+  Les modèles et réglages des voix enregistrées sont dans `tools/audio_render.py`.
 
 ### Fournisseurs
 

@@ -67,10 +67,10 @@ window.FX = (function () {
     soundBtn.textContent = Snd.isMuted() ? "🔇" : "🔊";
     soundBtn.setAttribute("aria-label", Snd.isMuted() ? "Activer le son" : "Couper le son");
   };
+  window.addEventListener("game-mute", paintSound);
   soundBtn.addEventListener("click", () => {
     Snd.setMuted(!Snd.isMuted());
     try { localStorage.setItem(SOUND_KEY, Snd.isMuted() ? "off" : "on"); } catch (e) {}
-    paintSound();
     if (!Snd.isMuted()) Snd.sfx("pop");
   });
   paintSound();
@@ -181,9 +181,11 @@ window.FX = (function () {
     const c = fig.getAttribute("class") || "";
     const cid = /companion-owl/.test(c) ? "chouette" : /companion-otter/.test(c) ? "loutre" : /companion-fox/.test(c) ? "renard" : "flammeche";
     const own = (((window.GAME_CONFIG.texts || {}).quips || {})[cid] || {}).poke || [];
-    const line = own.length && Math.random() < 0.6 ? pick(own) : pick(POKE);
+    const i = own.length && Math.random() < 0.6 ? Math.floor(Math.random() * own.length) : -1;
+    const line = i < 0 ? pick(POKE) : own[i];
+    const key = i < 0 ? undefined : "quip_" + cid + "_poke_" + i;
     say(host, line, 1600);
-    if (!Snd.isSpeaking()) setTimeout(() => { if (!Snd.isSpeaking()) Snd.speak({ text: line, mood: "praise", speaker: cid }); }, 350);
+    if (!Snd.isSpeaking()) setTimeout(() => { if (host.isConnected && !Snd.isSpeaking()) Snd.speak({ text: line, key, mood: "praise", speaker: cid }); }, 350);
   });
 
   /* ---------- boutons : petit écrasement ; cartes : inclinaison 3D ---------- */

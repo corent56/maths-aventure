@@ -1,66 +1,71 @@
-"""Génération facultative des voix locales : pip install edge-tts, puis python tools/generate-voice.py.
-Seuls les textes du jeu sont envoyés au service vocal ; aucune donnée de progression.
-Le jeu lui-même ne dépend pas de Python ou d'un accès réseau.
-"""
-import asyncio
+"""Génération des répliques avec des modèles Piper locaux (voir README)."""
+import argparse
 import json
 from pathlib import Path
-import edge_tts
 
-ROOT = Path(__file__).resolve().parent.parent
-AUDIO = ROOT / "media" / "audio"
-LINES = json.loads((AUDIO / "voice-lines.json").read_text(encoding="utf-8"))
+import numpy as np
+from audio_render import VOICES, encode_mp3, shift_pitch, synthesize
+
 MOODS = {
-    "instruction": ("-8%", "+2Hz"),
-    "praise": ("+6%", "+8Hz"),
-    "gentle": ("-12%", "+1Hz"),
-    "wonder": ("-2%", "+6Hz"),
-    "suspense": ("-14%", "-3Hz"),
+    "instruction": (1.04, 0),
+    "praise": (0.95, 0.75),
+    "gentle": (1.09, 0),
+    "wonder": (1.00, 0.5),
+    "suspense": (1.13, -0.5),
 }
 
 
-async def main():
-    semaphore = asyncio.Semaphore(3)
-    manifest_path = AUDIO / "generated.json"
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--models", type=Path, required=True, help="Dossier contenant les modèles Piper ONNX et leurs fichiers JSON")
+    models = parser.parse_args().models.resolve()
+    root = Path(__file__).resolve().parent.parent
+    audio = root / "media" / "audio"
+    lines = json.loads((audio / "voice-lines.json").read_text(encoding="utf-8"))
+    manifest_path = audio / "generated.json"
     generated = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    failures = []
-
-    async def generate(line):
-        async with semaphore:
-            target = AUDIO / (line["key"] + ".mp3")
-            if target.exists() and target.stat().st_size > 1000 and generated.get(line["key"]) == line["text"]:
-                return
-            rate, pitch = MOODS[line["mood"]]
+    count = 0
+    try:
+        for line in lines:
+            key, text = line["key"], line["text"]
+            target = audio / (key + ".mp3")
+            speaker = line.get("speaker", "narrateur")
+            model, speaker_id, duration, transpose = VOICES[speaker]
+            length, pitch = MOODS[line["mood"]]
+            length, pitch = round(length * duration, 3), pitch + transpose
+            entry = dict(text=text, speaker=speaker, model=model, speakerId=speaker_id, length=length, pitch=pitch)
+            usable = target.exists() and target.stat().st_size > 1000
+            legacy = speaker == "narrateur" and generated.get(key) == text
+            if usable and (legacy or generated.get(key) == entry):
+                continue
+            samples, rate = synthesize(text, models, speaker, length)
+            samples = shift_pitch(samples, rate, pitch)
+            peak = np.max(np.abs(samples))
+            if peak < 0.01:
+                raise ValueError(f"Audio vide : {key}")
             partial = target.with_suffix(".part")
-            for attempt in range(2):
-                try:
-                    await asyncio.wait_for(edge_tts.Communicate(line["text"], "fr-FR-DeniseNeural", rate=rate, pitch=pitch).save(str(partial)), timeout=35)
-                    if partial.stat().st_size < 1000:
-                        raise ValueError("Audio vide")
-                    partial.replace(target)
-                    generated[line["key"]] = line["text"]
-                    print("OK", line["key"], flush=True)
-                    break
-                except Exception as error:
-                    if partial.exists():
-                        partial.unlink()
-                    if attempt == 1:
-                        failures.append(line["key"])
-                        print("FAILED", line["key"], type(error).__name__, flush=True)
-                    else:
-                        await asyncio.sleep(1)
-            manifest_path.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-    await asyncio.gather(*(generate(line) for line in LINES))
-    # Chargement par script classique : fonctionne aussi en file://.
-    (ROOT / "js" / "recorded-audio.js").write_text(
-        "// Voix française de synthèse pré-générée : Denise (Microsoft Edge).\n"
-        "window.GAME_CONFIG.audio.recordedManifest = " + json.dumps(generated, ensure_ascii=False, indent=2) + ";\n",
-        encoding="utf-8",
-    )
-    print(f"{len(generated)} fichiers disponibles, {len(failures)} echecs.", flush=True)
-    if failures:
-        raise SystemExit(1)
+            try:
+                encode_mp3(samples * (0.84 / peak), rate, partial)
+                partial.replace(target)
+            finally:
+                partial.unlink(missing_ok=True)
+            generated[key] = entry
+            count += 1
+            print("OK", key, flush=True)
+    finally:
+        # Le jeu charge le même catalogue en script classique, y compris en file://.
+        manifest_path.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        index = {
+            key: dict(text=entry["text"], speaker=entry["speaker"]) if isinstance(entry, dict) else entry
+            for key, entry in generated.items()
+        }
+        (root / "js" / "recorded-audio.js").write_text(
+            "// Voix françaises pré-générées. Généré par tools/generate-voice.py.\n"
+            "window.GAME_CONFIG.audio.recordedManifest = " + json.dumps(index, ensure_ascii=False, indent=2) + ";\n",
+            encoding="utf-8", newline="\n",
+        )
+    print(f"{count} fichiers créés, {len(generated)} fichiers disponibles.")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    main()
