@@ -85,8 +85,8 @@
 .mg-bar10 i { height: 34px; border-right: 1px solid #2d3250; background: #fff; }
 .mg-bar10 i:last-child { border-right: 0; }
 .mg-bar10 i.on { background: #3fa7ff; }
-.mg-ptable { border-collapse: collapse; font-size: 20px; font-weight: 800; background: #fff; }
-.mg-ptable th, .mg-ptable td { border: 3px solid #b28dff; padding: 6px 16px; text-align: center; }
+.mg-ptable { border-collapse: collapse; max-width: 100%; font-size: clamp(14px, 3.8vw, 20px); font-weight: 800; background: #fff; }
+.mg-ptable th, .mg-ptable td { border: 3px solid #b28dff; padding: 6px clamp(4px, 2.4vw, 16px); text-align: center; overflow-wrap: anywhere; }
 .mg-ptable th { background: #f3ecff; }
 .mg-clock { width: 130px; height: 130px; }
 .mg-ruler { position: relative; display: flex; width: min(100%, 440px); height: 56px; background: #ffe9a8; border: 3px solid #b07a3c; border-radius: 6px; padding-bottom: 18px; }

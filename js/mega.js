@@ -1,9 +1,10 @@
 /* =====================================================================
-   MÉGA DÉFIS — une notion de la classe du dessus, en 3 temps :
+   MÉGA DÉFIS — une notion de la classe du dessus, en 4 temps :
    1. 📖 la leçon de Professeure Chouette (quelques cartes illustrées et parlées)
    2. 🎯 l'entraînement (3 bonnes réponses ; en cas d'erreur, une explication
       sans la réponse, puis une autre question)
-   3. 🏆 le méga problème en plusieurs étapes (écran de la question bonus)
+   3. 🧩 un exemple résolu, puis un problème guidé
+   4. 🏆 le méga problème en plusieurs étapes (écran de la question bonus)
    Récompense : un animal rejoint l'ENCLOS, visible sur le côté de l'écran.
    state.megas = { done: {id: nb de victoires}, zoo: [id des animaux, dans l'ordre], fresh: id }
    ===================================================================== */
@@ -27,7 +28,7 @@ window.MegaDefis = (function () {
   };
   const grid = (L, l, hole) => '<div class="mg-grid" style="--c:' + L + '">' + Array.from({ length: L * l }, (_, i) => '<i class="' + (hole && i % L < hole && Math.floor(i / L) < hole ? "h" : "") + '"></i>').join("") + "</div>";
   const bar10 = (n) => '<div class="mg-bar10">' + Array.from({ length: 10 }, (_, i) => '<i class="' + (i < n ? "on" : "") + '"></i>').join("") + "</div>";
-  const ptable = (head, rows) => '<table class="mg-ptable"><tr>' + head.map((h) => "<th>" + h + "</th>").join("") + "</tr>" + rows.map((r) => "<tr>" + r.map((c) => "<td>" + c + "</td>").join("") + "</tr>").join("") + "</table>";
+  const ptable = (head, rows) => '<table class="mg-ptable"><tr>' + head.map((h) => '<th scope="col">' + h + "</th>").join("") + "</tr>" + rows.map((r) => "<tr>" + r.map((c) => "<td>" + c + "</td>").join("") + "</tr>").join("") + "</table>";
   const clock = (h, m) => {
     const a = (deg, len, w, c) => { const t = (deg - 90) * Math.PI / 180; return '<line x1="50" y1="50" x2="' + (50 + len * Math.cos(t)).toFixed(1) + '" y2="' + (50 + len * Math.sin(t)).toFixed(1) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>'; };
     let s = '<svg class="mg-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#2d3250" stroke-width="4"/>';
@@ -478,7 +479,272 @@ window.MegaDefis = (function () {
         steps: [["{r} × {u} = {s1}", "r*u"], ["{r} × 10 = {s2}", "r*10"], ["Toutes les places : {s1} + {s2} = {s3}", "s1+s2"], ["Places libres : {s3} − {o} = {s4}", "s3-o"]],
         explain: ["Pour {r} × {p}, on décompose {p} en 10 + {u}. D'abord, {r} × {u}.", "Ensuite, {r} × 10 : on ajoute un zéro !", "On additionne les deux résultats : ce sont toutes les places du cirque.", "On enlève les {o} places déjà prises."] } })
   );
+  const trailTable = (redAM, redPM, blueAM, bluePM) =>
+    ptable(["Sentier", "Matin", "Après-midi"], [["Rouge", redAM, redPM], ["Bleu", blueAM, bluePM]]);
+  const grams = (n) => N(n) + " g";
+  MEGAS.cp.unshift(
+    M({ id: "mega-cp-parts-egales", icon: "🍰", title: "Les fractions en parts égales", from: "CE1",
+      animal: { id: "raton", e: "🦝", name: "Romy le raton laveur", hello: "Coucou ! Je suis Romy. Je partage ma bande de papier en parts de même taille." },
+      lesson: [
+        ["Partager en parts égales", "Cette bande est divisée en quatre parts de même taille. Une part, c'est un quart de la bande.", frac(1, 4)],
+        ["Lire une fraction", "Trois quarts, c'est trois parts coloriées sur quatre parts égales. Le nombre du bas indique le nombre de parts en tout.", frac(3, 4)],
+        ["Réunir des parts", "Deux cinquièmes de la bande, plus un autre cinquième, font trois cinquièmes. On compte trois parts, et la bande reste divisée en cinq.", frac(3, 5)]
+      ],
+      practice: [
+        () => {
+          const n = pick([3, 4, 5, 6, 8]), k = ri(1, n - 1);
+          return Q("Quelle fraction de la bande est coloriée ?", k + "/" + n,
+            [n + "/" + k, (k + 1) + "/" + n, k + "/" + (n + 1)], "Compte les parts coloriées et les parts au total.", frac(k, n));
+        },
+        () => {
+          const n = ri(3, 8), k = ri(1, n - 1);
+          return Q("On colorie " + k + "/" + n + " d'une bande. Combien de parts égales y a-t-il dans toute la bande ?",
+            n, [k, n + 1, n + 2], "Cherche le nombre au-dessous de la barre de fraction.");
+        },
+        () => {
+          const n = ri(4, 8), a = ri(1, n - 2), b = ri(1, n - a - 1), sum = a + b;
+          return Q(a + "/" + n + " + " + b + "/" + n + " = ?", sum + "/" + n,
+            [(sum - 1) + "/" + n, (sum + 1) + "/" + n, sum + "/" + (2 * n)], "Additionne les parts prises. La taille des parts reste la même.");
+        }
+      ],
+      problem: {
+        text: "Romy divise une bande de papier en {n} parts égales, puis colorie {a} parts en jaune et {b} autres parts en bleu. Combien de parts restent sans couleur ?",
+        v: { n: [6, 9], a: [1, 2], b: [1, 2] }, unit: "parts",
+        steps: [["Parts coloriées — {a} + {b} = {s1}", "a+b"], ["Parts sans couleur — {n} − {s1} = {s2}", "n-s1"]],
+        explain: ["On réunit les parts jaunes et les parts bleues.", "On retire les parts coloriées du nombre total de parts égales."]
+      } }),
+    M({ id: "mega-cp-masses", icon: "⚖️", title: "Les grammes et les kilogrammes", from: "CE1",
+      animal: { id: "castor", e: "🦫", name: "Basile le castor", water: true, hello: "Salut, je suis Basile. Je pèse les branches de mon abri avant de les transporter !" },
+      lesson: [
+        ["Grammes et kilogrammes", "On mesure la masse avec une balance. Un kilogramme, c'est mille grammes.", big("⚖️ 1 kg = 1 000 g")],
+        ["Tout exprimer en grammes", "Un kilo et deux cents grammes, c'est mille grammes plus deux cents grammes, donc mille deux cents grammes.", big("1 kg et 200 g = 1 200 g")],
+        ["Comparer sur la balance", "Huit cents grammes, c'est plus léger qu'un kilogramme. Pour le voir, compare huit cents grammes à mille grammes.", big("800 g &lt; 1 000 g")]
+      ],
+      practice: [
+        () => {
+          const k = ri(1, 4);
+          return Q(k + " kg, c'est combien de grammes ?", grams(k * 1000),
+            [grams(k * 100), grams(k * 10), grams((k + 1) * 1000)], "Compte 1 000 grammes pour chaque kilogramme.");
+        },
+        () => {
+          const g = 100 * ri(1, 8);
+          return Q("1 kg et " + g + " g, c'est combien de grammes ?", grams(1000 + g),
+            [grams(g), grams(1000), grams(100 + g)], "Transforme d'abord le kilogramme en grammes, puis ajoute le reste.");
+        },
+        () => {
+          const k = ri(1, 3), d = 100 * ri(2, 8), max = k * 1000 + d;
+          return Q("Quel sac est le plus lourd ?", k + " kg et " + d + " g",
+            [k + " kg", grams(k * 1000 - 100), grams(max - 100)], "Écris les quatre masses en grammes pour les comparer.");
+        }
+      ],
+      problem: {
+        text: "Basile met {k} kg de petites branches et {b} g de feuilles dans son panier. Il utilise ensuite {c} g de branches pour son abri. Combien de grammes reste-t-il dans le panier ?",
+        v: { k: [1, 2], x: [2, 6], y: [2, 7] }, let: { b: "100*x", c: "100*y" }, unit: "g",
+        steps: [["Les branches seules — {k} × 1 000 = {s1} g", "k*1000"], ["Avec les feuilles — {s1} + {b} = {s2} g", "s1+b"], ["Ce qui reste — {s2} − {c} = {s3} g", "s2-c"]],
+        explain: ["Chaque kilogramme vaut mille grammes. On exprime les branches en grammes.", "On ajoute la masse des feuilles.", "On retire la masse des branches utilisées."]
+      } }),
+    M({ id: "mega-cp-angles-droits", icon: "📐", title: "Reconnaître les angles droits", from: "CE1",
+      animal: { id: "chien", e: "🐕", name: "Pixel le chien", hello: "Ouaf ! Je suis Pixel. Je retrouve les angles droits dans les pièces de mon puzzle." },
+      lesson: [
+        ["Le coin de l'équerre", "Le coin d'une feuille forme un angle droit. On peut le comparer au coin d'une équerre, même quand la figure est tournée.", big("📐 ∟")],
+        ["Les quatre coins du rectangle", "Un rectangle a quatre angles droits, un à chaque sommet. Un carré aussi.", big("▭<br>4 angles droits")],
+        ["Le triangle rectangle", "Le triangle rectangle a trois côtés et un seul angle droit.", big("◺<br>1 angle droit")]
+      ],
+      practice: [
+        () => {
+          const ex = window.EXERCISE_TYPES.geometry({ modes: ["right"] });
+          return { q: ex.prompt, v: ex.visual, answer: ex.answer, options: ex.options, tip: ex.hint };
+        },
+        () => {
+          const shape = pick(["un rectangle", "un carré", "un triangle rectangle"]);
+          return Q("Combien d'angles droits a " + shape + " ?", shape === "un triangle rectangle" ? 1 : 4,
+            [4, 0, 2, 3], "Pense aux sommets et aux coins que tu peux vérifier avec une équerre.");
+        },
+        () => Q("Quel outil permet de vérifier un angle droit ?", "Une équerre",
+          ["Un compas", "Une balance", "Un mètre ruban"], "Cherche l'outil qui a un coin en forme d'angle droit.")
+      ],
+      problem: {
+        text: "Dans son puzzle, Pixel pose {a} rectangles puis {b} triangles rectangles. Les pièces ne se touchent pas. Combien d'angles droits y a-t-il sur toutes ces pièces ?",
+        v: { a: [2, 4], b: [2, 6] }, unit: "angles droits",
+        steps: [["Les rectangles — {a} × 4 = {s1}", "a*4"], ["Les triangles rectangles — {b} × 1 = {s2}", "b"], ["En tout — {s1} + {s2} = {s3}", "s1+s2"]],
+        explain: ["Chaque rectangle a quatre angles droits.", "Chaque triangle rectangle a un seul angle droit.", "On compte ensemble les angles droits des deux sortes de pièces."]
+      } }),
+    M({ id: "mega-cp-tableaux", icon: "📊", title: "Lire un tableau", from: "CE1",
+      animal: { id: "coccinelle", e: "🐞", name: "Pimprenelle la coccinelle", hello: "Bonjour, je suis Pimprenelle. Dans mon tableau, chaque résultat a sa case !" },
+      lesson: [
+        ["Choisir la bonne ligne", "Une ligne rassemble les résultats d'un même sentier. Suis la ligne Rouge pour trouver les jetons du sentier rouge.", trailTable(12, 8, 5, 9)],
+        ["Choisir la bonne colonne", "Pour lire le résultat du sentier bleu l'après-midi, croise la ligne Bleu et la colonne Après-midi. On lit neuf.", trailTable(12, 8, 5, "<b>9</b>")],
+        ["Réunir les résultats", "Pour trouver le total du sentier rouge, on additionne le matin et l'après-midi. Douze plus huit font vingt.", big("12 + 8 = 20 jetons")]
+      ],
+      practice: [
+        () => {
+          const [a, b, c, d] = pickN([3, 4, 6, 8, 10, 12, 15, 17], 4);
+          return Q("Combien de jetons sur le sentier bleu le matin ?", c, [a, b, d],
+            "Croise la ligne Bleu et la colonne Matin.", trailTable(a, b, c, d));
+        },
+        () => {
+          const [a, b, c, d] = pickN([3, 4, 6, 8, 10, 12, 15, 17], 4);
+          return Q("Quel sentier a donné le plus de jetons l'après-midi ?", b > d ? "Rouge" : "Bleu",
+            [b > d ? "Bleu" : "Rouge"], "Compare les nombres de la colonne Après-midi.", trailTable(a, b, c, d));
+        },
+        () => {
+          const [a, b, c, d] = pickN([3, 4, 6, 8, 10, 12, 15, 17], 4);
+          return Q("Combien de jetons en tout sur le sentier rouge ?", a + b, [a, b, a + b + 1],
+            "Additionne les deux nombres de la ligne Rouge.", trailTable(a, b, c, d));
+        }
+      ],
+      problem: {
+        text: "Pimprenelle note les jetons trouvés sur les deux sentiers. Au total, combien de jetons de plus a-t-on trouvés sur le sentier rouge que sur le sentier bleu ?",
+        visual: trailTable("{a}", "{b}", "{c}", "{d}"),
+        speech: "Pimprenelle note les jetons trouvés sur les deux sentiers. Sur le sentier rouge, on trouve {a} jetons le matin et {b} l'après-midi. Sur le sentier bleu, {c} le matin et {d} l'après-midi. Au total, combien de jetons de plus a-t-on trouvés sur le sentier rouge que sur le sentier bleu ?",
+        v: { a: [11, 18], b: [8, 16], c: [3, 8], d: [3, 9] }, unit: "jetons",
+        steps: [["Le sentier rouge — {a} + {b} = {s1}", "a+b"], ["Le sentier bleu — {c} + {d} = {s2}", "c+d"], ["L'écart — {s1} − {s2} = {s3}", "s1-s2"]],
+        explain: ["On additionne les deux cases de la ligne Rouge.", "On fait la même chose pour la ligne Bleu.", "On soustrait les deux totaux pour trouver combien de jetons de plus on a trouvés sur le sentier rouge."]
+      } })
+  );
+  const milliliters = (n) => N(n) + " mL";
+  MEGAS.ce2.unshift(
+    M({ id: "mega-ce2-fractions-au-dela", icon: "🧩", title: "Les fractions au-delà de 1", from: "CM1",
+      animal: { id: "blaireau", e: "🦡", name: "Boris le blaireau", hello: "Je suis Boris. Avec tous mes quarts mis bout à bout, je dépasse une bande entière !" },
+      lesson: [
+        ["Reconstituer une unité", "Une bande est partagée en quatre quarts. Tous les quarts réunis font une bande entière.", frac(4, 4) + big("4/4 = 1")],
+        ["Dépasser une unité", "Sept quarts, c'est une bande entière de quatre quarts et encore trois quarts d'une autre bande de même longueur.", frac(4, 4) + frac(3, 4) + big("7/4 = 1 + 3/4")],
+        ["Encadrer entre deux entiers", "Huit quarts font deux et douze quarts font trois. Neuf quarts est donc entre deux et trois.", big("8/4 &lt; <b>9/4</b> &lt; 12/4")]
+      ],
+      practice: [
+        () => {
+          const n = pick([3, 4, 5, 6, 8]), k = ri(1, n - 1);
+          return Q("Chaque bande est une unité. Quelle fraction représente la partie coloriée ?", (n + k) + "/" + n,
+            [k + "/" + n, n + "/" + (n + k), (n + k) + "/" + (2 * n)], "Compte aussi les parts de la bande entièrement coloriée.", frac(n, n) + frac(k, n));
+        },
+        () => {
+          const n = ri(3, 8), k = ri(1, n - 1), total = 2 * n + k;
+          return Q("Combien de parts de taille 1/" + n + " y a-t-il dans 2 + " + k + "/" + n + " ?", total,
+            [n + k, total + 1, total + n], "Chaque unité apporte " + n + " parts. Pense aux deux unités entières.");
+        },
+        () => {
+          const n = ri(3, 8), a = ri(1, 4), num = a * n + ri(1, n - 1);
+          const between = (i) => i + " et " + (i + 1);
+          return Q("Entre quels entiers consécutifs se trouve " + num + "/" + n + " ?", between(a),
+            [between(a - 1), between(a + 1), between(a + 2)], "Groupe les parts par " + n + " pour former des unités entières.");
+        }
+      ],
+      problem: {
+        text: "Boris a {a} m de ruban. Il ajoute un morceau de {b} quarts de mètre puis utilise {c} quarts de mètre. Combien de quarts de mètre lui restent ?",
+        v: { a: [2, 4], b: [2, 3], c: [2, 3] }, unit: "quarts de mètre",
+        steps: [["Les mètres en quarts — {a} × 4 = {s1}", "a*4"], ["Avec le morceau ajouté — {s1} + {b} = {s2}", "s1+b"], ["Ce qui reste — {s2} − {c} = {s3}", "s2-c"]],
+        explain: ["Un mètre contient quatre quarts de mètre. On transforme les mètres entiers en quarts.", "On ajoute les quarts du nouveau morceau de ruban.", "On retire les quarts utilisés et on garde la réponse en quarts de mètre."]
+      } }),
+    M({ id: "mega-ce2-perimetre", icon: "📏", title: "Le périmètre des figures", from: "CM1",
+      animal: { id: "loup", e: "🐺", name: "Lino le loup", hello: "Coucou, je suis Lino. Je fais le tour de mon jardin pour mesurer la clôture." },
+      lesson: [
+        ["Suivre tout le contour", "Le périmètre est la longueur du tour d'une figure. Pour ce triangle, on additionne les trois côtés de trois, quatre et cinq centimètres.", big("△<br>3 cm + 4 cm + 5 cm = 12 cm")],
+        ["Les côtés opposés", "Dans un rectangle de six mètres sur trois mètres, les deux grands côtés mesurent six mètres chacun, et les deux petits mesurent trois mètres chacun.", big("▭<br>6 + 3 + 6 + 3 = 18 m")],
+        ["Laisser une ouverture", "Pour poser une clôture avec une ouverture de deux mètres, calcule le périmètre puis enlève ces deux mètres.", big("18 m − 2 m = 16 m de clôture")]
+      ],
+      practice: [
+        () => {
+          const a = ri(7, 12), b = ri(2, 6), p = 2 * (a + b);
+          return Q("Quel est le périmètre d'un rectangle de " + a + " m sur " + b + " m ?", p,
+            [a + b, a * b, p + 1], "Additionne les deux longueurs et les deux largeurs.");
+        },
+        () => {
+          const a = ri(4, 10), p = 4 * a;
+          return Q("Un carré a un périmètre de " + p + " cm. Quelle est la longueur d'un côté, en centimètres ?", a,
+            [2 * a, p, a + 1], "Le carré a quatre côtés de la même longueur. Partage son périmètre en quatre parts égales.");
+        },
+        () => {
+          const a = ri(7, 14), b = ri(3, 6), g = ri(1, 2), p = 2 * (a + b);
+          return Q("Un jardin mesure " + a + " m sur " + b + " m. Il faut laisser " + g + " m d'ouverture. Combien de mètres de clôture faut-il ?",
+            p - g, [p, p + g, a + b - g], "Calcule d'abord tout le tour, puis enlève l'ouverture.");
+        }
+      ],
+      problem: {
+        text: "Le potager rectangulaire de Lino mesure {a} m de long et {b} m de large. Il laisse une ouverture de {c} m pour entrer. Combien de mètres de clôture faut-il pour le reste du tour ?",
+        v: { a: [8, 14], b: [4, 7], c: [1, 3] }, unit: "m",
+        steps: [["Les deux longueurs — {a} + {a} = {s1} m", "2*a"], ["Le tour entier — {s1} + {b} + {b} = {s2} m", "s1+2*b"], ["La clôture — {s2} − {c} = {s3} m", "s2-c"]],
+        explain: ["Les deux grands côtés du rectangle ont la même longueur.", "On ajoute les deux petits côtés pour obtenir le périmètre complet.", "L'ouverture ne reçoit pas de clôture. On enlève sa longueur."]
+      } }),
+    M({ id: "mega-ce2-contenances", icon: "🫗", title: "Litres, centilitres et millilitres", from: "CM1",
+      animal: { id: "canard", e: "🦆", name: "Nino le canard", water: true, hello: "Coin coin, je suis Nino. Pour comparer mes récipients, je compte tout en millilitres !" },
+      lesson: [
+        ["Les trois unités", "Un litre d'eau, c'est cent centilitres ou mille millilitres.", big("1 L = 100 cL = 1 000 mL")],
+        ["Passer des centilitres aux millilitres", "Un centilitre contient dix millilitres. Vingt-cinq centilitres contiennent donc deux cent cinquante millilitres.", big("25 cL = 250 mL")],
+        ["Comparer des contenances", "Un litre et trente centilitres, c'est mille trois cents millilitres. C'est plus que mille deux cents millilitres.", big("1 L et 30 cL = 1 300 mL<br>1 300 mL &gt; 1 200 mL")]
+      ],
+      practice: [
+        () => {
+          const c = ri(12, 95);
+          return Q(c + " cL, c'est combien de millilitres ?", milliliters(10 * c),
+            [milliliters(c), milliliters(100 * c), milliliters(c + 10)], "Compte dix millilitres pour chaque centilitre.");
+        },
+        () => {
+          const l = ri(2, 4), c = ri(15, 80), total = 1000 * l + 10 * c;
+          return Q(l + " L et " + c + " cL, c'est combien de millilitres ?", milliliters(total),
+            [milliliters(1000 * l + c), milliliters(100 * l + 10 * c), milliliters(total + 100)], "Transforme les litres et les centilitres en millilitres avant d'additionner.");
+        },
+        () => {
+          const l = ri(1, 3), c = ri(20, 70), total = 1000 * l + 10 * c;
+          return Q("Quel récipient contient le plus ?", l + " L et " + c + " cL",
+            [l + " L", milliliters(total - 100), (100 * l + c - 1) + " cL"], "Compare les récipients dans la même unité.");
+        }
+      ],
+      problem: {
+        text: "Nino verse {a} bouteilles d'un litre dans un seau et ajoute {b} cL d'eau. Il verse ensuite {c} mL de cette eau dans un autre récipient. Combien de millilitres restent dans le seau ?",
+        v: { a: [2, 4], b: [15, 80], c: [250, 950] }, unit: "mL",
+        steps: [["Les bouteilles — {a} × 1 000 = {s1} mL", "a*1000"], ["L'eau ajoutée — {b} × 10 = {s2} mL", "b*10"], ["Ce qui reste — {s1} + {s2} − {c} = {s3} mL", "s1+s2-c"]],
+        explain: ["Chaque bouteille contient un litre, soit mille millilitres.", "Un centilitre contient dix millilitres. On transforme aussi l'eau ajoutée.", "On réunit tout ce qui a été versé dans le seau, puis on enlève l'eau retirée."]
+      } }),
+    M({ id: "mega-ce2-tirages", icon: "🎲", title: "Les tirages au hasard", from: "CM1",
+      animal: { id: "chauve-souris", e: "🦇", name: "Lune la chauve-souris", hello: "Bonsoir, je suis Lune. Même dans le noir, je sais repérer quelle couleur a le plus de chances de sortir." },
+      lesson: [
+        ["Impossible, possible ou certain", "Si le sac ne contient que des jetons rouges, tirer rouge est certain et tirer bleu est impossible. Avec des rouges et des bleus, tirer rouge est possible mais pas certain.", ptable(["Le sac contient", "Rouge", "Bleu"], [["Seulement du rouge", "Certain", "Impossible"], ["Rouge et bleu", "Possible", "Possible"]])],
+        ["Comparer les chances", "On tire un jeton sans regarder. Tous les jetons ont la même taille. S'il y a plus de jetons rouges que de bleus, rouge a plus de chances de sortir.", ptable(["Rouges", "Bleus"], [[6, 2]])],
+        ["Une chance sur deux", "Il y a une chance sur deux de tirer rouge quand les jetons rouges et bleus sont aussi nombreux et que le sac ne contient aucune autre couleur.", ptable(["Rouges", "Bleus"], [[4, 4]])]
+      ],
+      practice: [
+        () => {
+          const labels = ["Impossible", "Possible mais pas certain", "Certain"];
+          const i = ri(0, labels.length - 1), r = i === 0 ? 0 : ri(2, 7), b = i === 2 ? 0 : ri(2, 7);
+          return Q("On tire un jeton au hasard. Tirer rouge est…", labels[i], labels,
+            "Regarde si le sac contient des jetons rouges et s'il contient aussi une autre couleur.", ptable(["Rouges", "Bleus"], [[r, b]]));
+        },
+        () => {
+          const r = ri(2, 8), b = ri(2, 8);
+          return Q("On tire un jeton au hasard. Quelle couleur a le plus de chances ?", r === b ? "Autant de chances" : r > b ? "Rouge" : "Bleu",
+            ["Rouge", "Bleu", "Autant de chances"], "Compare les nombres de jetons de chaque couleur.", ptable(["Rouges", "Bleus"], [[r, b]]));
+        },
+        () => {
+          const n = ri(2, 8), options = ["A", "B", "C", "D"];
+          const rows = shuffle([[n, n], [n + 1, n], [n, n + 2], [n + 3, n + 1]]);
+          return Q("Dans quel sac a-t-on une chance sur deux de tirer rouge ?", options[rows.findIndex(([r, b]) => r === b)], options,
+            "Cherche le sac où il y a exactement autant de rouges que de bleus.", ptable(["Sac", "Rouges", "Bleus"], rows.map((row, i) => [options[i], ...row])));
+        }
+      ],
+      problem: {
+        text: "Lune prépare un tirage. Dans le sac, il y a {r} jetons rouges et {b} jetons bleus. Elle ajoute {a} jetons rouges et retire {d} jetons bleus. Combien de jetons bleus doit-elle ajouter pour qu'il y ait autant de chances de tirer rouge que de tirer bleu ?",
+        v: { r: [6, 10], b: [5, 8], a: [2, 5], d: [2, 4] }, unit: "jetons bleus",
+        steps: [["Les rouges — {r} + {a} = {s1}", "r+a"], ["Les bleus qui restent — {b} − {d} = {s2}", "b-d"], ["Les bleus à ajouter — {s1} − {s2} = {s3}", "s1-s2"]],
+        explain: ["On calcule combien il y a de jetons rouges après l'ajout.", "On calcule combien il reste de jetons bleus après le retrait.", "Pour avoir les mêmes chances, les deux couleurs doivent être aussi nombreuses. On cherche combien de bleus il manque."]
+      } })
+  );
   const EXTRA_FACTS = {
+    raton: { kind: "un raton laveur", home: "l'Amérique du Nord, où je vis dans les bois et près des villes", eats: "des fruits, des graines et de petits animaux", food: "🍇", move: "walk", cry: "Trrr !",
+      fact: "Mes pattes avant sont très habiles. Je les utilise pour explorer et saisir ma nourriture." },
+    castor: { kind: "un castor d'Europe", home: "l'Europe, où je vis au bord des rivières", eats: "des rameaux, de l'écorce et des plantes aquatiques", food: "🌿", move: "swim", cry: "Plouf !",
+      fact: "Je coupe des branches avec mes incisives. Je peux les assembler pour construire un barrage." },
+    chien: { kind: "un chien", home: "la maison des humains qui prennent soin de moi", eats: "des aliments adaptés aux chiens", food: "🍖", move: "gallop", cry: "Ouaf ouaf !",
+      fact: "Mon odorat m'aide à suivre une piste, même quand les traces de pas ne se voient plus." },
+    coccinelle: { kind: "une coccinelle à sept points", home: "la campagne, où je me pose sur les plantes des jardins", eats: "des pucerons", food: "🪲", move: "fly", cry: "Bzzz !",
+      fact: "Mes ailes fines se replient sous mes deux étuis rouges et rigides." },
+    blaireau: { kind: "un blaireau européen", home: "la forêt d'Europe, près des prairies", eats: "des vers de terre, des insectes et des fruits", food: "🪱", move: "walk", cry: "Rrr !",
+      fact: "Je creuse des galeries. Mon terrier peut avoir plusieurs entrées." },
+    loup: { kind: "un loup gris", home: "la forêt, où je vis avec ma meute", eats: "surtout de la viande", food: "🍖", move: "gallop", cry: "Aouuu !",
+      fact: "Je peux hurler pour communiquer avec ma meute à distance." },
+    canard: { kind: "un canard colvert", home: "la mare et ses berges, où je cherche à manger", eats: "des graines, des plantes d'eau et de petits invertébrés", food: "🌾", move: "swim", cry: "Coin coin !",
+      fact: "Mes pattes palmées poussent l'eau comme des pagaies et m'aident à nager." },
+    "chauve-souris": { kind: "une pipistrelle", home: "l'Europe, où je chasse près des jardins et des lisières de forêt", eats: "des moustiques et d'autres petits insectes", food: "🦟", move: "fly", cry: "Tsi tsi !",
+      fact: "Dans l'obscurité, j'envoie des sons très aigus et j'écoute leur écho pour me repérer." },
     tortue: { kind: "une tortue d'Hermann", home: "les garrigues et les forêts du sud de l'Europe, et même du sud de la France", eats: "des feuilles, des fleurs et des fruits", food: "🥬", move: "slow", cry: "Mmm…",
       fact: "Je peux vivre plus de 80 ans ! Ma carapace grandit avec moi, et je dors tout l'hiver sous la terre." },
     grenouille: { kind: "une grenouille verte", home: "les mares et les étangs de France", eats: "des mouches, des moustiques et des petits insectes, attrapés avec ma langue collante", food: "🪰", move: "hop", cry: "Croâ croâ !",
@@ -581,7 +847,11 @@ window.MegaDefis = (function () {
     ours: [["Henri Online", "Gerard Online"], 0.86, 0.78], chameau: [["Gerard Online", "Antoine Online"], 0.9, 0.9],
     manchot: [["Remy Online", "Rémy", "Fabrice Online"], 1.1, 1.2], koala: [["Ariane Online", "Vivienne"], 0.82, 1.05],
     ecureuil: [["Eloise Online", "Charline Online"], 1.3, 1.35], pieuvre: [["Charline Online", "Sylvie Online"], 1.0, 1.1],
-    guepard: [["Antoine Online", "Henri Online"], 1.25, 1.0], elephant: [["Thierry Online", "Jean Online"], 0.85, 0.82]
+    guepard: [["Antoine Online", "Henri Online"], 1.25, 1.0], elephant: [["Thierry Online", "Jean Online"], 0.85, 0.82],
+    raton: [["Eloise", "Charline"], 1.05, 1.16], castor: [["Jean", "Henri"], 0.92, 0.93],
+    chien: [["Antoine", "Rémy"], 1.13, 1.1], coccinelle: [["Charline", "Vivienne"], 1.15, 1.28],
+    blaireau: [["Fabrice", "Thierry"], 0.85, 0.82], loup: [["Rémy", "Henri"], 0.9, 0.9],
+    canard: [["Yves", "Gérard"], 1.05, 1.13], "chauve-souris": [["Sylvie", "Ariane"], 0.95, 1.15]
   };
   const castOf = (id) => { const v = VOICES[id] || [[], 1, 1.2]; return { voices: v[0], rate: v[1], pitch: v[2] }; };
   try { const cast = (window.GAME_CONFIG.audio.cast = window.GAME_CONFIG.audio.cast || {}); Object.keys(VOICES).forEach((id) => { if (!cast[id]) cast[id] = castOf(id); }); } catch (e) {}
@@ -607,7 +877,15 @@ window.MegaDefis = (function () {
     ecureuil: [T(2200, 0, 0.04), T(2400, 0.06, 0.04), T(2200, 0.12, 0.04), T(2400, 0.18, 0.04), T(2600, 0.24, 0.06)],
     pieuvre: [T(400, 0, 0.1), T(500, 0.1, 0.1), T(350, 0.2, 0.15), T(600, 0.38, 0.2)],
     guepard: [T(1600, 0, 0.08, "triangle"), T(1900, 0.1, 0.12, "triangle")],
-    elephant: [T(400, 0, 0.1, "sawtooth", 0.05), T(600, 0.08, 0.15, "sawtooth", 0.06), T(900, 0.2, 0.5, "sawtooth", 0.06)]
+    elephant: [T(400, 0, 0.1, "sawtooth", 0.05), T(600, 0.08, 0.15, "sawtooth", 0.06), T(900, 0.2, 0.5, "sawtooth", 0.06)],
+    raton: [T(470, 0, 0.1, "triangle", 0.06), T(580, 0.15, 0.12, "triangle", 0.06)],
+    castor: [T(240, 0, 0.12, "triangle", 0.08), T(-420, 0.11, 0.3, "sine", 0.05)],
+    chien: [T(200, 0, 0.14, "sawtooth", 0.06), T(250, 0.23, 0.13, "sawtooth", 0.06)],
+    coccinelle: [T(760, 0, 0.2, "triangle", 0.035), T(820, 0.16, 0.18, "triangle", 0.03)],
+    blaireau: [T(110, 0, 0.24, "triangle", 0.07), T(135, 0.27, 0.12, "triangle", 0.06)],
+    loup: [T(330, 0, 0.24, "sine", 0.08), T(400, 0.17, 0.42, "sine", 0.08), T(295, 0.48, 0.4, "sine", 0.055)],
+    canard: [T(390, 0, 0.14, "square", 0.05), T(330, 0.2, 0.16, "square", 0.05)],
+    "chauve-souris": [T(1800, 0, 0.06, "sine", 0.05), T(2100, 0.12, 0.07, "sine", 0.05)]
   };
   // les nouveaux animaux : voix et cri synthétisé
   Object.assign(VOICES, {
@@ -655,8 +933,13 @@ window.MegaDefis = (function () {
   const cry = (a) => { if (Snd.isMuted && Snd.isMuted()) return; if (realCry(a)) return; try { if (CRIES[a.id]) Snd.tune(CRIES[a.id]); } catch (e) {} };
   const firstName = (a) => a.name.split(" ")[0];
   // la présentation complète, dite par l'animal avec sa voix
-  const intro = (a) => [a.hello, "Je suis " + a.kind + ". Je viens de " + a.home + ".", "Ce que je mange ? " + a.eats.charAt(0).toUpperCase() + a.eats.slice(1) + ".", "Le savais-tu ? " + a.fact]
-    .map((text) => says(a, text));
+  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const intro = (a) => [
+    a.hello,
+    "Je suis " + a.kind + ". Mon habitat ? " + capitalized(a.home) + ".",
+    "Ce que je mange ? " + capitalized(a.eats) + ".",
+    "Le savais-tu ? " + a.fact
+  ].map((text, i) => ({ ...says(a, text, i === 0 ? "wonder" : "instruction"), key: "mega_animal_" + a.id + "_" + (i + 1) }));
   const card = (a) => '<div class="mg-id"><div class="mg-id-row"><span>🏷️</span><div><small>Je m\'appelle</small><b>' + a.name + "</b></div></div>" +
     '<div class="mg-id-row"><span>🌍</span><div><small>Je viens de</small>' + a.home + "</div></div>" +
     '<div class="mg-id-row"><span>' + a.food + "</span><div><small>Je mange</small>" + a.eats + "</div></div>" +
@@ -673,7 +956,12 @@ window.MegaDefis = (function () {
     return b;
   };
   const teacher = (text, mood) => ({ text, speaker: "chouette", mood: mood || "instruction" });
-  const plain = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/= \?/g, " égale combien ?").replace(/×/g, " fois ").replace(/÷/g, " divisé par ").replace(/−/g, " moins ").replace(/cm²/g, " centimètres carrés").replace(/m²/g, " mètres carrés").replace(/\s+/g, " ").trim();
+  const plain = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/(\d+)\/(\d+)/g, "$1 sur $2").replace(/= \?/g, " égale combien ?").replace(/×/g, " fois ").replace(/÷/g, " divisé par ").replace(/−/g, " moins ").replace(/cm²/g, " centimètres carrés").replace(/m²/g, " mètres carrés").replace(/\s+/g, " ").trim();
+  const problemSpeech = (q) => plain(q.speech || q.text);
+  function lessonVoice(m, i) {
+    const greeting = i === 0 ? "Bonjour ! Aujourd'hui, une notion de " + m.from + " : " + m.title.toLowerCase() + ". " : "";
+    return { ...teacher(greeting + plain(m.lesson[i][1])), key: "mega_lesson_" + m.id + "_" + (i + 1) };
+  }
 
   /* ---------- écran : la liste des méga défis ---------- */
   let cur = null; // { m, phase, slide, ok, q, wrong }
@@ -710,7 +998,7 @@ window.MegaDefis = (function () {
   function lesson(i) {
     const m = cur.m; cur.phase = "lesson"; cur.slide = i;
     app.innerHTML = lessonHTML(m, i);
-    Snd.speak([teacher((i === 0 ? "Bonjour ! Aujourd'hui, une notion de " + m.from + " : " + m.title.toLowerCase() + ". " : "") + plain(m.lesson[i][1]))]);
+    Snd.speak(lessonVoice(m, i));
   }
 
   /* ---------- écran : l'entraînement ---------- */
@@ -762,13 +1050,15 @@ window.MegaDefis = (function () {
   const stepsHead = (m, badge) => '<div class="screen mega-play"><header class="bar"><button class="btn-round" data-mg="list" aria-label="Retour">⬅️</button><div class="title">' + m.icon + " " + m.title + "</div>" + H.coinPill() + "</header>" +
     '<main class="mg-play">' + path(2) + '<section class="mg-steps-wrap"><div class="mg-teacher small">' + H.figure("chouette", "idle") + '<span class="mg-cap">🎓</span></div><div class="mg-slide mg-stepcard"><span class="mg-new">' + badge + "</span>";
   const stepLi = (i, why, calc, cls) => '<li class="' + (cls || "") + '"><span class="mg-sn">Étape ' + (i + 1) + '</span><p class="mg-why">' + why + '</p><p class="mg-calc">' + calc.replace(/= \?/, '= <b class="bq-q">?</b>') + "</p></li>";
-  const problemBox = (q) => '<div class="mg-ptext">' + q.text + '</div><p class="mg-ask">🔎 <b>Ce qu\'on cherche :</b> ' + questionOf(q.text) + "</p>";
+  const problemBox = (q) => '<div class="mg-ptext">' + q.text + '</div>' +
+    (q.visual ? '<div class="mg-visual">' + q.visual + "</div>" : "") +
+    '<p class="mg-ask">🔎 <b>Ce qu\'on cherche :</b> ' + questionOf(q.text) + "</p>";
   const resultOf = (q) => N(q.answer) + (q.unit ? " " + q.unit : "");
   function sayProblem() {
     const q = cur.phase === "example" ? cur.ex : cur.gq;
     if (!q) return;
     if (cur.phase === "guided" && cur.gi < q.vals.length) return Snd.speak([teacher(plain(q.why[cur.gi] || "")), teacher(plain(q.hide[cur.gi]))]);
-    Snd.speak([teacher(plain(q.text))]);
+    Snd.speak([teacher(problemSpeech(q))]);
   }
 
   // 1. l'exemple résolu
@@ -790,7 +1080,7 @@ window.MegaDefis = (function () {
       (replay && k < n ? '<button class="ghost" data-mg="final">⏭️ Passer au méga problème</button>' : "") + "</div></div></section></main></div>";
     if (first) {
       Snd.speak([teacher("Regarde comment on résout ce genre de problème. Une bonne méthode : je lis, je cherche ce qu'on demande, je calcule étape par étape, puis je vérifie."),
-        teacher(plain(q.text)), teacher("Ce qu'on cherche : " + plain(questionOf(q.text)))]);
+        teacher(problemSpeech(q)), teacher("Ce qu'on cherche : " + plain(questionOf(q.text)))]);
     }
   }
   function exampleNext() {
@@ -806,7 +1096,7 @@ window.MegaDefis = (function () {
   function guided() {
     const m = cur.m;
     let q, t = 0;
-    do { q = window.BonusQuest.build(m.problem); t++; } while (q && cur.ex && q.text === cur.ex.text && t < 20);
+    do { q = window.BonusQuest.build(m.problem); t++; } while (q && cur.ex && q.text === cur.ex.text && q.visual === cur.ex.visual && t < 20);
     cur.phase = "guided"; cur.gq = q; cur.gi = 0; cur.gw = 0;
     if (!q) return problem();
     renderGuided(true);
@@ -828,7 +1118,7 @@ window.MegaDefis = (function () {
           '<div class="mg-opts">' + stepChoices(q, i).map((o) => '<button class="mg-opt" data-opt="' + o + '">' + o + "</button>").join("") + "</div>" +
           '<div class="mg-tip" hidden></div><div class="mg-nav"><button class="ghost" data-mg="say">🔊 Réécouter</button><button class="ghost" data-mg="reexample">👀 Revoir l\'exemple</button></div>') +
       "</div></section></main></div>";
-    if (first) Snd.speak([teacher("À toi maintenant ! Voici un autre problème du même genre. On le fait ensemble, une étape à la fois."), teacher(plain(q.text)), teacher("Étape 1. " + plain(q.why[0] || ""))]);
+    if (first) Snd.speak([teacher("À toi maintenant ! Voici un autre problème du même genre. On le fait ensemble, une étape à la fois."), teacher(problemSpeech(q)), teacher("Étape 1. " + plain(q.why[0] || ""))]);
   }
   function guidedAnswer(btn) {
     const q = cur.gq, i = cur.gi, n = q.vals.length;
@@ -1055,11 +1345,10 @@ window.MegaDefis = (function () {
       box.innerHTML = '<div class="enc-info-head"><span class="enc-info-pic mv-' + a.move + '"><span>' + a.e + "</span></span><b>" + a.name + '</b><button data-enc="close" aria-label="Fermer">✖</button></div>' +
         '<p class="enc-say"></p>' + card(a) + '<button class="ghost" data-enc="hear">🔊 Écouter ' + firstName(a) + "</button>";
     }
-    function present(a, first) {
+    function present(a) {
       const box = host.querySelector(".enc-info");
       cry(a);
-      const segs = (first ? [says(a, a.cry + " " + pick(["Coucou ! C'est moi, " + a.name + " !", "Tu viens me voir ? C'est " + a.name + " !", "Oh, de la visite ! Je suis " + a.name + " !"]))] : [says(a, a.hello)]).concat(intro(a).slice(1));
-      setTimeout(() => box && !box.hidden && talk(a, segs, box.querySelector(".enc-say"), box), 500);
+      setTimeout(() => box && !box.hidden && talk(a, intro(a), box.querySelector(".enc-say"), box), 500);
     }
     function refresh() {
       if (!H) return;
@@ -1077,7 +1366,7 @@ window.MegaDefis = (function () {
       if (t.dataset.enc === "toggle") { open = !open; if (!open) big = false; try { localStorage.setItem("ma-enclos-open", open ? "1" : "0"); } catch (err) {} key = ""; Snd.sfx("tap"); return refresh(); }
       if (t.dataset.enc === "zoom") { big = !big; key = ""; Snd.sfx(big ? "rise" : "pop"); return refresh(); }
       if (t.dataset.enc === "close") { host.querySelector(".enc-info").hidden = true; info = null; talkId++; Snd.stop(); return Snd.sfx("pop"); }
-      if (t.dataset.enc === "hear") { const a = ANIMALS[info]; return a && (Snd.stop(), present(a, false)); }
+      if (t.dataset.enc === "hear") { const a = ANIMALS[info]; return a && (Snd.stop(), present(a)); }
       const a = t.dataset.encAnimal && ANIMALS[t.dataset.encAnimal];
       if (a) {
         t.classList.remove("hop"); void t.offsetWidth; t.classList.add("hop");
@@ -1085,7 +1374,7 @@ window.MegaDefis = (function () {
         busy.set(a.id, Date.now() + 2500);
         Snd.stop();
         showInfo(a);
-        present(a, true);
+        present(a);
       }
     });
     // clic sur le fond assombri de l'enclos agrandi : on le réduit
@@ -1107,7 +1396,7 @@ window.MegaDefis = (function () {
       case "next": Snd.sfx("tap"); return lesson(cur.slide + 1);
       case "prev": Snd.sfx("tap"); return lesson(cur.slide - 1);
       case "say": if (cur.phase === "example" || cur.phase === "guided") return sayProblem();
-        return cur.phase === "lesson" ? Snd.speak(teacher(plain(cur.m.lesson[cur.slide][1]))) : Snd.speak(teacher(plain(cur.q.q)));
+        return cur.phase === "lesson" ? Snd.speak(lessonVoice(cur.m, cur.slide)) : Snd.speak(teacher(plain(cur.q.q)));
       case "train": Snd.sfx("levelup"); cur.ok = 0; cur.q = null; return practice();
       case "exnext": return exampleNext();
       case "guided": Snd.sfx("levelup"); return guided();
@@ -1120,8 +1409,7 @@ window.MegaDefis = (function () {
       case "enclos": {
         const ov = b.closest(".mg-reward"); if (ov) ov.remove();
         Snd.sfx("sparkle"); Enclos.refresh();
-        const pen = Enclos.host.classList.contains("closed") ? null : Enclos.host;
-        if (!pen) Enclos.host.querySelector(".enc-head").click();
+        if (Enclos.host.classList.contains("closed")) Enclos.host.querySelector("[data-enc=toggle]")?.click();
         return;
       }
     }
@@ -1130,6 +1418,7 @@ window.MegaDefis = (function () {
   return {
     init(hooks) { H = hooks; Enclos.refresh(); },
     show, MEGAS, ALL, byId, PRIZE, current: () => cur,
+    voiceLines: () => ALL.flatMap((m) => m.lesson.map((_, i) => lessonVoice(m, i)).concat(intro(m.animal))),
     refresh: () => Enclos.refresh()
   };
 })();

@@ -1033,5 +1033,901 @@ window.GAME_CONFIG.audio.recordedManifest = {
   "quip_renard_poke_2": {
     "text": "Tu veux voir mon tour de magie ? Plus tard !",
     "speaker": "renard"
+  },
+  "mega_animal_raton_1": {
+    "text": "Coucou ! Je suis Romy. Je partage ma bande de papier en parts de même taille.",
+    "speaker": "raton"
+  },
+  "mega_lesson_mega-cp-parts-egales_2": {
+    "text": "Trois quarts, c'est trois parts coloriées sur quatre parts égales. Le nombre du bas indique le nombre de parts en tout.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-parts-egales_3": {
+    "text": "Deux cinquièmes de la bande, plus un autre cinquième, font trois cinquièmes. On compte trois parts, et la bande reste divisée en cinq.",
+    "speaker": "chouette"
+  },
+  "mega_animal_raton_2": {
+    "text": "Je suis un raton laveur. Mon habitat ? L'Amérique du Nord, où je vis dans les bois et près des villes.",
+    "speaker": "raton"
+  },
+  "mega_animal_raton_3": {
+    "text": "Ce que je mange ? Des fruits, des graines et de petits animaux.",
+    "speaker": "raton"
+  },
+  "mega_animal_raton_4": {
+    "text": "Le savais-tu ? Mes pattes avant sont très habiles. Je les utilise pour explorer et saisir ma nourriture.",
+    "speaker": "raton"
+  },
+  "mega_lesson_mega-cp-parts-egales_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les fractions en parts égales. Cette bande est divisée en quatre parts de même taille. Une part, c'est un quart de la bande.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-masses_2": {
+    "text": "Un kilo et deux cents grammes, c'est mille grammes plus deux cents grammes, donc mille deux cents grammes.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-masses_3": {
+    "text": "Huit cents grammes, c'est plus léger qu'un kilogramme. Pour le voir, compare huit cents grammes à mille grammes.",
+    "speaker": "chouette"
+  },
+  "mega_animal_castor_1": {
+    "text": "Salut, je suis Basile. Je pèse les branches de mon abri avant de les transporter !",
+    "speaker": "castor"
+  },
+  "mega_lesson_mega-cp-masses_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les grammes et les kilogrammes. On mesure la masse avec une balance. Un kilogramme, c'est mille grammes.",
+    "speaker": "chouette"
+  },
+  "mega_animal_castor_2": {
+    "text": "Je suis un castor d'Europe. Mon habitat ? L'Europe, où je vis au bord des rivières.",
+    "speaker": "castor"
+  },
+  "mega_animal_castor_4": {
+    "text": "Le savais-tu ? Je coupe des branches avec mes incisives. Je peux les assembler pour construire un barrage.",
+    "speaker": "castor"
+  },
+  "mega_animal_castor_3": {
+    "text": "Ce que je mange ? Des rameaux, de l'écorce et des plantes aquatiques.",
+    "speaker": "castor"
+  },
+  "mega_lesson_mega-cp-angles-droits_3": {
+    "text": "Le triangle rectangle a trois côtés et un seul angle droit.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-angles-droits_2": {
+    "text": "Un rectangle a quatre angles droits, un à chaque sommet. Un carré aussi.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-angles-droits_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : reconnaître les angles droits. Le coin d'une feuille forme un angle droit. On peut le comparer au coin d'une équerre, même quand la figure est tournée.",
+    "speaker": "chouette"
+  },
+  "mega_animal_chien_1": {
+    "text": "Ouaf ! Je suis Pixel. Je retrouve les angles droits dans les pièces de mon puzzle.",
+    "speaker": "chien"
+  },
+  "mega_animal_chien_4": {
+    "text": "Le savais-tu ? Mon odorat m'aide à suivre une piste, même quand les traces de pas ne se voient plus.",
+    "speaker": "chien"
+  },
+  "mega_animal_chien_3": {
+    "text": "Ce que je mange ? Des aliments adaptés aux chiens.",
+    "speaker": "chien"
+  },
+  "mega_lesson_mega-cp-tableaux_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : lire un tableau. Une ligne rassemble les résultats d'un même sentier. Suis la ligne Rouge pour trouver les jetons du sentier rouge.",
+    "speaker": "chouette"
+  },
+  "mega_animal_chien_2": {
+    "text": "Je suis un chien. Mon habitat ? La maison des humains qui prennent soin de moi.",
+    "speaker": "chien"
+  },
+  "mega_lesson_mega-cp-tableaux_3": {
+    "text": "Pour trouver le total du sentier rouge, on additionne le matin et l'après-midi. Douze plus huit font vingt.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-tableaux_2": {
+    "text": "Pour lire le résultat du sentier bleu l'après-midi, croise la ligne Bleu et la colonne Après-midi. On lit neuf.",
+    "speaker": "chouette"
+  },
+  "mega_animal_coccinelle_3": {
+    "text": "Ce que je mange ? Des pucerons.",
+    "speaker": "coccinelle"
+  },
+  "mega_animal_coccinelle_4": {
+    "text": "Le savais-tu ? Mes ailes fines se replient sous mes deux étuis rouges et rigides.",
+    "speaker": "coccinelle"
+  },
+  "mega_animal_coccinelle_1": {
+    "text": "Bonjour, je suis Pimprenelle. Dans mon tableau, chaque résultat a sa case !",
+    "speaker": "coccinelle"
+  },
+  "mega_animal_coccinelle_2": {
+    "text": "Je suis une coccinelle à sept points. Mon habitat ? La campagne, où je me pose sur les plantes des jardins.",
+    "speaker": "coccinelle"
+  },
+  "mega_lesson_mega-cp-multi_3": {
+    "text": "Si on tourne les points, on a 4 lignes de 3 : 4 fois 3, c'est aussi 12. On peut multiplier dans le sens qu'on veut !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-multi_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : la multiplication. Regarde ces points : 3 lignes de 4 points. Pour les compter, on peut faire 4 + 4 + 4. On ajoute plusieurs fois le même nombre !",
+    "speaker": "chouette"
+  },
+  "mega_animal_girafe_1": {
+    "text": "Bonjour ! Moi, c'est Gigi la girafe. J'ai un très long cou pour voir tous tes calculs de loin !",
+    "speaker": "girafe"
+  },
+  "mega_lesson_mega-cp-multi_2": {
+    "text": "4 + 4 + 4, c'est 3 fois 4. On l'écrit avec un nouveau signe : 3 fois 4. Et 3 fois 4 = 12. C'est une multiplication !",
+    "speaker": "chouette"
+  },
+  "mega_animal_girafe_2": {
+    "text": "Je suis une girafe. Mon habitat ? La savane d'Afrique, là où il fait très chaud.",
+    "speaker": "girafe"
+  },
+  "mega_animal_girafe_3": {
+    "text": "Ce que je mange ? Des feuilles d'acacia, tout en haut des arbres.",
+    "speaker": "girafe"
+  },
+  "mega_animal_girafe_4": {
+    "text": "Le savais-tu ? Je mesure jusqu'à 5 mètres, plus haut qu'une maison ! Et ma langue est violette, longue comme une règle de 50 centimètres.",
+    "speaker": "girafe"
+  },
+  "mega_lesson_mega-cp-mille_2": {
+    "text": "Dans 345, il y a 3 centaines, 4 dizaines et 5 unités. Le chiffre de gauche, ce sont les centaines.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-mille_3": {
+    "text": "345 se lit : trois cent quarante-cinq. Et après 999, vient 1 000 : mille ! Dix centaines.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-mille_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les nombres jusqu'à 1 000. Quand on a 10 dizaines, on les attache ensemble : ça fait une centaine. Une centaine, c'est 100 !",
+    "speaker": "chouette"
+  },
+  "mega_animal_panda_1": {
+    "text": "Coucou ! Je suis Pompon le panda. Je compte mes bambous par centaines, miam !",
+    "speaker": "panda"
+  },
+  "mega_animal_panda_3": {
+    "text": "Ce que je mange ? Du bambou, du bambou… et encore du bambou !.",
+    "speaker": "panda"
+  },
+  "mega_animal_panda_2": {
+    "text": "Je suis un panda géant. Mon habitat ? Les forêts de bambous, dans les montagnes de Chine.",
+    "speaker": "panda"
+  },
+  "mega_lesson_mega-cp-partage_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : partager en parts égales. Partager équitablement, c'est donner la même chose à chacun. Personne n'a plus que les autres !",
+    "speaker": "chouette"
+  },
+  "mega_animal_panda_4": {
+    "text": "Le savais-tu ? Je mange pendant 12 heures par jour ! À ma naissance, je pesais à peine 100 grammes, autant qu'une pomme.",
+    "speaker": "panda"
+  },
+  "mega_lesson_mega-cp-partage_2": {
+    "text": "Pour partager 12 carottes entre 3 lapins, on en donne une à chacun, chacun son tour, jusqu'à ce qu'il n'y en ait plus. Chaque lapin en a 4.",
+    "speaker": "chouette"
+  },
+  "mega_animal_kangourou_1": {
+    "text": "Boing boing ! Je suis Kiki le kangourou. Dans ma poche, je partage tout avec mes amis !",
+    "speaker": "kangourou"
+  },
+  "mega_lesson_mega-cp-partage_3": {
+    "text": "Pour vérifier : 3 lapins qui ont 4 carottes, c'est 3 fois 4, donc 12. On retrouve bien les 12 carottes !",
+    "speaker": "chouette"
+  },
+  "mega_animal_kangourou_2": {
+    "text": "Je suis un kangourou. Mon habitat ? L'Australie, un pays-continent tout au bout du monde.",
+    "speaker": "kangourou"
+  },
+  "mega_animal_kangourou_3": {
+    "text": "Ce que je mange ? De l'herbe et des feuilles.",
+    "speaker": "kangourou"
+  },
+  "mega_animal_kangourou_4": {
+    "text": "Le savais-tu ? Je fais des bonds de 8 mètres ! Les bébés kangourous s'appellent des joeys et grandissent dans la poche de leur maman.",
+    "speaker": "kangourou"
+  },
+  "mega_lesson_mega-cp-heures_2": {
+    "text": "Une demi-heure, c'est la moitié d'une heure : 30 minutes. La grande aiguille est en bas, sur le 6.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-heures_3": {
+    "text": "Un quart d'heure, c'est 15 minutes. La grande aiguille sur le 3. Et 1 heure et 15 minutes, c'est 60 + 15 = 75 minutes !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-heures_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les heures et les minutes. Quand la grande aiguille fait tout le tour du cadran, une heure est passée. Dans une heure, il y a 60 minutes.",
+    "speaker": "chouette"
+  },
+  "mega_animal_paresseux_1": {
+    "text": "Bâââillement… Bonjour… Je suis Pacôme le paresseux. Je suis le roi de la sieste… et je bouge tout doucement, doucement…",
+    "speaker": "paresseux"
+  },
+  "mega_animal_paresseux_3": {
+    "text": "Ce que je mange ? Des feuilles, des bourgeons et des fruits.",
+    "speaker": "paresseux"
+  },
+  "mega_animal_paresseux_2": {
+    "text": "Je suis un paresseux. Mon habitat ? Les forêts tropicales d'Amérique du Sud.",
+    "speaker": "paresseux"
+  },
+  "mega_animal_paresseux_4": {
+    "text": "Le savais-tu ? Je dors jusqu'à 15 heures par jour, la tête en bas ! Je descends de mon arbre une seule fois par semaine.",
+    "speaker": "paresseux"
+  },
+  "mega_lesson_mega-cp-retenue_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : l'addition posée avec retenue. Pour calculer 38 + 47, on écrit les nombres l'un sous l'autre : les unités sous les unités, les dizaines sous les dizaines.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-retenue_2": {
+    "text": "On commence par les unités : 8 + 7 = 15. On écrit 5, et on retient 1 dizaine, qu'on note en haut de la colonne des dizaines.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-retenue_3": {
+    "text": "Puis les dizaines : 3 + 4, plus la retenue 1, ça fait 8. Le résultat est 85. N'oublie jamais la retenue !",
+    "speaker": "chouette"
+  },
+  "mega_animal_zebre_1": {
+    "text": "Salut ! Je suis Zébulon le zèbre. Mes rayures sont bien alignées, comme les chiffres d'une addition posée !",
+    "speaker": "zebre"
+  },
+  "mega_animal_zebre_3": {
+    "text": "Ce que je mange ? De l'herbe, beaucoup d'herbe.",
+    "speaker": "zebre"
+  },
+  "mega_animal_zebre_2": {
+    "text": "Je suis un zèbre. Mon habitat ? Les grandes plaines d'Afrique.",
+    "speaker": "zebre"
+  },
+  "mega_animal_zebre_4": {
+    "text": "Le savais-tu ? Chaque zèbre a des rayures uniques, comme les empreintes de tes doigts. Il n'y a pas deux zèbres pareils !",
+    "speaker": "zebre"
+  },
+  "mega_lesson_mega-cp-metre_2": {
+    "text": "Un mètre, c'est 100 centimètres. C'est à peu près un grand pas d'adulte, ou la hauteur d'une guitare.",
+    "speaker": "chouette"
+  },
+  "mega_animal_flamant_1": {
+    "text": "Bonjour bonjour ! Je suis Flora le flamant rose. Je tiens sur une patte et je mesure plus d'un mètre !",
+    "speaker": "flamant"
+  },
+  "mega_lesson_mega-cp-metre_3": {
+    "text": "1 mètre et 20 centimètres, c'est 100 + 20 = 120 centimètres. On transforme les mètres en centimètres, puis on ajoute.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-metre_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : le mètre et le centimètre. Sur la règle, l'écart entre deux grands traits, c'est un centimètre : 1 cm. C'est à peu près la largeur de ton doigt.",
+    "speaker": "chouette"
+  },
+  "mega_animal_flamant_2": {
+    "text": "Je suis un flamant rose. Mon habitat ? Les lacs salés d'Afrique, d'Amérique, et même de Camargue, en France.",
+    "speaker": "flamant"
+  },
+  "mega_animal_flamant_3": {
+    "text": "Ce que je mange ? De toutes petites crevettes.",
+    "speaker": "flamant"
+  },
+  "mega_animal_flamant_4": {
+    "text": "Le savais-tu ? Ce sont les crevettes que je mange qui me rendent rose ! Quand j'étais bébé, j'étais tout gris. Et je dors sur une seule patte.",
+    "speaker": "flamant"
+  },
+  "mega_lesson_mega-cp-pairs_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : pair ou impair ?. Un nombre est pair quand on peut faire des paires sans qu'il reste personne. 8 chaussettes, c'est 4 paires : 8 est pair !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-pairs_2": {
+    "text": "Avec 7 chaussettes, on fait 3 paires et il en reste une toute seule. 7 est impair.",
+    "speaker": "chouette"
+  },
+  "mega_animal_manchot_1": {
+    "text": "Coin coin ! Euh non… Je suis Pingo le manchot ! Je glisse sur le ventre et je compte tout par paires !",
+    "speaker": "manchot"
+  },
+  "mega_lesson_mega-cp-pairs_3": {
+    "text": "Pour les grands nombres, on regarde seulement le chiffre des unités. S'il est 0, 2, 4, 6 ou 8, le nombre est pair. Sinon, il est impair. 58 est pair, 73 est impair.",
+    "speaker": "chouette"
+  },
+  "mega_animal_manchot_3": {
+    "text": "Ce que je mange ? Des poissons, des calamars et du krill.",
+    "speaker": "manchot"
+  },
+  "mega_animal_manchot_2": {
+    "text": "Je suis un manchot empereur. Mon habitat ? L'Antarctique, le continent de glace tout au sud de la Terre.",
+    "speaker": "manchot"
+  },
+  "mega_animal_manchot_4": {
+    "text": "Le savais-tu ? Je ne sais pas voler, mais je nage très vite ! C'est le papa manchot qui garde l'œuf au chaud sur ses pattes pendant tout l'hiver.",
+    "speaker": "manchot"
+  },
+  "mega_lesson_mega-cp-soustraction_2": {
+    "text": "4 moins 7, c'est impossible ! Alors on casse une dizaine de 64 : il reste 5 dizaines, et les unités deviennent 14. 14 moins 7 = 7.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-soustraction_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : la soustraction posée. Pour calculer 64 moins 27, on écrit les nombres l'un sous l'autre, unités sous unités. On commence toujours par les unités.",
+    "speaker": "chouette"
+  },
+  "mega_animal_koala_2": {
+    "text": "Je suis un koala… enfin, une koala. Mon habitat ? Les forêts d'eucalyptus d'Australie.",
+    "speaker": "koala"
+  },
+  "mega_lesson_mega-cp-soustraction_3": {
+    "text": "Puis les dizaines : 5 moins 2 = 3. Le résultat est 37. On vérifie avec une addition : 37 + 27 = 64. C'est juste !",
+    "speaker": "chouette"
+  },
+  "mega_animal_koala_3": {
+    "text": "Ce que je mange ? Uniquement des feuilles d'eucalyptus.",
+    "speaker": "koala"
+  },
+  "mega_animal_koala_1": {
+    "text": "Mmh… bonjour… Je suis Kaïa la koala. Je fais des câlins aux arbres… et des soustractions entre deux siestes !",
+    "speaker": "koala"
+  },
+  "mega_animal_koala_4": {
+    "text": "Le savais-tu ? Je dors jusqu'à 20 heures par jour ! Et ce n'est pas un ours : mon bébé grandit dans une poche, comme celui du kangourou.",
+    "speaker": "koala"
+  },
+  "mega_lesson_mega-cp-tables_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les tables de 2, 5 et 10. La table de 2, ce sont les doubles : 2, 4, 6, 8, 10… On avance de 2 en 2. 3 fois 2, c'est le double de 3 : 6.",
+    "speaker": "chouette"
+  },
+  "mega_animal_ecureuil_1": {
+    "text": "Tchik tchik ! Je suis Noisette l'écureuil ! Je cache mes noisettes par 2, par 5 et par 10… et après j'oublie où !",
+    "speaker": "ecureuil"
+  },
+  "mega_lesson_mega-cp-tables_3": {
+    "text": "La table de 10, c'est la plus facile : on ajoute un zéro ! 4 fois 10 = 40, 7 fois 10 = 70.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-tables_2": {
+    "text": "La table de 5, c'est comme compter les doigts des mains : 5, 10, 15, 20… Les résultats finissent toujours par 0 ou par 5 !",
+    "speaker": "chouette"
+  },
+  "mega_animal_ecureuil_2": {
+    "text": "Je suis un écureuil roux. Mon habitat ? Les forêts et les parcs de France et d'Europe.",
+    "speaker": "ecureuil"
+  },
+  "mega_animal_ecureuil_3": {
+    "text": "Ce que je mange ? Des noisettes, des glands, des graines de pin.",
+    "speaker": "ecureuil"
+  },
+  "mega_animal_ecureuil_4": {
+    "text": "Le savais-tu ? Je cache des réserves pour l'hiver, mais j'en oublie beaucoup… et elles deviennent de nouveaux arbres ! Ma queue me sert de parapluie et de couverture.",
+    "speaker": "ecureuil"
+  },
+  "mega_lesson_mega-cp-monnaie_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les euros et la monnaie. Pour payer, on utilise des pièces de 1 € et de 2 €, et des billets de 5 €, 10 €, 20 € et 50 €.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-monnaie_2": {
+    "text": "Pour payer 17 €, on peut donner un billet de 10 €, un billet de 5 € et une pièce de 2 €. 10 + 5 + 2 = 17 !",
+    "speaker": "chouette"
+  },
+  "mega_animal_tortue_1": {
+    "text": "Bonjour… je suis Tic-Tac la tortue. Je suis lente… mais je compte mes sous très vite !",
+    "speaker": "tortue"
+  },
+  "mega_lesson_mega-cp-monnaie_3": {
+    "text": "Un jouet coûte 7 €. Je paie avec un billet de 10 €. Le vendeur me rend 3 €, car de 7 à 10, il y a 3. C'est 10 moins 7.",
+    "speaker": "chouette"
+  },
+  "mega_animal_tortue_2": {
+    "text": "Je suis une tortue d'Hermann. Mon habitat ? Les garrigues et les forêts du sud de l'Europe, et même du sud de la France.",
+    "speaker": "tortue"
+  },
+  "mega_animal_tortue_3": {
+    "text": "Ce que je mange ? Des feuilles, des fleurs et des fruits.",
+    "speaker": "tortue"
+  },
+  "mega_animal_tortue_4": {
+    "text": "Le savais-tu ? Je peux vivre plus de 80 ans ! Ma carapace grandit avec moi, et je dors tout l'hiver sous la terre.",
+    "speaker": "tortue"
+  },
+  "mega_lesson_mega-cp-cent_2": {
+    "text": "Pour 64 : d'abord, on saute jusqu'à la dizaine suivante, 64 + 6 = 70. Puis de 70 à 100, on ajoute 30. En tout : 6 + 30 = 36.",
+    "speaker": "chouette"
+  },
+  "mega_animal_grenouille_1": {
+    "text": "Croâ ! Je suis Gribouille la grenouille. Je saute de nénuphar en nénuphar… jusqu'à cent !",
+    "speaker": "grenouille"
+  },
+  "mega_lesson_mega-cp-cent_3": {
+    "text": "Regarde 64 + 36 : les dizaines font 9 ensemble (6 + 3), et les unités font 10 (4 + 6). C'est toujours comme ça pour faire 100 !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-cp-cent_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les compléments à 100. Le complément à 100, c'est ce qu'il faut ajouter pour arriver à 100. 70 + 30 = 100 : 30 est le complément de 70.",
+    "speaker": "chouette"
+  },
+  "mega_animal_grenouille_3": {
+    "text": "Ce que je mange ? Des mouches, des moustiques et des petits insectes, attrapés avec ma langue collante.",
+    "speaker": "grenouille"
+  },
+  "mega_animal_grenouille_2": {
+    "text": "Je suis une grenouille verte. Mon habitat ? Les mares et les étangs de France.",
+    "speaker": "grenouille"
+  },
+  "mega_lesson_mega-cp-astuces_2": {
+    "text": "19, c'est 20 moins 1. Donc 45 + 19 = 45 + 20 moins 1 = 64. Et pour 29 : on ajoute 30, puis on enlève 1.",
+    "speaker": "chouette"
+  },
+  "mega_animal_grenouille_4": {
+    "text": "Le savais-tu ? Quand j'étais petite, j'étais un têtard avec une queue, qui vivait dans l'eau ! Je peux sauter à vingt fois ma taille.",
+    "speaker": "grenouille"
+  },
+  "mega_lesson_mega-cp-astuces_3": {
+    "text": "Enlever 9, c'est enlever 10, puis rajouter 1, car on en a enlevé un de trop. 52 moins 9 = 52 moins 10 + 1 = 43.",
+    "speaker": "chouette"
+  },
+  "mega_animal_phoque_1": {
+    "text": "Ouh ouh ! Je suis Phiphi le phoque. Je fais tous mes calculs de tête, en nageant !",
+    "speaker": "phoque"
+  },
+  "mega_lesson_mega-cp-astuces_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les astuces : +9, +19, −9. Ajouter 9, c'est presque ajouter 10 ! On ajoute 10, puis on enlève 1. 37 + 9 = 37 + 10 moins 1 = 46.",
+    "speaker": "chouette"
+  },
+  "mega_animal_phoque_2": {
+    "text": "Je suis un phoque. Mon habitat ? Les côtes froides de l'Atlantique et des mers du Nord, et même de Bretagne.",
+    "speaker": "phoque"
+  },
+  "mega_animal_phoque_3": {
+    "text": "Ce que je mange ? Des poissons et des calamars.",
+    "speaker": "phoque"
+  },
+  "mega_animal_phoque_4": {
+    "text": "Le savais-tu ? Sous l'eau, je peux retenir ma respiration pendant 20 minutes ! Sur la plage, j'avance en me tortillant comme une chenille.",
+    "speaker": "phoque"
+  },
+  "mega_lesson_mega-ce2-fractions-au-dela_3": {
+    "text": "Huit quarts font deux et douze quarts font trois. Neuf quarts est donc entre deux et trois.",
+    "speaker": "chouette"
+  },
+  "mega_animal_blaireau_1": {
+    "text": "Je suis Boris. Avec tous mes quarts mis bout à bout, je dépasse une bande entière !",
+    "speaker": "blaireau"
+  },
+  "mega_lesson_mega-ce2-fractions-au-dela_2": {
+    "text": "Sept quarts, c'est une bande entière de quatre quarts et encore trois quarts d'une autre bande de même longueur.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-fractions-au-dela_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les fractions au-delà de 1. Une bande est partagée en quatre quarts. Tous les quarts réunis font une bande entière.",
+    "speaker": "chouette"
+  },
+  "mega_animal_blaireau_3": {
+    "text": "Ce que je mange ? Des vers de terre, des insectes et des fruits.",
+    "speaker": "blaireau"
+  },
+  "mega_animal_blaireau_4": {
+    "text": "Le savais-tu ? Je creuse des galeries. Mon terrier peut avoir plusieurs entrées.",
+    "speaker": "blaireau"
+  },
+  "mega_animal_blaireau_2": {
+    "text": "Je suis un blaireau européen. Mon habitat ? La forêt d'Europe, près des prairies.",
+    "speaker": "blaireau"
+  },
+  "mega_lesson_mega-ce2-perimetre_3": {
+    "text": "Pour poser une clôture avec une ouverture de deux mètres, calcule le périmètre puis enlève ces deux mètres.",
+    "speaker": "chouette"
+  },
+  "mega_animal_loup_1": {
+    "text": "Coucou, je suis Lino. Je fais le tour de mon jardin pour mesurer la clôture.",
+    "speaker": "loup"
+  },
+  "mega_lesson_mega-ce2-perimetre_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : le périmètre des figures. Le périmètre est la longueur du tour d'une figure. Pour ce triangle, on additionne les trois côtés de trois, quatre et cinq centimètres.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-perimetre_2": {
+    "text": "Dans un rectangle de six mètres sur trois mètres, les deux grands côtés mesurent six mètres chacun, et les deux petits mesurent trois mètres chacun.",
+    "speaker": "chouette"
+  },
+  "mega_animal_loup_4": {
+    "text": "Le savais-tu ? Je peux hurler pour communiquer avec ma meute à distance.",
+    "speaker": "loup"
+  },
+  "mega_animal_loup_2": {
+    "text": "Je suis un loup gris. Mon habitat ? La forêt, où je vis avec ma meute.",
+    "speaker": "loup"
+  },
+  "mega_animal_loup_3": {
+    "text": "Ce que je mange ? Surtout de la viande.",
+    "speaker": "loup"
+  },
+  "mega_lesson_mega-ce2-contenances_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : litres, centilitres et millilitres. Un litre d'eau, c'est cent centilitres ou mille millilitres.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-contenances_2": {
+    "text": "Un centilitre contient dix millilitres. Vingt-cinq centilitres contiennent donc deux cent cinquante millilitres.",
+    "speaker": "chouette"
+  },
+  "mega_animal_canard_1": {
+    "text": "Coin coin, je suis Nino. Pour comparer mes récipients, je compte tout en millilitres !",
+    "speaker": "canard"
+  },
+  "mega_lesson_mega-ce2-contenances_3": {
+    "text": "Un litre et trente centilitres, c'est mille trois cents millilitres. C'est plus que mille deux cents millilitres.",
+    "speaker": "chouette"
+  },
+  "mega_animal_canard_2": {
+    "text": "Je suis un canard colvert. Mon habitat ? La mare et ses berges, où je cherche à manger.",
+    "speaker": "canard"
+  },
+  "mega_animal_canard_3": {
+    "text": "Ce que je mange ? Des graines, des plantes d'eau et de petits invertébrés.",
+    "speaker": "canard"
+  },
+  "mega_animal_canard_4": {
+    "text": "Le savais-tu ? Mes pattes palmées poussent l'eau comme des pagaies et m'aident à nager.",
+    "speaker": "canard"
+  },
+  "mega_lesson_mega-ce2-tirages_3": {
+    "text": "Il y a une chance sur deux de tirer rouge quand les jetons rouges et bleus sont aussi nombreux et que le sac ne contient aucune autre couleur.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-tirages_2": {
+    "text": "On tire un jeton sans regarder. Tous les jetons ont la même taille. S'il y a plus de jetons rouges que de bleus, rouge a plus de chances de sortir.",
+    "speaker": "chouette"
+  },
+  "mega_animal_chauve-souris_1": {
+    "text": "Bonsoir, je suis Lune. Même dans le noir, je sais repérer quelle couleur a le plus de chances de sortir.",
+    "speaker": "chauve-souris"
+  },
+  "mega_animal_chauve-souris_3": {
+    "text": "Ce que je mange ? Des moustiques et d'autres petits insectes.",
+    "speaker": "chauve-souris"
+  },
+  "mega_animal_chauve-souris_2": {
+    "text": "Je suis une pipistrelle. Mon habitat ? L'Europe, où je chasse près des jardins et des lisières de forêt.",
+    "speaker": "chauve-souris"
+  },
+  "mega_lesson_mega-ce2-tirages_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les tirages au hasard. Si le sac ne contient que des jetons rouges, tirer rouge est certain et tirer bleu est impossible. Avec des rouges et des bleus, tirer rouge est possible mais pas certain.",
+    "speaker": "chouette"
+  },
+  "mega_animal_chauve-souris_4": {
+    "text": "Le savais-tu ? Dans l'obscurité, j'envoie des sons très aigus et j'écoute leur écho pour me repérer.",
+    "speaker": "chauve-souris"
+  },
+  "mega_lesson_mega-ce2-decimaux_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les nombres à virgule. Entre 2 et 3, il y a d'autres nombres ! On coupe une unité en 10 parts égales : chaque part est un dixième.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-decimaux_2": {
+    "text": "2,5 se lit « deux virgule cinq » : 2 unités et 5 dixièmes. À gauche de la virgule, les unités ; à droite, les dixièmes.",
+    "speaker": "chouette"
+  },
+  "mega_animal_dauphin_1": {
+    "text": "Hiii hiii ! Je suis Dino le dauphin. Je nage à deux virgule cinq kilomètres à l'heure… non, beaucoup plus vite !",
+    "speaker": "dauphin"
+  },
+  "mega_lesson_mega-ce2-decimaux_3": {
+    "text": "0,5 c'est cinq dixièmes, la moitié d'une unité. Donc 0,5 + 0,5 = 1. Et 1,5 + 1,5 = 3 !",
+    "speaker": "chouette"
+  },
+  "mega_animal_dauphin_2": {
+    "text": "Je suis un dauphin. Mon habitat ? Les mers et les océans du monde entier.",
+    "speaker": "dauphin"
+  },
+  "mega_animal_dauphin_3": {
+    "text": "Ce que je mange ? Des poissons et des calamars.",
+    "speaker": "dauphin"
+  },
+  "mega_animal_dauphin_4": {
+    "text": "Le savais-tu ? Je respire par un trou sur ma tête. Chaque dauphin a son propre sifflement, comme un prénom !",
+    "speaker": "dauphin"
+  },
+  "mega_lesson_mega-ce2-grands_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les grands nombres. Après 9 999, il y a 10 000 : dix mille. Puis on continue jusqu'à 999 999 !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-grands_3": {
+    "text": "Mille fois mille, c'est un million : 1 000 000. Il y a six zéros ! Les baleines, les étoiles et les grains de sable se comptent en millions.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-grands_2": {
+    "text": "On groupe les chiffres par trois : la classe des mille à gauche, la classe des unités à droite. 345 678 se lit : trois cent quarante-cinq mille six cent soixante-dix-huit.",
+    "speaker": "chouette"
+  },
+  "mega_animal_baleine_1": {
+    "text": "Bloup bloup ! Je suis Bubulle la baleine. Je pèse cent cinquante mille kilos, mais je suis très douce !",
+    "speaker": "baleine"
+  },
+  "mega_animal_baleine_2": {
+    "text": "Je suis une baleine. Mon habitat ? Les grands océans, des mers glacées aux mers chaudes.",
+    "speaker": "baleine"
+  },
+  "mega_animal_baleine_3": {
+    "text": "Ce que je mange ? Du krill, de minuscules crevettes, des tonnes chaque jour.",
+    "speaker": "baleine"
+  },
+  "mega_animal_baleine_4": {
+    "text": "Le savais-tu ? La baleine bleue est le plus grand animal de la Terre, plus longue que trois bus ! Son cœur est gros comme une petite voiture.",
+    "speaker": "baleine"
+  },
+  "mega_lesson_mega-ce2-aire_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : l'aire des figures. L'aire, c'est la place qu'il y a à l'intérieur d'une figure. On peut la mesurer en comptant des carreaux.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-aire_2": {
+    "text": "Pour un rectangle, on compte les carreaux d'une ligne, puis on multiplie par le nombre de lignes : 4 fois 3 = 12. Un carreau de 1 cm de côté s'appelle un centimètre carré : 1 centimètres carrés.",
+    "speaker": "chouette"
+  },
+  "mega_animal_herisson_2": {
+    "text": "Je suis un hérisson. Mon habitat ? Les jardins et les bois de France et d'Europe.",
+    "speaker": "herisson"
+  },
+  "mega_animal_herisson_1": {
+    "text": "Bonjour ! Je suis Piquant le hérisson. Mon jardin a une aire de vingt-quatre mètres carrés, et je le connais par cœur !",
+    "speaker": "herisson"
+  },
+  "mega_lesson_mega-ce2-aire_3": {
+    "text": "Le périmètre fait le tour de la figure, l'aire remplit l'intérieur. Pour ce rectangle : périmètre 14 cm, aire 12 centimètres carrés. Ce n'est pas pareil !",
+    "speaker": "chouette"
+  },
+  "mega_animal_herisson_3": {
+    "text": "Ce que je mange ? Des insectes, des vers de terre et des limaces.",
+    "speaker": "herisson"
+  },
+  "mega_animal_herisson_4": {
+    "text": "Le savais-tu ? J'ai environ 6 000 piquants ! Quand j'ai peur, je me roule en boule, et en hiver je dors pendant des mois.",
+    "speaker": "herisson"
+  },
+  "mega_animal_perroquet_1": {
+    "text": "Coco ! Coco ! Je suis Coco le perroquet. Je répète la table de trois : trois, six, neuf, douze, coco !",
+    "speaker": "perroquet"
+  },
+  "mega_lesson_mega-ce2-multiples_2": {
+    "text": "Un multiple de 2 finit par 0, 2, 4, 6 ou 8. Un multiple de 5 finit par 0 ou 5. Un multiple de 10 finit par 0.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-multiples_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : multiples et diviseurs. 24 est un multiple de 6, car 24 est dans la table de 6 : 6 fois 4 = 24. On dit aussi que 6 est un diviseur de 24.",
+    "speaker": "chouette"
+  },
+  "mega_animal_perroquet_2": {
+    "text": "Je suis un perroquet ara. Mon habitat ? Les forêts d'Amérique du Sud.",
+    "speaker": "perroquet"
+  },
+  "mega_animal_perroquet_3": {
+    "text": "Ce que je mange ? Des graines, des fruits et des noix.",
+    "speaker": "perroquet"
+  },
+  "mega_lesson_mega-ce2-multiples_3": {
+    "text": "Pour savoir si un nombre est un multiple de 3, on additionne ses chiffres. 51 : 5 + 1 = 6, et 6 est dans la table de 3. Donc 51 est un multiple de 3 !",
+    "speaker": "chouette"
+  },
+  "mega_animal_perroquet_4": {
+    "text": "Le savais-tu ? Je peux imiter ta voix ! Certains perroquets vivent plus de 60 ans, peut-être plus longtemps que ton papi.",
+    "speaker": "perroquet"
+  },
+  "mega_lesson_mega-ce2-propor_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : la proportionnalité. Pour 2 gâteaux, il faut 3 œufs. Pour 4 gâteaux, il y a deux fois plus de gâteaux, donc il faut deux fois plus d'œufs : 6 œufs !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-propor_2": {
+    "text": "Si on multiplie le nombre de gâteaux par 3, on multiplie le nombre d'œufs par 3 aussi. 6 gâteaux : 9 œufs.",
+    "speaker": "chouette"
+  },
+  "mega_animal_ours_1": {
+    "text": "Grrr… de joie ! Je suis Nounours. Pour deux pots de miel, il me faut quatre cuillères. Pour dix pots… miam, je fais le calcul !",
+    "speaker": "ours"
+  },
+  "mega_lesson_mega-ce2-propor_3": {
+    "text": "Si 4 cahiers coûtent 12 euros, 1 cahier coûte 12 divisé par 4 = 3 euros. Alors 7 cahiers coûtent 7 fois 3 = 21 euros !",
+    "speaker": "chouette"
+  },
+  "mega_animal_ours_3": {
+    "text": "Ce que je mange ? De tout : des baies, du poisson, des racines… et du miel !.",
+    "speaker": "ours"
+  },
+  "mega_animal_ours_2": {
+    "text": "Je suis un ours brun. Mon habitat ? Les forêts d'Europe, d'Asie et d'Amérique du Nord.",
+    "speaker": "ours"
+  },
+  "mega_animal_ours_4": {
+    "text": "Le savais-tu ? En hiver, je dors dans ma tanière pendant des mois. Mon nez sent les odeurs sept fois mieux que celui d'un chien !",
+    "speaker": "ours"
+  },
+  "mega_lesson_mega-ce2-division_3": {
+    "text": "Pour vérifier une division, on fait une multiplication : 21 fois 4 = 84. C'est juste ! La division et la multiplication sont amies.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-division_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : la division posée. Pour calculer 84 divisé par 4, on pose la division : le nombre à partager à gauche, le diviseur à droite, et le résultat en dessous.",
+    "speaker": "chouette"
+  },
+  "mega_animal_chameau_1": {
+    "text": "Salam ! Je suis Caramel le chameau. Je partage mes dattes équitablement, même dans le désert !",
+    "speaker": "chameau"
+  },
+  "mega_animal_chameau_2": {
+    "text": "Je suis un chameau. Mon habitat ? Les déserts d'Asie, où il fait chaud le jour et froid la nuit.",
+    "speaker": "chameau"
+  },
+  "mega_animal_chameau_3": {
+    "text": "Ce que je mange ? Des herbes sèches et des plantes piquantes.",
+    "speaker": "chameau"
+  },
+  "mega_lesson_mega-ce2-division_2": {
+    "text": "Combien de fois 4 dans 8 dizaines ? 2 fois. On écrit 2 au quotient. Puis les unités : combien de fois 4 dans 4 ? 1 fois. Résultat : 21.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-fractions_2": {
+    "text": "Si on prend 3 parts sur 4, c'est trois quarts : 3 sur 4. Le nombre du haut dit combien de parts on prend.",
+    "speaker": "chouette"
+  },
+  "mega_animal_chameau_4": {
+    "text": "Le savais-tu ? Mes deux bosses ne sont pas remplies d'eau mais de graisse ! Je peux boire 100 litres d'eau en 10 minutes.",
+    "speaker": "chameau"
+  },
+  "mega_lesson_mega-ce2-fractions_3": {
+    "text": "Un quart de 20 bonbons : on partage 20 en 4, ça fait 5. Trois quarts de 20, c'est 3 fois 5 : 15 bonbons !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-fractions_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les fractions. On coupe une pizza en 4 parts égales. Une part, c'est un quart : on l'écrit 1 sur 4. Le nombre du bas dit en combien de parts on a coupé.",
+    "speaker": "chouette"
+  },
+  "mega_animal_pieuvre_2": {
+    "text": "Je suis une pieuvre. Mon habitat ? Le fond des mers, cachée entre les rochers.",
+    "speaker": "pieuvre"
+  },
+  "mega_animal_pieuvre_1": {
+    "text": "Blop ! Je suis Octave la pieuvre ! Avec mes huit bras, je partage les pizzas en parts égales plus vite que tout le monde !",
+    "speaker": "pieuvre"
+  },
+  "mega_animal_pieuvre_4": {
+    "text": "Le savais-tu ? J'ai huit bras, trois cœurs et le sang bleu ! Je peux changer de couleur pour me cacher.",
+    "speaker": "pieuvre"
+  },
+  "mega_animal_pieuvre_3": {
+    "text": "Ce que je mange ? Des crabes, des crevettes et des coquillages.",
+    "speaker": "pieuvre"
+  },
+  "mega_lesson_mega-ce2-km_2": {
+    "text": "2 km et 300 m, c'est 2 000 m + 300 m = 2 300 m. On transforme les kilomètres en mètres, puis on ajoute.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-km_3": {
+    "text": "1 mètre = 100 centimètres = 1 000 millimètres. Le millimètre, c'est le plus petit trait de ta règle !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-km_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : kilomètres et mètres. Pour les grandes distances, on utilise le kilomètre : 1 km = 1 000 mètres. C'est à peu près 15 minutes de marche.",
+    "speaker": "chouette"
+  },
+  "mega_animal_guepard_2": {
+    "text": "Je suis un guépard. Mon habitat ? La savane d'Afrique.",
+    "speaker": "guepard"
+  },
+  "mega_animal_guepard_1": {
+    "text": "Zoum ! Tu m'as vu passer ? Je suis Flash le guépard, l'animal le plus rapide de la Terre !",
+    "speaker": "guepard"
+  },
+  "mega_animal_guepard_3": {
+    "text": "Ce que je mange ? Des gazelles et des antilopes.",
+    "speaker": "guepard"
+  },
+  "mega_lesson_mega-ce2-fois10_2": {
+    "text": "Fois 100, on glisse de deux rangs : deux zéros. Fois 1 000 : trois zéros ! 23 fois 100 = 2 300 et 7 fois 1 000 = 7 000.",
+    "speaker": "chouette"
+  },
+  "mega_animal_guepard_4": {
+    "text": "Le savais-tu ? Je cours jusqu'à 110 kilomètres à l'heure, aussi vite qu'une voiture sur l'autoroute ! Mais seulement pendant quelques secondes.",
+    "speaker": "guepard"
+  },
+  "mega_lesson_mega-ce2-fois10_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : multiplier par 10, 100, 1 000. Quand on multiplie par 10, chaque chiffre glisse d'un rang vers la gauche : les unités deviennent des dizaines. On écrit un zéro à droite. 45 fois 10 = 450.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-fois10_3": {
+    "text": "Pour 6 fois 20, on fait 6 fois 2 = 12, puis fois 10 : 120. Pour 4 fois 300 : 4 fois 3 = 12, puis fois 100 : 1 200.",
+    "speaker": "chouette"
+  },
+  "mega_animal_elephant_2": {
+    "text": "Je suis une éléphante d'Afrique. Mon habitat ? La savane et les forêts d'Afrique.",
+    "speaker": "elephant"
+  },
+  "mega_animal_elephant_1": {
+    "text": "Pouuuu ! Je suis Éléonore l'éléphante. Je bois cent litres d'eau par jour… et je n'oublie jamais une multiplication !",
+    "speaker": "elephant"
+  },
+  "mega_animal_elephant_3": {
+    "text": "Ce que je mange ? De l'herbe, des branches et des fruits, 150 kilos par jour.",
+    "speaker": "elephant"
+  },
+  "mega_animal_elephant_4": {
+    "text": "Le savais-tu ? Je suis le plus gros animal sur terre ! Ma trompe a environ 40 000 muscles, et je m'en sers pour boire, me doucher et dire bonjour.",
+    "speaker": "elephant"
+  },
+  "mega_lesson_mega-ce2-durees_3": {
+    "text": "Attention : une heure n'a pas 100 minutes ! Pour aller de 9 h 50 à 10 h 10, il y a 20 minutes, pas 60.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-durees_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : calculer une durée. 1 heure = 60 minutes, et 1 minute = 60 secondes. Une heure, c'est donc 3 600 secondes !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-durees_2": {
+    "text": "Le film commence à 14 h 35 et finit à 16 h 10. De 14 h 35 à 15 h : 25 minutes. De 15 h à 16 h : 1 heure. De 16 h à 16 h 10 : 10 minutes. Le film dure 1 h 35 min.",
+    "speaker": "chouette"
+  },
+  "mega_animal_lion_1": {
+    "text": "Roaaar ! Je suis Léon le lion, le roi de la savane… et le roi des horloges !",
+    "speaker": "lion"
+  },
+  "mega_animal_lion_3": {
+    "text": "Ce que je mange ? Des gnous et des antilopes… mais jamais mes amis du zoo !.",
+    "speaker": "lion"
+  },
+  "mega_animal_lion_2": {
+    "text": "Je suis un lion. Mon habitat ? La savane d'Afrique.",
+    "speaker": "lion"
+  },
+  "mega_lesson_mega-ce2-prix_2": {
+    "text": "2,50 € + 1,50 € : les centimes d'abord, 50 + 50 = 100 centimes, c'est 1 euro. Puis les euros : 2 + 1 + 1 = 4 €.",
+    "speaker": "chouette"
+  },
+  "mega_animal_lion_4": {
+    "text": "Le savais-tu ? Mon rugissement s'entend à 8 kilomètres ! Je dors jusqu'à 20 heures par jour : ce sont surtout les lionnes qui chassent.",
+    "speaker": "lion"
+  },
+  "mega_lesson_mega-ce2-prix_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les prix à virgule. 1 euro = 100 centimes. 3,50 € se lit « trois euros cinquante » : 3 euros et 50 centimes.",
+    "speaker": "chouette"
+  },
+  "mega_animal_hippo_2": {
+    "text": "Je suis un hippopotame. Mon habitat ? Les rivières et les lacs d'Afrique.",
+    "speaker": "hippo"
+  },
+  "mega_animal_hippo_1": {
+    "text": "Hon hon ! Je suis Hippolyte l'hippopotame. Je suis très gros, mais je compte mes centimes avec délicatesse !",
+    "speaker": "hippo"
+  },
+  "mega_animal_hippo_3": {
+    "text": "Ce que je mange ? De l'herbe, 40 kilos chaque nuit.",
+    "speaker": "hippo"
+  },
+  "mega_lesson_mega-ce2-prix_3": {
+    "text": "Je paie 5 € pour un objet à 3,20 €. De 3,20 € à 4 € : 80 centimes. De 4 € à 5 € : 1 €. On me rend 1,80 €.",
+    "speaker": "chouette"
+  },
+  "mega_animal_hippo_4": {
+    "text": "Le savais-tu ? Je passe la journée dans l'eau pour me rafraîchir. Je ne sais pas vraiment nager : je marche au fond de la rivière !",
+    "speaker": "hippo"
+  },
+  "mega_lesson_mega-ce2-multi2_1": {
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : la multiplication à 2 chiffres. Pour calculer 23 fois 14, on décompose 14 en 10 + 4. On calcule 23 fois 4, puis 23 fois 10, et on additionne.",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-multi2_3": {
+    "text": "23 fois 14, c'est à peu près 20 fois 15, donc environ 300. Notre résultat, 322, est proche : il est sûrement juste !",
+    "speaker": "chouette"
+  },
+  "mega_lesson_mega-ce2-multi2_2": {
+    "text": "23 fois 4 = 92. 23 fois 10 = 230 : n'oublie pas le zéro ! Puis 92 + 230 = 322.",
+    "speaker": "chouette"
+  },
+  "mega_animal_tigre_1": {
+    "text": "Grraou ! Je suis Tsar le tigre. Je multiplie aussi vite que je cours !",
+    "speaker": "tigre"
+  },
+  "mega_animal_tigre_2": {
+    "text": "Je suis un tigre. Mon habitat ? Les forêts et les jungles d'Asie, en Inde par exemple.",
+    "speaker": "tigre"
+  },
+  "mega_animal_tigre_3": {
+    "text": "Ce que je mange ? Des cerfs et des sangliers.",
+    "speaker": "tigre"
+  },
+  "mega_animal_tigre_4": {
+    "text": "Le savais-tu ? Contrairement aux chats, j'adore l'eau et je nage très bien ! Mes rayures sont aussi dessinées sur ma peau.",
+    "speaker": "tigre"
   }
 };

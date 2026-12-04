@@ -48,9 +48,15 @@
 .bq-pencil { font-size: 34px; display: inline-block; animation: bq-write 1.4s ease-in-out infinite; transform-origin: 20% 90%; }
 @keyframes bq-write { 0%, 100% { transform: rotate(-8deg) translate(0, 0); } 25% { transform: rotate(4deg) translate(6px, -2px); } 50% { transform: rotate(-6deg) translate(12px, 0); } 75% { transform: rotate(4deg) translate(6px, 2px); } }
 .bq-body { display: flex; align-items: center; gap: 10px; }
+.bq-visual { display: grid; justify-items: center; margin: 10px 0; overflow-x: auto; }
 .bq-buddy { flex: 0 0 auto; width: clamp(70px, 16vw, 100px); }
 .bq-buddy .dragon { width: 100%; height: auto; display: block; overflow: visible; }
 .bq-text { margin: 0; font-size: clamp(18px, 3.6vw, 22px) !important; font-weight: 800; line-height: 1.35; text-align: left; color: #2d3250; }
+@media (max-width: 430px) {
+  .bonus-ov .bq-card.mega { padding-inline: 14px; }
+  .bq-card.mega .bq-body { display: flow-root; }
+  .bq-card.mega .bq-buddy { float: left; width: 44px; margin: 4px 8px 0 0; }
+}
 .bq-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; text-align: left; }
 .bq-steps:empty { display: none; }
 .bq-steps li { padding: 6px 10px; border-radius: 12px; font-weight: 800; font-size: 16px; animation: bq-step-in .45s cubic-bezier(.2,1.4,.4,1) both; }

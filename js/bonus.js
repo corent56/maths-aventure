@@ -136,7 +136,8 @@ window.BonusQuest = (function () {
       tpl.steps.forEach(([, e], j) => { const x = evalX(e, v); v["s" + (j + 1)] = x; if (!Number.isInteger(x) || x < 0) ok = false; });
       if (!ok || (tpl.check && !evalX(tpl.check, v))) continue;
       const last = "s" + tpl.steps.length, hidden = Object.assign({}, v, { [last]: "?" });
-      return { text: fill(tpl.text, v), steps: tpl.steps.map(([s]) => fill(s, v)), guide: tpl.steps.map(([s], i) => fill(s, i === tpl.steps.length - 1 ? hidden : v)), answer: v["s" + tpl.steps.length], unit: tpl.unit || "", dom: tpl.dom,
+      return { text: fill(tpl.text, v), speech: tpl.speech && fill(tpl.speech, v), visual: tpl.visual && fill(tpl.visual, v),
+        steps: tpl.steps.map(([s]) => fill(s, v)), guide: tpl.steps.map(([s], i) => fill(s, i === tpl.steps.length - 1 ? hidden : v)), answer: v["s" + tpl.steps.length], unit: tpl.unit || "", dom: tpl.dom,
         // pour s'entraîner étape par étape (méga défis) : le résultat de chaque étape, chaque étape avec son résultat caché, et pourquoi on la fait
         vals: tpl.steps.map((_, j) => v["s" + (j + 1)]),
         hide: tpl.steps.map(([s], j) => fill(s, Object.assign({}, v, { ["s" + (j + 1)]: "?" }))),
@@ -193,6 +194,7 @@ window.BonusQuest = (function () {
       '<div class="bq-head"><span class="bq-badge">' + (opts.badge || "🧠 Défi en plusieurs étapes") + '</span><span class="bq-prize">+<b>' + prize + "</b> 🪙</span></div>" +
       '<div class="bq-tip"><span class="bq-pencil">📝</span><span>Prends un <b>papier</b> et un <b>crayon</b> : il y a plusieurs étapes. Prends ton temps !</span></div>' +
       '<div class="bq-body"><div class="bq-buddy">' + (opts.figureHTML || "") + '</div><p class="bq-text">' + q.text + "</p></div>" +
+      (q.visual ? '<div class="bq-visual">' + q.visual + '</div>' : "") +
       '<ol class="bq-steps"></ol>' +
       '<div class="bq-answer"><div class="display bq-display">?</div>' + (q.unit ? '<span class="bq-unit">' + q.unit + "</span>" : "") + "</div>" +
       '<p class="bq-tries"></p>' +
@@ -207,7 +209,8 @@ window.BonusQuest = (function () {
     const $ = (s) => ov.querySelector(s);
     const disp = $(".bq-display");
     const say = (t) => t.replace(/−/g, "moins").replace(/×/g, "fois").replace(/÷/g, "divisé par").replace(/= \?/g, "égale combien ?");
-    const speakProblem = () => Snd.speak([{ text: q.text, mood: "instruction" }]);
+    const narration = { text: q.speech || q.text, mood: "instruction" };
+    const speakProblem = () => Snd.speak(narration);
 
     // 1. le coffre tombe, tremble, s'ouvre, puis la question monte
     Snd.sfx("whoosh");
@@ -216,7 +219,7 @@ window.BonusQuest = (function () {
     setTimeout(() => {
       if (!ov.isConnected) return;
       ov.classList.add("show-card");
-      Snd.speak([{ text: opts.introSay || "Question bonus ! Prends un papier et un crayon, c'est un défi en plusieurs étapes.", speaker: opts.cid, mood: "wonder" }, { text: q.text, mood: "instruction" }]);
+      Snd.speak([{ text: opts.introSay || "Question bonus ! Prends un papier et un crayon, c'est un défi en plusieurs étapes.", speaker: opts.cid, mood: "wonder" }, narration]);
     }, reduced() ? 50 : 2100);
 
     // 2. le brouillon : on écrit avec le doigt ou la souris

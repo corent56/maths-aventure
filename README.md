@@ -32,7 +32,7 @@ d'étoile ni de déblocage. Le même niveau, ouvert depuis la carte CP, conserve
   **Comptons ensemble** propose l'aide ; elle démarre aussi après une erreur. En Expert, les pommes apparaissent seulement à ce moment-là.
 - Éclosion avec suspense, petite patte sous la coquille et apparition du dragon. Trois formes : bébé,
   ailes bleues plus grandes, puis ailes dorées et médaille. Ces formes se retrouvent dans l'album.
-- **605 fichiers MP3 de synthèse en français** dans `media/audio/`. Les compagnons ont des voix Piper distinctes.
+- **605 fichiers MP3 de synthèse en français pour les aventures** dans `media/audio/`. Les compagnons ont des voix Piper distinctes.
   Les questions et les explications enregistrées auparavant utilisent Denise (Microsoft Edge). Les clips sont
   disponibles hors ligne et le volume des bruitages baisse automatiquement pendant les dialogues.
   Le fichier `js/recorded-audio.js` associe chaque son à son texte exact : modifier une réplique réactive la voix du navigateur
@@ -380,11 +380,12 @@ apparaissent, et les animaux dorment plus souvent. Les animaux ont une ombre et 
 bas (effet de profondeur). Ils laissent des traces en bougeant : poussière, bulles, gouttes, flocons pour le manchot.
 **🔍** agrandit l'enclos en grand écran.
 
-**Une voix pour chaque animal.** Chaque animal a sa propre voix naturelle (France, Belgique, Québec, Suisse), avec
-sa hauteur et son débit : la baleine et l'éléphante parlent grave, le perroquet et l'écureuil aigu et vite, le
-paresseux très lentement. Les voix sont dans `VOICES`, ajoutées à `audio.cast`. Chaque animal a aussi un **vrai
-cri synthétisé** (`CRIES`) : sifflements du dauphin, chant grave de la baleine, barrissement de l'éléphante,
-cris du perroquet… Ses phrases s'affichent dans une bulle pendant qu'il parle, et il bouge la tête en parlant.
+**Voix disponibles hors ligne.** Les 96 cartes de leçon sont lues par la voix Vivienne de Microsoft Edge. Les
+32 animaux ont chacun quatre répliques préenregistrées, avec une voix et un débit adaptés. Ces 224 MP3 se
+trouvent dans `media/audio/`. Les phrases des animaux s'affichent dans une bulle pendant qu'ils parlent.
+Les énoncés et les explications construits en cours de jeu utilisent la voix du navigateur.
+
+Chaque animal peut aussi émettre un cri synthétisé (`CRIES`) et bouger la tête pendant sa présentation.
 Dans l'enclos, un animal pousse son cri au plus une fois toutes les 12 secondes, jamais par-dessus une voix.
 
 **🔊 Vrais cris d'animaux.** Quand c'est possible, le cri joué est un **vrai enregistrement** : des sons libres de
@@ -402,14 +403,14 @@ parmi ceux qu'on n'a pas encore**. La carte affiche ensuite l'animal obtenu. Sau
 `state.megas = { done, zoo, won }`, où `won` = quel animal chaque méga défi a donné. Les anciennes parties sont
 reprises automatiquement.
 
-| Classe | Méga défis (24 en tout, 24 animaux à découvrir) |
+| Classe | Méga défis (16 par classe, 32 animaux à découvrir) |
 |---|---|
-| CP (notions de CE1) | multiplication · nombres jusqu'à 1 000 · partage · heures et minutes · addition posée avec retenue · mètre et centimètre · pair ou impair · soustraction posée · tables de 2, 5 et 10 · euros et monnaie · compléments à 100 · astuces +9, +19, −9 |
-| CE2 (notions de CM1) | nombres à virgule · grands nombres · aire · multiples et diviseurs · proportionnalité · division posée · fractions · kilomètres et mètres · multiplier par 10, 100, 1 000 · calculer une durée · prix à virgule · multiplication à 2 chiffres |
+| CP (notions de CE1) | fractions en parts égales · grammes et kilogrammes · angles droits · lecture de tableaux · multiplication · nombres jusqu'à 1 000 · partage · heures et minutes · addition posée avec retenue · mètre et centimètre · pair ou impair · soustraction posée · tables de 2, 5 et 10 · euros et monnaie · compléments à 100 · astuces +9, +19, −9 |
+| CE2 (notions de CM1) | fractions au-delà de 1 · périmètre · litres, centilitres et millilitres · tirages au hasard · nombres à virgule · grands nombres · aire · multiples et diviseurs · proportionnalité · division posée · fractions · kilomètres et mètres · multiplier par 10, 100, 1 000 · calculer une durée · prix à virgule · multiplication à 2 chiffres |
 
 Les animaux : girafe, panda, kangourou, paresseux, zèbre, flamant rose, dauphin, baleine, hérisson, perroquet,
 ours, chameau, manchot, koala, écureuil, pieuvre, guépard, éléphante, tortue, grenouille, phoque, lion,
-hippopotame et tigre.
+hippopotame, tigre, raton laveur, castor, chien, coccinelle, blaireau, loup, canard et chauve-souris.
 
 Tout est dans `js/mega.js` (leçons, générateurs de questions, problèmes au format de `bonus.js`, enclos) et
 `css/mega.css`. Pour ajouter un méga défi, il suffit d'ajouter une entrée dans `MEGAS` : son animal s'ajoute au
@@ -430,6 +431,15 @@ python -B tools/generate-songs.py --models chemin/vers/modeles
 
 Les modèles restent dans le dossier de travail. Les MP3, leurs index et les paroles synchronisées font partie du
 jeu. Les anciens MP3 dont le texte correspond sont réutilisés pour la narration.
+
+Pour régénérer les voix des méga défis, la synthèse Microsoft Edge reçoit les textes fixes des leçons et des fiches
+d'animaux. Le jeu lit ensuite les MP3 fournis.
+
+```sh
+node tools/export-voice.cjs
+python -m pip install edge-tts==7.3.1 imageio-ffmpeg
+python -B tools/generate-voice.py --mega-edge
+```
 
 ### Vérification navigateur
 

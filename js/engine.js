@@ -898,7 +898,7 @@
       "<h2>🔊 Cris d'animaux</h2><p>Vrais enregistrements venant de Wikimedia Commons, utilisés sans modification (seul un extrait est joué). Merci à leurs auteurs :</p><ul>" + rows + "</ul>" +
       "<p><small>Licences : CC0 et domaine public (libres), CC BY (citer l'auteur), CC BY-SA (citer l'auteur, partage dans les mêmes conditions). " +
       "Quand un fichier manque, l'animal garde un cri synthétisé par le jeu.</small></p>" +
-      "<h2>🗣️ Voix et chansons</h2><p>Les quatre compagnons utilisent des voix de synthèse enregistrées avec Piper. Les anciens enregistrements et certaines lectures générées pendant le jeu utilisent les voix de Microsoft Edge ou de l’appareil.</p>" +
+      "<h2>🗣️ Voix et chansons</h2><p>Les quatre compagnons utilisent des voix de synthèse enregistrées avec Piper. Les leçons et les présentations des animaux des méga défis utilisent des voix Microsoft Edge préenregistrées. Les phrases générées en cours de jeu sont lues par le navigateur.</p>" +
       "<p>Les paroles, les mélodies et l’accompagnement des deux comptines ont été composés pour Maths Aventure. Le chant est synthétique.</p>" +
       '<p>Piper utilise les corpus vocaux <a href="https://datashare.ed.ac.uk/handle/10283/2353">SIWIS</a> et <a href="https://www.openslr.org/94/">Multilingual LibriSpeech</a> (CC BY 4.0), ainsi que <a href="https://github.com/marytts/upmc-jessica-data">UPMC Jessica</a> et <a href="https://github.com/marytts/upmc-pierre-data">UPMC Pierre</a> (CC BY-SA 4.0).</p>' +
       "</main></div>";
