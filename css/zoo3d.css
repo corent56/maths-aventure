@@ -1,0 +1,104 @@
+/* ---------- MON PARC EN 3D (js/zoo3d.js) ---------- */
+.z3 { position: fixed; inset: 0; z-index: 300; overflow: hidden; user-select: none; -webkit-user-select: none;
+  background: linear-gradient(#7cc8ff 0%, #bfe6ff 45%, #e6f6ff 70%, #a8dcff 100%); animation: z3In .5s ease-out both; }
+@keyframes z3In { from { opacity: 0; transform: scale(1.04); } }
+.z3-view { position: absolute; inset: 0; perspective: 1000px; perspective-origin: 50% 35%; touch-action: none; cursor: grab; }
+.z3-view:active { cursor: grabbing; }
+.z3-cam { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.z3-cam.anim { transition: transform .7s cubic-bezier(.3,.8,.3,1); }
+.z3-world { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.z3-world * { transform-style: preserve-3d; }
+.z3-world .z3-sign *, .z3-world .z3-sprite *, .z3-world .z3-deco { transform-style: flat; }
+/* le plateau : une île de sable dans l'eau */
+.z3-base { position: absolute; left: -60px; top: -60px; right: -60px; bottom: -60px; border-radius: 80px;
+  background: radial-gradient(#f6e3b0 60%, #e9cf8f); box-shadow: 0 0 0 40px rgba(77,171,247,.55), 0 0 0 120px rgba(116,192,252,.35); }
+/* les espaces */
+.z3-tile { position: absolute; border-radius: 34px; box-shadow: inset 0 0 0 6px rgba(255,255,255,.25), inset 0 -14px 30px rgba(0,0,0,.12); }
+.t-ferme { background: radial-gradient(circle at 30% 30%, #a9e46f, #6cc24a 70%); }
+.t-mare { background: radial-gradient(circle at 30% 30%, #9be29a, #4caf50 70%); }
+.t-foret { background: radial-gradient(circle at 30% 30%, #6fb36a, #2f6f2c 75%); }
+.t-savane { background: radial-gradient(ellipse at 40% 40%, #f3d27a, #d4a24c 75%); }
+.t-jungle { background: radial-gradient(circle at 40% 40%, #4cc65f, #1b6e2e 75%); }
+.t-banquise { background: radial-gradient(circle at 40% 40%, #ffffff, #cfe6ff 75%); }
+.t-ocean { background: #1c7ed6; }
+.t-entree { background: repeating-conic-gradient(from 45deg, #ffe066 0 25%, #fff3bf 0 50%) 0 0 / 80px 80px; }
+.z3-tile.locked { background: repeating-linear-gradient(45deg, #c9a46b 0 26px, #b88f55 26px 52px); filter: saturate(.7); }
+.z3-tile.locked::after { content: ""; position: absolute; inset: 16px; border-radius: 26px; border: 8px dashed #ffd43b; opacity: .8; }
+/* l'eau */
+.z3-water, .z3-sea { position: absolute; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 40% 35%, #a6e3ff, #3fa7ff 70%, #1c7ed6);
+  box-shadow: inset 0 0 0 8px rgba(255,255,255,.6), 0 0 0 10px #c9b27a; }
+.t-banquise .z3-water { background: radial-gradient(circle at 40% 35%, #74c0fc, #1864ab 80%); box-shadow: inset 0 0 0 8px rgba(255,255,255,.8), 0 0 0 10px #fff; }
+.z3-sea { inset: 0; border-radius: 34px; background: linear-gradient(135deg, #4dabf7, #1864ab); box-shadow: inset 0 0 0 14px #f3d9a4, inset 0 0 0 22px rgba(255,255,255,.4); }
+.z3-water i, .z3-sea i { position: absolute; left: 20%; top: 30%; width: 90px; height: 22px; border-radius: 50%; border: 4px solid; border-color: rgba(255,255,255,.7) transparent transparent; animation: encRipple 3s ease-in-out infinite; }
+.z3-water i + i, .z3-sea i + i { left: 55%; top: 62%; animation-delay: 1.4s; }
+.z3-sea i + i + i { left: 30%; top: 75%; animation-delay: .7s; }
+/* les clôtures, debout */
+.z3-side { position: absolute; width: 0; height: 0; }
+.z3-fence { position: absolute; height: 34px; margin-top: -34px; transform-origin: 50% 100%; transform: rotateX(-90deg); pointer-events: none;
+  background: linear-gradient(transparent 6px, #8a5d33 6px, #8a5d33 11px, transparent 11px, transparent 22px, #8a5d33 22px, #8a5d33 27px, transparent 27px),
+    repeating-linear-gradient(90deg, #c98d52 0 10px, transparent 10px 40px); }
+.t-banquise .z3-fence { filter: grayscale(1) brightness(1.8); }
+/* les « images debout » : toujours face à la caméra */
+.z3-bb { position: absolute; width: 0; height: 0; transform: rotateZ(calc(var(--yaw) * -1)) rotateX(calc(var(--tilt) * -1)); }
+.z3-bb > * { position: absolute; bottom: 0; left: 0; transform: translateX(-50%); white-space: nowrap; line-height: 1; }
+.z3-deco { filter: drop-shadow(0 6px 4px rgba(0,0,0,.25)); pointer-events: none; }
+.z3-sign { display: block; padding: 8px 16px; border-radius: 14px; background: #fff8e6; border: 4px solid #8a5d33; color: #5c3d1e; font-size: 26px; font-weight: 900;
+  box-shadow: 0 8px 0 #8a5d33; text-align: center; cursor: pointer; }
+.z3-sign.lock { background: #fff3bf; border-color: #e67700; box-shadow: 0 8px 0 #e67700; }
+.z3-sign small { display: block; font-size: 16px; font-weight: 700; color: #8a5d33; }
+.z3-bb.sign > * { bottom: 6px; }
+/* les animaux */
+.z3-pos { position: absolute; width: 0; height: 0; transition: left var(--t, 1s) linear, top var(--t, 1s) linear; }
+.z3-shadow { position: absolute; left: -26px; top: -10px; width: 52px; height: 20px; border-radius: 50%; background: rgba(0,40,0,.28); pointer-events: none; }
+.z3-pos.wet .z3-shadow { background: none; border: 3px solid rgba(255,255,255,.7); animation: z3Ring 1.6s ease-out infinite; }
+@keyframes z3Ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.z3-sprite { padding: 0; background: none; border: 0; font-size: 64px; line-height: 1; cursor: pointer; }
+.z3-pos.mv-fly .z3-sprite { bottom: 90px; }
+.z3-pos.mv-fly .z3-shadow { transform: scale(.6); opacity: .6; }
+.z3-pos.wet .z3-sprite { bottom: -14px; }
+.z3-dir { display: inline-block; transition: transform .25s; }
+.z3-pos.right .z3-dir { transform: scaleX(-1); }
+.z3-body { display: inline-block; transform-origin: 50% 90%; animation: animBreath 1.6s ease-in-out infinite alternate; filter: drop-shadow(0 4px 2px rgba(0,0,0,.25)); }
+.z3-pos.moving.mv-walk .z3-body { animation: gaitWalk .45s ease-in-out infinite alternate; }
+.z3-pos.moving.mv-gallop .z3-body { animation: gaitGallop .3s ease-in-out infinite; }
+.z3-pos.moving.mv-hop .z3-body { animation: gaitHop .55s cubic-bezier(.3,.7,.4,1) infinite; }
+.z3-pos.mv-swim .z3-body { animation: gaitSwim 1.4s ease-in-out infinite; }
+.z3-pos.mv-fly .z3-body { animation: gaitFly .3s ease-in-out infinite alternate; }
+.z3-pos.moving.mv-slow .z3-body { animation: gaitWalk 1.6s ease-in-out infinite alternate; }
+.z3-pos.moving.mv-roll .z3-body { animation: gaitRoll .7s linear infinite; }
+.z3-pos.moving.mv-wade .z3-body { animation: gaitWade .7s ease-in-out infinite alternate; }
+.z3-pos.moving.mv-waddle .z3-body { animation: gaitWaddle .32s ease-in-out infinite alternate; }
+.z3-pos.sleep .z3-body { animation: actSleep 1.6s ease-in-out infinite alternate; filter: saturate(.7); }
+.z3-pos.hop .z3-body { animation: encHop .6s; }
+.z3-emote { position: absolute; left: 50%; top: -30px; font-size: 32px; font-weight: 900; color: #5a1db8; opacity: 0; transform: translateX(-50%); pointer-events: none; }
+.z3-emote.show { animation: encEmote 1.8s ease-out forwards; }
+/* la nuit : un voile bleu par-dessus (un filtre aplatirait la 3D) */
+.z3-shade { position: absolute; inset: 0; pointer-events: none; }
+.z3-night { background: linear-gradient(#0b1033, #27306b 60%, #1b2a55); }
+.z3-night .z3-shade { background: radial-gradient(circle at 50% 60%, rgba(20,24,80,.25), rgba(10,12,50,.55)); }
+/* les commandes */
+.z3-bar { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: linear-gradient(rgba(138,93,51,.95), rgba(138,93,51,.8)); color: #fff; }
+.z3-bar b { font-size: 20px; }
+.z3-count { flex: 1; font-size: 14px; font-weight: 700; opacity: .9; }
+.z3-ctrl { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.85); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.z3-ctrl button { width: 46px; height: 46px; border-radius: 50%; background: #fff; font-size: 22px; box-shadow: 0 3px 0 #ced4da; }
+.z3-ctrl button[aria-pressed="true"] { background: #ffd43b; }
+.z3-help { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.85); font-weight: 800; font-size: 14px; text-align: center; transition: opacity 1s; pointer-events: none; }
+.z3-help.fade { opacity: 0; }
+.z3-info { position: absolute; right: 12px; top: 64px; width: min(360px, calc(100vw - 24px)); max-height: calc(100vh - 160px); overflow-y: auto; padding: 14px; border-radius: 20px; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.3); text-align: left; animation: z3In .3s both; }
+.z3-info[hidden] { display: none; }
+.z3-x { position: absolute; right: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%; background: #f3ecff; }
+.z3-info-head { display: flex; align-items: center; gap: 10px; padding-right: 40px; }
+.z3-info-head b { font-size: 20px; color: #5a1db8; }
+.z3-info-pic { font-size: 52px; line-height: 1; }
+.z3-info.talking .z3-info-pic { animation: animTalk .2s ease-in-out infinite alternate; }
+.z3-say { min-height: 1.2em; font-weight: 800; color: #5a1db8; }
+.z3-who { display: flex; flex-wrap: wrap; gap: 6px; }
+.z3-who button { font-size: 34px; width: 54px; height: 54px; border-radius: 14px; background: #f1f3f5; }
+@media (max-width: 560px) {
+  .z3-ctrl button { width: 38px; height: 38px; font-size: 18px; }
+  .z3-info { top: auto; bottom: 76px; max-height: 45vh; }
+  .z3-count { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .z3-cam.anim { transition: none; } .z3-pos { transition: none; } }
+.z3-close { width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #5c3d1e; font-size: 22px; font-weight: 900; box-shadow: 0 3px 0 rgba(0,0,0,.25); }

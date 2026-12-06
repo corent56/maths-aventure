@@ -129,7 +129,7 @@ def main():
     try:
         if args.mega_edge:
             mega = [line for line in lines if line.get("engine") == "edge"]
-            if not mega or any(not re.fullmatch(r"mega_(lesson|animal)_[a-z0-9_-]+", line["key"]) for line in mega):
+            if not mega or any(not re.fullmatch(r"mega_(lesson|animal|habitat)_[a-z0-9_-]+", line["key"]) for line in mega):
                 parser.error("Réexporte le catalogue des méga défis avec tools/export-voice.cjs.")
             count = asyncio.run(render_mega(mega, audio, generated))
         else:

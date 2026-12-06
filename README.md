@@ -356,11 +356,19 @@ CM1 pour le CE2). Chaque méga défi se déroule en quatre temps :
      la méthode (je lis, je cherche ce qu'on demande, je calcule étape par étape, je vérifie), surligne la question,
      puis dévoile une étape à la fois en expliquant **pourquoi** on fait ce calcul. Tout est lu à voix haute.
    - **À toi !** : l'enfant résout un autre problème du même modèle, une étape à la fois, en choisissant le résultat
-     de chaque calcul. Après une erreur, il revoit l'explication et le calcul à poser. Après deux erreurs, on lui
-     montre l'étape pour qu'il puisse continuer, sauf la dernière : la réponse finale n'est jamais donnée.
-   - Les explications de chaque étape sont dans `EXPLAIN` (`js/mega.js`).
-4. **🏆 Le méga problème** en plusieurs étapes, dans l'écran de la question bonus (brouillon, coups de pouce,
-   étapes guidées après 3 essais). Il rapporte 50 🪙 (même récompense en CP et en CE2), puis la moitié quand on le rejoue.
+     de chaque calcul. Après une erreur, il revoit l'explication et le calcul à poser. À partir de la deuxième
+     erreur, il reçoit **une méthode** adaptée à l'opération (addition répétée pour une multiplication, avancer
+     jusqu'à la dizaine pour une soustraction, chercher dans la table pour une division…) et il réessaie avec les
+     réponses restantes. Aucun résultat n'est jamais donné.
+   - Les explications de chaque étape sont dans `EXPLAIN` (`js/mega.js`) ou dans `problem.explain`.
+4. **🏆 Le méga problème** en plusieurs étapes, dans l'écran de la question bonus (brouillon, coups de pouce).
+   Il rapporte 50 🪙 (même récompense en CP et en CE2), puis la moitié quand on le rejoue.
+   **Le découpage, pas les résultats.** Le bouton **🧭 Comment découper ?** montre d'abord le plan : combien
+   d'étapes et ce qu'on cherche à chacune (pourquoi on fait ce calcul). Les appuis suivants donnent, étape par
+   étape, **l'opération à poser** (« Les bananes : résultat de l'étape 1 × 3 = ? »), sans jamais écrire le
+   résultat d'un calcul intermédiaire. Après 3 essais faux, tout le découpage s'affiche de la même façon, et
+   l'enfant fait lui-même tous les calculs. Chaque coup de pouce retire un peu de gain. Dans `bonus.js`, `build()`
+   prépare `plan` / `planSay` et `open({ plan: true })` active ce mode (les questions bonus gardent l'ancien).
 
 La première victoire ouvre une caisse : **un nouvel animal** en sort sous les confettis, pousse son cri, fait son
 numéro (tour sur lui-même, saut, danse) et **se présente à voix haute** avec sa **fiche d'identité** : son nom,
@@ -380,9 +388,29 @@ apparaissent, et les animaux dorment plus souvent. Les animaux ont une ombre et 
 bas (effet de profondeur). Ils laissent des traces en bougeant : poussière, bulles, gouttes, flocons pour le manchot.
 **🔍** agrandit l'enclos en grand écran.
 
-**Voix disponibles hors ligne.** Les 96 cartes de leçon des 32 premiers méga défis sont lues par la voix Vivienne de Microsoft Edge. Les
-32 animaux ont chacun quatre répliques préenregistrées, avec une voix et un débit adaptés. Ces 224 MP3 se
-trouvent dans `media/audio/`. Les phrases des animaux s'affichent dans une bulle pendant qu'ils parlent.
+**🏗️ Les espaces du parc.** Sous la liste des méga défis, la section **« Les espaces de ton parc »** propose six
+espaces à construire en plus de la ferme : 🪷 la mare, 🌲 la forêt et la montagne, 🦁 la savane, 🌴 la jungle,
+❄️ la banquise et 🌊 l'océan. Chaque animal appartient à un espace (`HABITATS` dans `js/mega.js`). Un **chantier**
+s'ouvre dès qu'on a accueilli un animal de cet espace. Il faut répondre juste à **8 questions** tirées des
+entraînements des méga défis déjà réussis (une révision). Chaque bonne réponse pose un morceau du décor, et le
+chantier réussi rapporte 30 🪙. Tant que son espace n'est pas construit, un animal vit à la ferme. Ensuite, il
+déménage. Dans l'enclos, des **onglets** (🌾 🦁 ❄️…) passent d'un espace construit à l'autre, chacun avec son
+décor : sable et point d'eau pour la savane, glace pour la banquise, pleine mer pour l'océan… Sauvegarde :
+`state.megas.habitats = { savane: true, … }`.
+
+**🌍 Mon parc en 3D.** Le bouton 🌍 de l'enclos (ou « Visiter mon parc en 3D ») ouvre une **visite en 3D** de tout
+le parc (`js/zoo3d.js`, `css/zoo3d.css`), en CSS 3D, sans bibliothèque. Elle marche hors ligne et sur tablette.
+Le parc est une île : la ferme au centre, les six espaces autour (les chantiers 🚧 tant qu'ils ne sont pas
+construits) et l'entrée « Le parc de <prénom> ». Les animaux, arbres et panneaux sont debout et font toujours face
+à la caméra. Les animaux se promènent dans leur espace, nagent dans l'eau, volent, mangent, dorment la nuit.
+**Glisser** fait tourner le parc et change l'inclinaison. **Pincer à deux doigts** ou la molette zooment. Les
+boutons ⟲ ⟳ ⤒ ⤓ ➕ ➖ font la même chose, 🎥 lance une visite automatique et 🏠 recadre tout le parc. **Toucher
+un espace** zoome dessus et dit qui y vit. **Toucher un animal** ouvre sa fiche et il se présente. Un chantier
+touché propose « 🔨 Aller au chantier ». Au clavier : flèches, + et −, Échap.
+
+**Voix disponibles hors ligne.** Les 156 cartes de leçon des 52 méga défis sont lues par la voix Vivienne de Microsoft Edge. Les
+52 animaux ont chacun quatre répliques préenregistrées, avec une voix et un débit adaptés. Les chantiers ont
+aussi leur accueil et leur bravo enregistrés. Ces 376 MP3 se trouvent dans `media/audio/`. Les phrases des animaux s'affichent dans une bulle pendant qu'ils parlent.
 Les énoncés et les explications construits en cours de jeu utilisent la voix du navigateur.
 
 Chaque animal peut aussi émettre un cri synthétisé (`CRIES`) et bouger la tête pendant sa présentation.
@@ -414,8 +442,7 @@ hippopotame, tigre, raton laveur, castor, chien, coccinelle, blaireau, loup, can
 cochon, escargot, poule, vache, brebis, cheval, souris, abeille, chat, rhinocéros, gorille, lama, paon, aigle,
 bison, requin-baleine, cerf, ourse polaire et crocodile.
 
-Les 20 derniers méga défis n'ont pas encore de voix préenregistrées : leurs leçons et leurs animaux sont lus par
-la voix du navigateur (régénération possible avec `--mega-edge`, voir plus bas). Leurs dessins (figures, cube et
+Les dessins des 20 derniers méga défis (figures, cube et
 pavé, cercle, diagramme en barres) sont en SVG ou en CSS, sans image à télécharger. Dans un énoncé de problème,
 `{R:a}` écrit le nombre `a` en chiffres romains (`js/bonus.js`).
 
@@ -446,6 +473,16 @@ d'animaux. Le jeu lit ensuite les MP3 fournis.
 node tools/export-voice.cjs
 python -m pip install edge-tts==7.3.1 imageio-ffmpeg
 python -B tools/generate-voice.py --mega-edge
+```
+
+Sans Python, `tools/generate-voice-edge.cjs` fait la même chose avec Node. Il produit les mêmes MP3 et les mêmes
+index, et ne génère que les répliques nouvelles ou modifiées. Installer ses deux paquets dans un dossier de travail
+en dehors du jeu :
+
+```sh
+node tools/export-voice.cjs
+npm install --prefix chemin/vers/travail msedge-tts@2.1.1 ffmpeg-static@5.3.0
+NODE_PATH=chemin/vers/travail/node_modules node tools/generate-voice-edge.cjs
 ```
 
 ### Vérification navigateur
@@ -516,7 +553,8 @@ js/config.js         ← TOUT LE CONTENU : profils, niveaux, difficultés, texte
 js/exercises.js      types d'exercices (générateurs de questions)
 js/exercises-plus.js types ajoutés pour tout le programme (fractions, solides, mesures, géométrie…)
 js/bonus.js         question bonus de fin d'étape (problèmes en plusieurs étapes, coffre, brouillon)
-js/mega.js          méga défis (leçon, entraînement, méga problème) et enclos des animaux
+js/mega.js          méga défis (leçon, entraînement, méga problème), chantiers des espaces et enclos des animaux
+js/zoo3d.js         visite du parc en 3D (CSS 3D)
 js/animal-sounds.js  catalogue des vrais cris d'animaux (media/animaux/, crédits dans CREDITS.md)
 js/audio.js          voix off (Web Speech / fichiers / API) + bruitages
 js/engine.js         moteur (ne pas toucher pour ajouter du contenu)

@@ -1321,6 +1321,40 @@ window.MegaDefis = (function () {
   // tous les animaux à gagner (l'animal de chaque méga défi est tiré au hasard parmi ceux qu'on n'a pas encore)
   const ANIMALS = Object.fromEntries(ALL.map((m) => [m.animal.id, m.animal]));
 
+  /* ---------- les ESPACES du parc ----------
+     La ferme est là dès le début. Les autres espaces se gagnent avec un « chantier » : 8 questions
+     des méga défis déjà réussis ; chaque bonne réponse pose un morceau du décor. Un chantier s'ouvre
+     dès qu'on a accueilli un animal de cet espace. Tant que son espace n'est pas construit,
+     l'animal vit à la ferme. */
+  const H_ = (id, e, name, of, pieces, animals, extra) => Object.assign({ id, e, name, of, pieces, animals }, extra || {});
+  const HABITATS = [
+    H_("ferme", "🌾", "La ferme", "de la ferme", ["🛖", "🌳", "🌻", "🚜", "🌾", "🌷", "🪵", "🥕"],
+      ["chien", "coccinelle", "lapin", "cochon", "escargot", "poule", "vache", "mouton", "cheval", "souris", "abeille", "chat"], { base: true }),
+    H_("mare", "🪷", "La mare", "de la mare", ["💧", "🪷", "🌾", "🪵", "🌿", "🪨", "🌼", "🍃"],
+      ["castor", "grenouille", "canard", "flamant"], { water: "pond" }),
+    H_("foret", "🌲", "La forêt et la montagne", "de la forêt", ["🌲", "🏔️", "🍄", "🪵", "🌲", "🌰", "🪨", "🍂"],
+      ["raton", "ecureuil", "tortue", "blaireau", "loup", "chauve-souris", "herisson", "ours", "lama", "aigle", "bison", "cerf"]),
+    H_("savane", "🦁", "La savane", "de la savane", ["🌳", "🌾", "🪨", "💧", "🌿", "🌳", "🍃", "🌺"],
+      ["girafe", "kangourou", "zebre", "chameau", "guepard", "elephant", "lion", "hippo", "rhinoceros", "crocodile"], { water: "pond" }),
+    H_("jungle", "🌴", "La jungle", "de la jungle", ["🌴", "🌿", "🎋", "🍌", "🌺", "🌴", "🪵", "🥥"],
+      ["panda", "paresseux", "koala", "perroquet", "tigre", "gorille", "paon"]),
+    H_("banquise", "❄️", "La banquise", "de la banquise", ["🧊", "❄️", "⛄", "🏔️", "🧊", "💧", "❄️", "🐟"],
+      ["manchot", "phoque", "ours-polaire"], { water: "pond" }),
+    H_("ocean", "🌊", "L'océan", "de l'océan", ["🌊", "🐚", "🪸", "🐠", "🌊", "🪨", "🫧", "🐟"],
+      ["dauphin", "baleine", "pieuvre", "requin"], { water: "full" })
+  ];
+  HABITATS.forEach((h) => {
+    const low = h.name.charAt(0).toLowerCase() + h.name.slice(1);
+    h.intro = "Bienvenue sur le chantier " + h.of + " ! Pour construire " + low + ", réponds à 8 questions des méga défis que tu as réussis. Chaque bonne réponse pose un morceau du décor.";
+    h.win = "Bravo ! " + h.name + " est construite ! Les animaux " + h.of + " vont pouvoir s'y installer.";
+    if (h.id === "ocean") h.win = h.win.replace("est construite", "est construit");
+    if (h.id === "foret") h.win = h.win.replace("est construite", "sont construites");
+  });
+  const HAB = Object.fromEntries(HABITATS.map((h) => [h.id, h]));
+  const HAB_OF = {};
+  HABITATS.forEach((h) => h.animals.forEach((id) => (HAB_OF[id] = h.id)));
+  const HAB_GOAL = 8, HAB_PRIZE = 30;
+
   /* ---------- la voix de chaque animal ----------
      Une voix naturelle différente (France, Belgique, Québec, Suisse) avec son débit et sa hauteur :
      la baleine parle grave et lentement, le perroquet aigu et vite, le paresseux… très… lentement.
@@ -1468,7 +1502,7 @@ window.MegaDefis = (function () {
 
   /* ---------- sauvegarde ---------- */
   const book = () => {
-    const s = H.state(); const b = (s.megas = s.megas || {}); b.done = b.done || {}; b.zoo = b.zoo || [];
+    const s = H.state(); const b = (s.megas = s.megas || {}); b.done = b.done || {}; b.zoo = b.zoo || []; b.habitats = b.habitats || {};
     if (!b.won) { // anciennes sauvegardes : chaque méga défi réussi avait son animal attitré
       b.won = {};
       ALL.forEach((m) => { if (b.done[m.id] > 0 && b.zoo.includes(m.animal.id)) b.won[m.id] = m.animal.id; });
@@ -1500,7 +1534,84 @@ window.MegaDefis = (function () {
           '<span class="mg-steps"><i>📖</i><i>🎯</i><i>🧩</i><i>🏆</i></span>' +
           '<span class="mg-prize">' + (won ? (got ? '✅ <span class="mg-animal">' + got.e + "</span> " + got.name : "✅ Réussi !") : '<span class="mg-mystery">❓</span> Animal mystère · +' + PRIZE[classOf(m)] + " 🪙") + "</span></button>";
       }).join("") + "</div>" +
-      '<button class="pl-link" data-mg="toggle">' + (showAll ? "Voir seulement les méga défis de ma classe" : "👀 Voir aussi les méga défis des autres classes") + "</button></main></div>";
+      '<button class="pl-link" data-mg="toggle">' + (showAll ? "Voir seulement les méga défis de ma classe" : "👀 Voir aussi les méga défis des autres classes") + "</button>" +
+      habitatsHTML(b) + "</main></div>";
+    Enclos.refresh();
+  }
+
+  /* ---------- les chantiers des espaces du parc ---------- */
+  const habAnimals = (h, b) => h.animals.filter((id) => b.zoo.includes(id));
+  const homeOf = (a, b) => { const h = HAB_OF[a.id]; return h && (HAB[h].base || b.habitats[h]) ? h : "ferme"; };
+  function habitatsHTML(b) {
+    return '<section class="hb-sec"><h2>🏗️ Les espaces de ton parc</h2><p class="hb-sub">Construis un espace pour chaque famille d\'animaux ! Un chantier s\'ouvre dès que tu as accueilli un de ses animaux.</p>' +
+      '<div class="hb-list">' + HABITATS.filter((h) => !h.base).map((h, i) => {
+        const got = habAnimals(h, b), built = !!b.habitats[h.id], ready = got.length > 0;
+        return '<button class="hb-card hab-' + h.id + (built ? " built" : ready ? " ready" : " locked") + '" data-hab="' + h.id + '" style="--i:' + i + '"' + (ready || built ? "" : " disabled") + ">" +
+          '<span class="hb-ico">' + h.e + "</span><b>" + h.name + "</b>" +
+          '<span class="hb-who">' + h.animals.map((id) => (b.zoo.includes(id) ? ANIMALS[id].e : "<i>❔</i>")).join("") + "</span>" +
+          '<span class="hb-state">' + (built ? "✅ Construit · 🔁 rejouer le chantier" : ready ? "🔨 Construire : " + HAB_GOAL + " questions · +" + HAB_PRIZE + " 🪙" : "🔒 Accueille d'abord un animal " + h.of) + "</span></button>";
+      }).join("") + '</div><button class="big hb-3d" data-mg="park3d">🌍 Visiter mon parc en 3D</button></section>';
+  }
+  const SLOTS = [[18, 30], [50, 22], [82, 32], [30, 58], [68, 56], [14, 80], [50, 82], [86, 78]];
+  const habSite = (h, n, fresh) => '<div class="hb-site hab-' + h.id + '">' + (h.water ? '<span class="hb-water"></span>' : "") +
+    h.pieces.map((p, i) => '<span class="hb-piece' + (i < n ? " on" : "") + (i === fresh ? " fresh" : "") + '" style="left:' + SLOTS[i][0] + "%;top:" + SLOTS[i][1] + '%">' + (i < n ? p : "▫️") + "</span>").join("") +
+    (n < HAB_GOAL ? '<span class="hb-crane">🏗️</span>' : "") + "</div>";
+  function habSource() { const b = book(), done = ALL.filter((m) => b.done[m.id] > 0); return done.length ? done : MEGAS[H.classe()] || MEGAS.cp; }
+  const habVoice = (h, k) => ({ ...teacher(k === 1 ? h.intro : h.win, k === 1 ? "wonder" : "praise"), key: "mega_habitat_" + h.id + "_" + k });
+  function habitat(id) {
+    cur = { phase: "hab", h: HAB[id], n: 0, q: null, wrong: 0 };
+    habQuestion(true);
+  }
+  function habQuestion(first, fresh) {
+    const h = cur.h;
+    let q, t = 0;
+    do { q = pick(pick(habSource()).practice)(); t++; } while (cur.q && q.q === cur.q.q && t < 10);
+    cur.q = q; cur.wrong = 0;
+    app.innerHTML = '<div class="screen mega-play"><header class="bar"><button class="btn-round" data-mg="list" aria-label="Retour">⬅️</button><div class="title">' + h.e + " Chantier : " + h.name.toLowerCase() + "</div>" + H.coinPill() + "</header>" +
+      '<main class="mg-play"><section class="mg-train hb-train">' + habSite(h, cur.n, fresh) +
+      '<div class="hb-progress"><i style="width:' + (cur.n / HAB_GOAL) * 100 + '%"></i><b>' + cur.n + " / " + HAB_GOAL + " morceaux</b></div>" +
+      '<h2 class="mg-q">' + q.q + "</h2>" + (q.v ? '<div class="mg-visual">' + q.v + "</div>" : "") +
+      '<div class="mg-opts">' + q.options.map((o) => '<button class="mg-opt" data-opt="' + o.replace(/"/g, "&quot;") + '">' + o + "</button>").join("") + "</div>" +
+      '<div class="mg-tip" hidden></div><div class="mg-nav"><button class="ghost" data-mg="say">🔊 Réécouter</button></div></section></main></div>';
+    Snd.speak(first ? [habVoice(h, 1), teacher(plain(q.q))] : [teacher(plain(q.q))]);
+  }
+  function habAnswer(btn) {
+    const q = cur.q;
+    if (btn.disabled) return;
+    if (btn.dataset.opt === q.answer) {
+      btn.classList.add("good");
+      app.querySelectorAll(".mg-opt").forEach((x) => (x.disabled = true));
+      cur.n++;
+      Snd.sfx("correct", Math.min(cur.n, 6));
+      setTimeout(() => Snd.sfx("pop"), 250);
+      if (cur.n >= HAB_GOAL) return setTimeout(() => cur && cur.phase === "hab" && habDone(), 900);
+      Snd.speak(teacher(pick(["Bravo ! Un morceau de plus !", "Juste ! Le chantier avance !", "Bien joué ! On construit !"]), "praise"));
+      return setTimeout(() => cur && cur.phase === "hab" && habQuestion(false, cur.n - 1), 1200);
+    }
+    cur.wrong++;
+    btn.disabled = true; btn.classList.add("bad");
+    Snd.sfx("wrong");
+    const tip = app.querySelector(".mg-tip");
+    tip.hidden = false; tip.innerHTML = "💡 " + q.tip + (cur.wrong >= 2 ? "<br><b>On essaie avec une autre question !</b>" : "");
+    if (cur.wrong >= 2) {
+      app.querySelectorAll(".mg-opt").forEach((x) => (x.disabled = true));
+      Snd.speak([teacher("Pas grave ! " + plain(q.tip), "gentle"), teacher("On essaie avec une autre question.", "gentle")]);
+      return setTimeout(() => cur && cur.phase === "hab" && habQuestion(false), 4200);
+    }
+    Snd.speak(teacher("Presque ! " + plain(q.tip), "gentle"));
+  }
+  function habDone() {
+    const h = cur.h, b = book(), first = !b.habitats[h.id], coins = first ? HAB_PRIZE : Math.round(HAB_PRIZE / 2);
+    b.habitats[h.id] = true; H.addCoins(coins); H.persist();
+    const movers = habAnimals(h, b).map((id) => ANIMALS[id]);
+    cur.phase = "habdone";
+    app.innerHTML = '<div class="screen mega-play"><header class="bar"><button class="btn-round" data-mg="list" aria-label="Retour">⬅️</button><div class="title">' + h.e + " " + h.name + "</div>" + H.coinPill() + "</header>" +
+      '<main class="mg-play"><section class="mg-train hb-train hb-won">' + habSite(h, HAB_GOAL) +
+      '<div class="hb-movers">' + movers.map((a, i) => '<span class="mv-' + a.move + '" style="--i:' + i + '"><span>' + a.e + "</span></span>").join("") + "</div>" +
+      "<h2>🎉 " + h.win + "</h2><p class=\"hb-coins\">+" + coins + " 🪙</p>" +
+      '<div class="mg-nav"><button class="ghost" data-mg="list">⬅️ Retour aux méga défis</button><button class="big" data-mg="park3d" data-focus="' + h.id + '">🌍 Voir mon parc en 3D</button></div></section></main></div>';
+    Snd.sfx("levelup"); setTimeout(() => Snd.sfx("medal"), 500);
+    Snd.speak(habVoice(h, 2));
     Enclos.refresh();
   }
 
@@ -1664,16 +1775,22 @@ window.MegaDefis = (function () {
       tip.innerHTML = "💡 Relis bien : " + (q.why[i] || "") + "<br>Pose le calcul sur ton papier : <b>" + q.hide[i] + "</b>";
       return Snd.speak(teacher("Presque ! " + plain(q.why[i] || "") + " Pose le calcul sur ton papier.", "gentle"));
     }
-    app.querySelectorAll(".mg-opt").forEach((b) => (b.disabled = true));
-    if (i < n - 1) { // étape intermédiaire : on montre le calcul pour pouvoir continuer
-      tip.innerHTML = "👀 Regarde : <b>" + q.steps[i] + "</b><br>Retiens bien ce calcul, on continue avec ce résultat !" +
-        '<div class="mg-nav"><button class="big" data-mg="gnext">Étape suivante ➡️</button></div>';
-      return Snd.speak(teacher("Regarde bien : " + plain(q.steps[i]) + ". On continue avec ce résultat.", "gentle"));
-    }
-    // dernière étape : on ne donne pas la réponse finale
-    tip.innerHTML = "💡 Ce n'est pas grave ! Le dernier calcul, tu le referas dans le méga problème : <b>" + q.hide[i] + "</b>" +
-      '<div class="mg-nav"><button class="ghost" data-mg="guided">🔁 Un autre problème d\'entraînement</button><button class="big" data-mg="final">🏆 Au méga problème</button></div>';
-    Snd.speak(teacher("Ce n'est pas grave. Tu peux t'entraîner sur un autre problème, ou essayer le méga problème.", "gentle"));
+    // 2e erreur et suivantes : jamais le résultat, mais une méthode pour faire ce calcul
+    const how = strategy(cur.m.problem.steps[i][1]);
+    tip.innerHTML = "🧭 <b>Une méthode :</b> " + how + "<br>✏️ Le calcul à poser : <b>" + q.hide[i] + "</b><br><small>Réessaie : il reste " +
+      app.querySelectorAll(".mg-opt:not(:disabled)").length + " réponses possibles.</small>";
+    Snd.speak(teacher(plain(how) + " Réessaie !", "gentle"));
+  }
+  // une méthode de calcul selon l'opération de l'étape (sans donner le résultat)
+  function strategy(expr) {
+    const e = String(expr).replace(/\s/g, "");
+    if (/%/.test(e)) return "Cherche combien de paquets entiers tu peux faire, puis compte ce qui reste en dehors des paquets.";
+    if (/\//.test(e)) return "Diviser, c'est partager en parts égales. Cherche dans la table de multiplication : quel nombre, multiplié par le diviseur, donne le nombre de départ ?";
+    if (/\*(10|100|1000)\b|\b(10|100|1000)\*/.test(e)) return "Multiplier par 10, c'est faire glisser chaque chiffre d'un rang vers la gauche : les unités deviennent des dizaines. Pour 100, de deux rangs.";
+    if (/\*/.test(e)) return "Une multiplication, c'est une addition qui se répète. Si c'est grand, découpe : multiplie d'abord les dizaines, puis les unités, et additionne les deux.";
+    if (/-/.test(e)) return "Pour une soustraction, tu peux avancer depuis le petit nombre jusqu'au grand, par bonds jusqu'à la dizaine ronde, puis par dizaines. Ou pose-la en colonnes, en commençant par les unités.";
+    if (/\+/.test(e)) return "Additionne d'abord les grands rangs (centaines, dizaines), puis les unités, et regroupe. Ou pose l'addition en colonnes sans oublier les retenues.";
+    return "Relis bien l'énoncé : quel nombre de l'énoncé répond à cette étape ?";
   }
 
   /* ---------- le méga problème ---------- */
@@ -1691,7 +1808,7 @@ window.MegaDefis = (function () {
     const m = cur.m, cls = classOf(m), b = book(), first = !(b.done[m.id] > 0), cid = H.cid();
     let won = false, newAnimal = null;
     const ov = window.BonusQuest.open({
-      tpl: m.problem, prize: first ? PRIZE[cls] : Math.round(PRIZE[cls] / 2), cid, cls: "mega",
+      tpl: m.problem, prize: first ? PRIZE[cls] : Math.round(PRIZE[cls] / 2), cid, cls: "mega", plan: true,
       figureHTML: H.figure(cid, "idle"), title: "MÉGA DÉFI", chest: first ? "📦" : "🏆", badge: "🦁 Méga problème · notion de " + m.from,
       introSay: "Méga défi ! Voici un problème de " + m.from + ". Prends un papier et un crayon, et utilise ce que tu viens d'apprendre !",
       winText: "Tu as réussi le méga défi !", winSay: first ? "Incroyable ! Tu as réussi le méga défi ! Écoute… quelque chose bouge dans la caisse !" : "Encore réussi ! Tu es un champion des méga défis !",
@@ -1754,34 +1871,44 @@ window.MegaDefis = (function () {
     const host = document.createElement("aside");
     host.className = "enclos";
     host.setAttribute("aria-label", "Mon enclos");
-    let key = "", open = true, big = false, timer = null, info = null, lastCry = 0;
+    let key = "", open = true, big = false, timer = null, info = null, lastCry = 0, tab = "ferme";
     try { const v = localStorage.getItem("ma-enclos-open"); open = v === null ? window.innerWidth > 760 : v === "1"; } catch (e) { open = window.innerWidth > 760; }
     const SHOW_ON = ".screen.home, .screen.map, .screen.megas, .screen.trophies, .screen.flame-modes";
     const SPEED = { walk: 9, gallop: 4, hop: 5, swim: 6, fly: 4, slow: 30, roll: 7, wade: 12, waddle: 14 }; // centièmes de seconde par % parcouru
     const TRAIL = { walk: "💨", gallop: "💨", hop: "💨", roll: "💨", waddle: "❄️", wade: "💧", swim: "🫧", fly: "✨", slow: "🍃" };
     const night = () => { const h = new Date().getHours(); return h >= 20 || h < 7; };
-    const zoneOf = (a, water) => a.move === "swim" ? { x: [70, 93], y: [62, 90] } : a.move === "fly" ? { x: [8, 92], y: [22, 55] } :
+    const zoneOf = (a, water) => water === "full" ? (a.move === "fly" ? { x: [8, 92], y: [22, 45] } : { x: [8, 92], y: [40, 90] }) :
+      a.move === "swim" ? { x: [70, 93], y: [62, 90] } : a.move === "fly" ? { x: [8, 92], y: [22, 55] } :
       a.move === "slow" ? { x: [6, 30], y: [40, 66] } : { x: [8, water ? 60 : 92], y: [42, 88] };
     const depth = (el, y) => { el.style.setProperty("--s", (0.7 + y * 0.0065).toFixed(3)); el.style.zIndex = 2 + Math.round(y); };
-    const animals = () => book().zoo.map((id) => ANIMALS[id]).filter(Boolean);
+    // les animaux de l'espace affiché (ceux dont l'espace n'est pas construit vivent à la ferme)
+    const animals = () => { const b = book(); return b.zoo.map((id) => ANIMALS[id]).filter((a) => a && homeOf(a, b) === tab); };
+    const waterOf = (zoo) => (tab === "ferme" ? zoo.some((a) => a.water) : HAB[tab].water || false);
+    // le décor des espaces construits : les morceaux posés pendant le chantier
+    const DECO_AT = [[4, 22, 44], [30, 16, 30], [62, 14, 34], [86, 30, 22], [14, 70, 20], [44, 92, 16], [74, 88, 18], [24, 46, 16]];
+    const habDeco = (h) => h.pieces.map((p, i) => '<div class="enc-hdeco" style="left:' + DECO_AT[i][0] + "%;top:" + DECO_AT[i][1] + "%;font-size:" + DECO_AT[i][2] + "px;z-index:" + (2 + DECO_AT[i][1]) + '">' + p + "</div>").join("");
     function render() {
       if (!H) return;
-      const b = book(), zoo = animals(), water = zoo.some((a) => a.water), n = night();
+      const b = book();
+      const tabs = HABITATS.filter((h) => h.base || b.habitats[h.id]);
+      if (!tabs.some((h) => h.id === tab)) tab = "ferme";
+      const zoo = animals(), water = waterOf(zoo), n = night(), farm = tab === "ferme";
       host.classList.toggle("closed", !open);
       host.classList.toggle("big", big && open);
       host.classList.toggle("night", n);
-      host.innerHTML = '<div class="enc-head"><button class="enc-toggle" data-enc="toggle" aria-expanded="' + open + '"><span>🐾 Mon enclos</span><b>' + zoo.length + " / " + ALL.length + "</b><i>" + (open ? "▾" : "▸") + "</i></button>" +
-        (open ? '<button class="enc-zoom" data-enc="zoom" aria-label="' + (big ? "Réduire l'enclos" : "Agrandir l'enclos") + '">' + (big ? "↘️" : "🔍") + "</button>" : "") + "</div>" +
-        '<div class="enc-pen' + (water ? " pond" : "") + '">' +
+      host.innerHTML = '<div class="enc-head"><button class="enc-toggle" data-enc="toggle" aria-expanded="' + open + '"><span>🐾 Mon enclos</span><b>' + b.zoo.length + " / " + ALL.length + "</b><i>" + (open ? "▾" : "▸") + "</i></button>" +
+        (open ? '<button class="enc-zoom" data-enc="3d" aria-label="Visiter mon parc en 3D">🌍</button><button class="enc-zoom" data-enc="zoom" aria-label="' + (big ? "Réduire l'enclos" : "Agrandir l'enclos") + '">' + (big ? "↘️" : "🔍") + "</button>" : "") + "</div>" +
+        (open && tabs.length > 1 ? '<div class="enc-tabs" role="tablist">' + tabs.map((h) => '<button role="tab" aria-selected="' + (h.id === tab) + '" data-enc-tab="' + h.id + '" title="' + h.name + '">' + h.e + "</button>").join("") + "</div>" : "") +
+        '<div class="enc-pen hab-' + tab + (water ? " pond" : "") + (water === "full" ? " sea" : "") + '">' +
         '<div class="enc-hills"></div>' + (n ? '<div class="enc-moon">🌙</div><div class="enc-stars">✦ ✧ ✦ ✧ ✦</div>' : '<div class="enc-sun">☀️</div><div class="enc-cloud">☁️</div><div class="enc-cloud c2">☁️</div>') +
-        '<div class="enc-path"></div>' + (water ? '<div class="enc-water"><i></i><i></i><span class="enc-lily">🪷</span></div>' : "") +
-        '<div class="enc-tree">🌳</div><div class="enc-tree t2">🌴</div><div class="enc-hut">🛖</div><div class="enc-rock">🪨</div><div class="enc-deco d1">🌼</div><div class="enc-deco d2">🌷</div><div class="enc-deco d3">🍄</div><div class="enc-deco d4">🌱</div>' +
+        (farm ? '<div class="enc-path"></div>' : "") + (water === "full" ? '<div class="enc-sea"><i></i><i></i></div>' : water ? '<div class="enc-water"><i></i><i></i>' + (tab === "banquise" ? "" : '<span class="enc-lily">🪷</span>') + "</div>" : "") +
+        (farm ? '<div class="enc-tree">🌳</div><div class="enc-tree t2">🌴</div><div class="enc-hut">🛖</div><div class="enc-rock">🪨</div><div class="enc-deco d1">🌼</div><div class="enc-deco d2">🌷</div><div class="enc-deco d3">🍄</div><div class="enc-deco d4">🌱</div>' : habDeco(HAB[tab])) +
         (n ? '<div class="enc-firefly">✨</div>' : '<div class="enc-butterfly">🦋</div><div class="enc-butterfly b2">🦋</div>') +
         (zoo.length ? zoo.map((a, i) => {
           const z = zoneOf(a, water), x = z.x[0] + ((i * 37) % (z.x[1] - z.x[0])), y = z.y[0] + ((i * 23) % (z.y[1] - z.y[0]));
           return '<button class="enc-animal mv-' + a.move + (a.id === b.fresh ? " fresh" : "") + '" data-enc-animal="' + a.id + '" style="left:' + x + "%;top:" + y + "%;--s:" + (0.7 + y * 0.0065).toFixed(3) + ";z-index:" + (2 + Math.round(y)) + '" aria-label="' + a.name + '">' +
             '<span class="enc-shadow"></span><span class="enc-dir"><span class="enc-body">' + a.e + '</span></span><span class="enc-emote"></span></button>';
-        }).join("") : '<p class="enc-empty">Réussis un <b>méga défi</b> pour accueillir ton premier animal !</p>') +
+        }).join("") : (b.zoo.length ? '<p class="enc-empty">Tous tes animaux vivent dans leurs espaces ! Touche les onglets pour leur rendre visite.</p>' : '<p class="enc-empty">Réussis un <b>méga défi</b> pour accueillir ton premier animal !</p>')) +
         '</div><div class="enc-fence"></div><div class="enc-info" hidden></div>';
       if (b.fresh) { const id = b.fresh; delete b.fresh; H.persist(); setTimeout(() => { const el = host.querySelector('[data-enc-animal="' + id + '"]'); if (el) el.classList.remove("fresh"); }, 2600); }
       startLife();
@@ -1828,7 +1955,7 @@ window.MegaDefis = (function () {
     const dist = (p, q) => Math.hypot(parseFloat(p.style.left) - parseFloat(q.style.left), parseFloat(p.style.top) - parseFloat(q.style.top));
     function life() {
       if (!host.isConnected || !open) return;
-      const zoo = animals(), water = zoo.some((a) => a.water), now = Date.now(), n = night();
+      const zoo = animals(), water = waterOf(zoo), now = Date.now(), n = night();
       const els = [...host.querySelectorAll(".enc-animal")];
       els.forEach((el) => {
         const a = zoo.find((x) => x.id === el.dataset.encAnimal);
@@ -1877,13 +2004,15 @@ window.MegaDefis = (function () {
       document.body.classList.toggle("enclos-closed", !open);
       if (!vis) { if (host.isConnected) { host.remove(); clearInterval(timer); } return; }
       if (!host.isConnected) { document.body.appendChild(host); startLife(); }
-      const b = book(), k = ((window.Players.current() || {}).id || "") + ":" + b.zoo.join(",") + ":" + open + ":" + big + ":" + night();
+      const b = book(), k = ((window.Players.current() || {}).id || "") + ":" + b.zoo.join(",") + ":" + open + ":" + big + ":" + night() + ":" + tab + ":" + Object.keys(b.habitats).join(",");
       if (k !== key) { key = k; render(); }
     }
     host.addEventListener("click", (e) => {
       const t = e.target.closest("button");
       if (!t) return;
       if (t.dataset.enc === "toggle") { open = !open; if (!open) big = false; try { localStorage.setItem("ma-enclos-open", open ? "1" : "0"); } catch (err) {} key = ""; Snd.sfx("tap"); return refresh(); }
+      if (t.dataset.encTab) { tab = t.dataset.encTab; key = ""; Snd.sfx("pop"); return refresh(); }
+      if (t.dataset.enc === "3d") { Snd.sfx("rise"); return window.Zoo3D && window.Zoo3D.open(tab === "ferme" ? "" : tab); }
       if (t.dataset.enc === "zoom") { big = !big; key = ""; Snd.sfx(big ? "rise" : "pop"); return refresh(); }
       if (t.dataset.enc === "close") { host.querySelector(".enc-info").hidden = true; info = null; talkId++; Snd.stop(); return Snd.sfx("pop"); }
       if (t.dataset.enc === "hear") { const a = ANIMALS[info]; return a && (Snd.stop(), present(a)); }
@@ -1910,6 +2039,9 @@ window.MegaDefis = (function () {
     if (b.dataset.mega) { cur = { m: byId[b.dataset.mega], ok: 0, q: null }; Snd.sfx("tap"); return lesson(0); }
     if (b.dataset.opt !== undefined && cur && cur.phase === "practice") return answer(b);
     if (b.dataset.opt !== undefined && cur && cur.phase === "guided") return guidedAnswer(b);
+    if (b.dataset.opt !== undefined && cur && cur.phase === "hab") return habAnswer(b);
+    if (b.dataset.hab) { Snd.sfx("levelup"); return habitat(b.dataset.hab); }
+    if (b.dataset.mg === "park3d") { Snd.sfx("rise"); return window.Zoo3D && window.Zoo3D.open(b.dataset.focus); }
     switch (b.dataset.mg) {
       case "list": Snd.sfx("tap"); return show();
       case "toggle": showAll = !showAll; Snd.sfx("tap"); return show();
@@ -1938,7 +2070,18 @@ window.MegaDefis = (function () {
   return {
     init(hooks) { H = hooks; Enclos.refresh(); },
     show, MEGAS, ALL, byId, PRIZE, current: () => cur,
-    voiceLines: () => ALL.flatMap((m) => m.lesson.map((_, i) => lessonVoice(m, i)).concat(intro(m.animal))),
+    voiceLines: () => ALL.flatMap((m) => m.lesson.map((_, i) => lessonVoice(m, i)).concat(intro(m.animal)))
+      .concat(HABITATS.filter((h) => !h.base).flatMap((h) => [habVoice(h, 1), habVoice(h, 2)])),
+    // pour la visite en 3D (js/zoo3d.js)
+    park: {
+      HABITATS, HAB, ANIMALS, card, intro, cry, firstName,
+      state: () => { const b = book(); return { zoo: b.zoo.slice(), built: Object.assign({}, b.habitats), fresh: b.fresh }; },
+      homeOf: (a) => homeOf(a, book()),
+      talk: (a, bubble, host) => talk(a, intro(a), bubble, host),
+      stopTalk: () => { talkId++; Snd.stop(); },
+      ready: () => !!H
+    },
+    openHabitat: (id) => H && HAB[id] && habitat(id),
     refresh: () => Enclos.refresh()
   };
 })();

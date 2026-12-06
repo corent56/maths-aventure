@@ -102,3 +102,9 @@
 .guide li { margin: 3px 0; font-weight: 800; animation: bq-step-in .45s cubic-bezier(.2,1.4,.4,1) both; }
 .reward-card .bonus-btn, .bonus-btn { flex: 0 0 auto; min-height: 70px; height: auto; line-height: 1.2; white-space: normal; }
 .bonus-btn > span:last-child { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+/* méga défis : le découpage du problème, sans les résultats */
+.bq-plan-head { margin: 0 0 2px; font-weight: 800; font-size: 15px; color: #5f3dc4; text-align: left; }
+.bq-steps li.plan { background: #f3f0ff; border-left: 6px solid #845ef7; font-weight: 700; }
+.bq-why { display: inline; }
+.bq-calc { display: block; margin-top: 5px; padding: 4px 8px; background: #fff; border: 2px dashed #b197fc; border-radius: 10px; font-weight: 800; animation: bq-step-in .45s cubic-bezier(.2,1.4,.4,1) both; }
+.bq-ref { display: inline-block; padding: 0 6px; border-radius: 8px; background: #e5dbff; color: #5f3dc4; font-size: .85em; white-space: nowrap; }

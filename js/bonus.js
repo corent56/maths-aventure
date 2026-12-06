@@ -128,6 +128,11 @@ window.BonusQuest = (function () {
   // {R:a} : le nombre a en chiffres romains (méga défi des chiffres romains)
   const roman = (n) => { if (typeof n !== "number") return n; let s = ""; [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].forEach(([v, r]) => { while (n >= v) { s += r; n -= v; } }); return s; };
   const fill = (s, v) => String(s).replace(/\{(R:)?(\w+)\}/g, (m, r, k) => (k in v ? (r ? roman(v[k]) : nf(v[k])) : m));
+  const planVals = (v, n, j, ref) => {
+    const o = Object.assign({}, v);
+    for (let k = 1; k <= n; k++) o["s" + k] = k - 1 < j ? ref(k) : k - 1 === j ? "?" : "…";
+    return o;
+  };
   function build(tpl) {
     for (let i = 0; i < 400; i++) {
       const v = {};
@@ -143,6 +148,9 @@ window.BonusQuest = (function () {
         // pour s'entraîner étape par étape (méga défis) : le résultat de chaque étape, chaque étape avec son résultat caché, et pourquoi on la fait
         vals: tpl.steps.map((_, j) => v["s" + (j + 1)]),
         hide: tpl.steps.map(([s], j) => fill(s, Object.assign({}, v, { ["s" + (j + 1)]: "?" }))),
+        // le découpage sans aucun résultat : les résultats des étapes d'avant deviennent « résultat de l'étape k »
+        plan: tpl.steps.map(([s], j) => fill(s, planVals(v, tpl.steps.length, j, (k) => '<b class="bq-ref">résultat de l\'étape ' + k + "</b>"))),
+        planSay: tpl.steps.map(([s], j) => fill(s, planVals(v, tpl.steps.length, j, (k) => "le résultat de l'étape " + k))),
         why: (tpl.explain || []).map((s) => fill(s, v)) };
     }
     return null;
@@ -271,6 +279,7 @@ window.BonusQuest = (function () {
       coinRain($(".bq-prize"), 26);
       const fig = $(".bq-buddy .dragon");
       if (fig && window.Celebrate) window.Celebrate.dance(fig, opts.cid, 0, false);
+      if (planMode) { $(".bq-steps").innerHTML = ""; hints = 0; }
       const lastLi = ov.querySelector(".bq-steps li.last");
       if (lastLi) { lastLi.className = "solved"; lastLi.innerHTML = '<span class="bq-n">Étape ' + q.steps.length + "</span> " + q.steps[q.steps.length - 1]; }
       q.steps.forEach((s, i) => { if (i >= hints) setTimeout(() => ov.isConnected && showStep(i, "solved"), 500 + (i - hints) * 450); });
@@ -281,7 +290,55 @@ window.BonusQuest = (function () {
       Snd.speak({ text: (opts.winSay || "Incroyable ! Tu as résolu la question bonus !") + " Tu gagnes " + prize + " pièces !", speaker: opts.cid, mood: "praise" });
     }
     let guided = false;
+    /* ----- mode « découpage » (méga défis) : on explique comment découper le problème,
+       étape par étape, sans jamais donner le résultat d'un calcul intermédiaire ----- */
+    const planMode = !!(opts.plan && q.plan && q.why && q.why.length === q.steps.length);
+    if (planMode) $('[data-bq="hint"]').innerHTML = "🧭 Comment découper ?";
+    const planLi = (i) => ov.querySelector('.bq-steps li[data-i="' + i + '"]');
+    function showPlan() {
+      const list = $(".bq-steps");
+      list.innerHTML = '<p class="bq-plan-head">🧭 Ce problème se fait en <b>' + q.steps.length + " étapes</b>. Fais chaque calcul sur ton papier :</p>" +
+        q.why.map((w, i) => '<li class="plan" data-i="' + i + '"><span class="bq-n">Étape ' + (i + 1) + '</span> <span class="bq-why">' + w + "</span></li>").join("");
+    }
+    function showCalc(i) {
+      const li = planLi(i);
+      if (!li || li.querySelector(".bq-calc")) return;
+      const c = document.createElement("span");
+      c.className = "bq-calc";
+      c.innerHTML = "✏️ " + q.plan[i].replace(/= \?/, '= <b class="bq-q">?</b>');
+      li.appendChild(c);
+    }
+    const calcSay = (i) => "Étape " + (i + 1) + ". " + say(q.planSay[i]);
+    function planHint(b) {
+      const n = q.steps.length;
+      if (hints === 0) {
+        showPlan(); hints = 1;
+        Snd.speak([{ text: "Voici comment découper le problème. Il y a " + n + " étapes.", speaker: opts.cid, mood: "gentle" }]
+          .concat(q.why.map((w, i) => ({ text: "Étape " + (i + 1) + ". " + w, mood: "gentle" }))));
+        b.innerHTML = "✏️ Le calcul de l'étape 1";
+      } else {
+        const i = hints - 1;
+        showCalc(i); hints++;
+        Snd.speak({ text: calcSay(i) + ". C'est toi qui fais le calcul !", speaker: opts.cid, mood: "gentle" });
+        if (hints <= n) b.innerHTML = "✏️ Le calcul de l'étape " + hints;
+        else b.disabled = true;
+      }
+      setPrize(Math.max(Math.round(base * 0.4), prize - Math.round(base * 0.12)));
+      Snd.sfx("sparkle");
+    }
+    function planGuide() {
+      guided = true;
+      if (hints === 0) showPlan();
+      q.steps.forEach((_, i) => setTimeout(() => ov.isConnected && showCalc(i), 300 + i * 500));
+      hints = q.steps.length + 1;
+      setPrize(Math.max(3, Math.round(base * 0.3)));
+      const hb = ov.querySelector('[data-bq="hint"]'); if (hb) hb.disabled = true;
+      $(".bq-tries").textContent = "Voici comment découper le problème. Les calculs, c'est toi qui les fais, une étape après l'autre !";
+      Snd.speak([{ text: "On va découper le problème ensemble. Je te dis quoi calculer, et c'est toi qui calcules !", speaker: opts.cid, mood: "gentle" }]
+        .concat(q.steps.map((_, i) => ({ text: calcSay(i), mood: "gentle" }))));
+    }
     function guide() {
+      if (planMode) return planGuide();
       guided = true;
       $(".bq-steps").innerHTML = "";
       hints = q.steps.length;
@@ -331,6 +388,7 @@ window.BonusQuest = (function () {
       switch (b.dataset.bq) {
         case "listen": return speakProblem();
         case "hint":
+          if (planMode) { if (!over && hints <= q.steps.length) planHint(b); return; }
           if (over || hints >= q.steps.length - 1) { b.disabled = true; return; }
           showStep(hints++, "hint");
           setPrize(Math.max(Math.round(base * 0.4), prize - Math.round(base * 0.2)));

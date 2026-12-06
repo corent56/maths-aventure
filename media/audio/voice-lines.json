@@ -4285,6 +4285,706 @@
     "pitch": 6
   },
   {
+    "key": "mega_lesson_mega-cp-doubles_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : doubles et moitiés. Le double d'un nombre, c'est ce nombre ajouté à lui-même. Le double de sept, c'est sept plus sept : quatorze.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-doubles_2",
+    "text": "La moitié, c'est partager en deux parts égales. La moitié de douze, c'est six, car six plus six font douze.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-doubles_3",
+    "text": "Pour doubler trente-quatre, on double les dizaines puis les unités : soixante plus huit, soixante-huit.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_lapin_1",
+    "text": "Coucou, je suis Lulu ! Quand je trouve des carottes, j'en garde la moitié pour l'hiver.",
+    "mood": "wonder",
+    "speaker": "lapin",
+    "engine": "edge",
+    "voice": "fr-FR-EloiseNeural",
+    "rate": 14,
+    "pitch": 14
+  },
+  {
+    "key": "mega_animal_lapin_2",
+    "text": "Je suis une lapine de garenne. Mon habitat ? Les prairies et les lisières des bois d'Europe.",
+    "mood": "instruction",
+    "speaker": "lapin",
+    "engine": "edge",
+    "voice": "fr-FR-EloiseNeural",
+    "rate": 7,
+    "pitch": 11
+  },
+  {
+    "key": "mega_animal_lapin_3",
+    "text": "Ce que je mange ? De l'herbe, des feuilles et des racines.",
+    "mood": "instruction",
+    "speaker": "lapin",
+    "engine": "edge",
+    "voice": "fr-FR-EloiseNeural",
+    "rate": 7,
+    "pitch": 11
+  },
+  {
+    "key": "mega_animal_lapin_4",
+    "text": "Le savais-tu ? Mes longues oreilles tournent comme des antennes pour entendre les dangers. Et mes dents de devant poussent toute ma vie !",
+    "mood": "instruction",
+    "speaker": "lapin",
+    "engine": "edge",
+    "voice": "fr-FR-EloiseNeural",
+    "rate": 7,
+    "pitch": 11
+  },
+  {
+    "key": "mega_lesson_mega-cp-figures_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les figures planes. Le carré a quatre côtés de la même longueur et quatre angles droits.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-figures_2",
+    "text": "Le rectangle a aussi quatre angles droits. Ses côtés opposés ont la même longueur : deux longueurs et deux largeurs.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-figures_3",
+    "text": "Le triangle a trois côtés. Le pentagone en a cinq, l'hexagone six. Le cercle, lui, n'a aucun côté droit.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_cochon_1",
+    "text": "Groin ! Je suis Pépin. Avec mes bâtonnets, je construis des carrés, des rectangles et des triangles.",
+    "mood": "wonder",
+    "speaker": "cochon",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": 3,
+    "pitch": 1
+  },
+  {
+    "key": "mega_animal_cochon_2",
+    "text": "Je suis un cochon. Mon habitat ? La ferme, où je me roule dans la boue pour me rafraîchir.",
+    "mood": "instruction",
+    "speaker": "cochon",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -4,
+    "pitch": -2
+  },
+  {
+    "key": "mega_animal_cochon_3",
+    "text": "Ce que je mange ? Des céréales, des légumes et des fruits.",
+    "mood": "instruction",
+    "speaker": "cochon",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -4,
+    "pitch": -2
+  },
+  {
+    "key": "mega_animal_cochon_4",
+    "text": "Le savais-tu ? Je suis très intelligent : je reconnais mon nom ! Mon groin sent les odeurs cachées sous la terre.",
+    "mood": "instruction",
+    "speaker": "cochon",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -4,
+    "pitch": -2
+  },
+  {
+    "key": "mega_lesson_mega-cp-suites_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : compter de 2 en 2, de 5 en 5…. On avance de cinq à chaque fois : cinq, dix, quinze, vingt, vingt-cinq.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-suites_2",
+    "text": "De dix en dix, seul le chiffre des dizaines change : trente-quatre, quarante-quatre, cinquante-quatre.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-suites_3",
+    "text": "De cent en cent, c'est le chiffre des centaines qui change : deux cent cinquante, trois cent cinquante, quatre cent cinquante.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_escargot_1",
+    "text": "Bonjour… je suis Gaston. Je ne vais pas vite, mais je compte mes pas de dix en dix !",
+    "mood": "wonder",
+    "speaker": "escargot",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": 1
+  },
+  {
+    "key": "mega_animal_escargot_2",
+    "text": "Je suis un escargot de Bourgogne. Mon habitat ? Les jardins et les bois humides de France.",
+    "mood": "instruction",
+    "speaker": "escargot",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -19,
+    "pitch": -2
+  },
+  {
+    "key": "mega_animal_escargot_3",
+    "text": "Ce que je mange ? Des feuilles et des plantes tendres.",
+    "mood": "instruction",
+    "speaker": "escargot",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -19,
+    "pitch": -2
+  },
+  {
+    "key": "mega_animal_escargot_4",
+    "text": "Le savais-tu ? Je transporte ma maison sur mon dos : ma coquille grandit avec moi. Ma bave m'aide à glisser, même sur une lame de couteau !",
+    "mood": "instruction",
+    "speaker": "escargot",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -19,
+    "pitch": -2
+  },
+  {
+    "key": "mega_lesson_mega-cp-calendrier_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : jours, semaines et mois. Une semaine a sept jours : lundi, mardi, mercredi, jeudi, vendredi, samedi et dimanche.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-calendrier_2",
+    "text": "Une année a douze mois, de janvier à décembre.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-calendrier_3",
+    "text": "Deux semaines et trois jours, c'est sept plus sept plus trois : dix-sept jours.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_poule_1",
+    "text": "Cot cot ! Je suis Cocotte. Je ponds un œuf chaque jour, alors je connais le calendrier par cœur !",
+    "mood": "wonder",
+    "speaker": "poule",
+    "engine": "edge",
+    "voice": "fr-CA-SylvieNeural",
+    "rate": 13,
+    "pitch": 13
+  },
+  {
+    "key": "mega_animal_poule_2",
+    "text": "Je suis une poule. Mon habitat ? La basse-cour de la ferme.",
+    "mood": "instruction",
+    "speaker": "poule",
+    "engine": "edge",
+    "voice": "fr-CA-SylvieNeural",
+    "rate": 6,
+    "pitch": 10
+  },
+  {
+    "key": "mega_animal_poule_3",
+    "text": "Ce que je mange ? Des graines, des vers et des restes de légumes.",
+    "mood": "instruction",
+    "speaker": "poule",
+    "engine": "edge",
+    "voice": "fr-CA-SylvieNeural",
+    "rate": 6,
+    "pitch": 10
+  },
+  {
+    "key": "mega_animal_poule_4",
+    "text": "Le savais-tu ? Je peux pondre presque un œuf par jour. J'avale aussi de petits cailloux : ils m'aident à écraser les graines dans mon ventre.",
+    "mood": "instruction",
+    "speaker": "poule",
+    "engine": "edge",
+    "voice": "fr-CA-SylvieNeural",
+    "rate": 6,
+    "pitch": 10
+  },
+  {
+    "key": "mega_lesson_mega-cp-tables34_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : les tables de 3 et de 4. Compter de trois en trois : trois, six, neuf, douze, quinze, dix-huit…",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-tables34_2",
+    "text": "La table de quatre, c'est le double de la table de deux : quatre, huit, douze, seize…",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-tables34_3",
+    "text": "Quatre rangées de trois vaches, c'est quatre fois trois : douze vaches.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_vache_1",
+    "text": "Meuh ! Je suis Marguerite. Je range mes seaux de lait par trois et par quatre.",
+    "mood": "wonder",
+    "speaker": "vache",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -5,
+    "pitch": -1
+  },
+  {
+    "key": "mega_animal_vache_2",
+    "text": "Je suis une vache. Mon habitat ? Les prés et les étables de la ferme.",
+    "mood": "instruction",
+    "speaker": "vache",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -4
+  },
+  {
+    "key": "mega_animal_vache_3",
+    "text": "Ce que je mange ? De l'herbe et du foin, plus de 50 kilos par jour.",
+    "mood": "instruction",
+    "speaker": "vache",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -4
+  },
+  {
+    "key": "mega_animal_vache_4",
+    "text": "Le savais-tu ? Mon estomac a quatre parties ! Je mâche mon herbe, je l'avale, puis je la fais remonter pour la remâcher : on dit que je rumine.",
+    "mood": "instruction",
+    "speaker": "vache",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -4
+  },
+  {
+    "key": "mega_lesson_mega-cp-centaines_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : calculer avec les centaines. Trois cents plus quatre cents, c'est trois centaines plus quatre centaines : sept centaines, sept cents.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-centaines_2",
+    "text": "Huit cents moins cinq cents, c'est huit centaines moins cinq centaines : trois centaines, trois cents.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-centaines_3",
+    "text": "Deux cent quarante plus trente : on ajoute trois dizaines aux quatre dizaines. Ça fait deux cent soixante-dix.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_mouton_1",
+    "text": "Bêêê ! Je suis Frisette. Ma laine se pèse par centaines de grammes !",
+    "mood": "wonder",
+    "speaker": "mouton",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": 3,
+    "pitch": 8
+  },
+  {
+    "key": "mega_animal_mouton_2",
+    "text": "Je suis une brebis. Mon habitat ? Les prés et les montagnes, avec mon troupeau.",
+    "mood": "instruction",
+    "speaker": "mouton",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -4,
+    "pitch": 5
+  },
+  {
+    "key": "mega_animal_mouton_3",
+    "text": "Ce que je mange ? De l'herbe et du foin.",
+    "mood": "instruction",
+    "speaker": "mouton",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -4,
+    "pitch": 5
+  },
+  {
+    "key": "mega_animal_mouton_4",
+    "text": "Le savais-tu ? Ma laine pousse toute l'année. Une fois par an, on me tond pour me rafraîchir, et ma laine sert à tricoter des pulls.",
+    "mood": "instruction",
+    "speaker": "mouton",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -4,
+    "pitch": 5
+  },
+  {
+    "key": "mega_lesson_mega-cp-ecart_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : combien de plus, combien de moins ?. Caramel a douze pommes, Pompon en a huit. L'écart, c'est douze moins huit : Caramel en a quatre de plus.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-ecart_2",
+    "text": "Pompon a cinq pommes de plus que Caramel, qui en a huit. Pompon en a donc huit plus cinq : treize.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-ecart_3",
+    "text": "Lili a trois pommes de moins que Caramel, qui en a huit. Elle en a huit moins trois : cinq.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_cheval_1",
+    "text": "Hiii ! Je suis Caramel. Je saute plus d'obstacles que mes amis… mais combien de plus ?",
+    "mood": "wonder",
+    "speaker": "cheval",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": 9,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_cheval_2",
+    "text": "Je suis un cheval. Mon habitat ? Les prés et les écuries.",
+    "mood": "instruction",
+    "speaker": "cheval",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": 2,
+    "pitch": 0
+  },
+  {
+    "key": "mega_animal_cheval_3",
+    "text": "Ce que je mange ? De l'herbe, du foin et des carottes.",
+    "mood": "instruction",
+    "speaker": "cheval",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": 2,
+    "pitch": 0
+  },
+  {
+    "key": "mega_animal_cheval_4",
+    "text": "Le savais-tu ? Je peux dormir debout ! Mes yeux, sur les côtés de ma tête, voient presque tout autour de moi.",
+    "mood": "instruction",
+    "speaker": "cheval",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": 2,
+    "pitch": 0
+  },
+  {
+    "key": "mega_lesson_mega-cp-solides_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : cubes et pavés. Un cube a six faces. Ce sont six carrés tous pareils, comme sur un dé.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-solides_2",
+    "text": "Les arêtes sont les bords, là où deux faces se touchent. Les sommets sont les coins. Un cube a douze arêtes et huit sommets.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-solides_3",
+    "text": "Le pavé ressemble à une boîte à chaussures. Il a six faces rectangulaires, douze arêtes et huit sommets, comme le cube.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_souris_1",
+    "text": "Couic ! Je suis Mimi. Je cache mon fromage dans des boîtes en forme de cube et de pavé.",
+    "mood": "wonder",
+    "speaker": "souris",
+    "engine": "edge",
+    "voice": "fr-BE-CharlineNeural",
+    "rate": 20,
+    "pitch": 20
+  },
+  {
+    "key": "mega_animal_souris_2",
+    "text": "Je suis une souris. Mon habitat ? Les champs, les granges et parfois les maisons.",
+    "mood": "instruction",
+    "speaker": "souris",
+    "engine": "edge",
+    "voice": "fr-BE-CharlineNeural",
+    "rate": 13,
+    "pitch": 17
+  },
+  {
+    "key": "mega_animal_souris_3",
+    "text": "Ce que je mange ? Des graines, des fruits et un peu de fromage.",
+    "mood": "instruction",
+    "speaker": "souris",
+    "engine": "edge",
+    "voice": "fr-BE-CharlineNeural",
+    "rate": 13,
+    "pitch": 17
+  },
+  {
+    "key": "mega_animal_souris_4",
+    "text": "Le savais-tu ? Mes moustaches m'aident à trouver mon chemin dans le noir. Je me faufile dans un trou gros comme un crayon !",
+    "mood": "instruction",
+    "speaker": "souris",
+    "engine": "edge",
+    "voice": "fr-BE-CharlineNeural",
+    "rate": 13,
+    "pitch": 17
+  },
+  {
+    "key": "mega_lesson_mega-cp-trois-nombres_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : additionner trois nombres. Dans sept plus cinq plus trois, on repère sept plus trois, qui font dix. Puis dix plus cinq : quinze.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-trois-nombres_2",
+    "text": "Dans une addition, on peut changer l'ordre des nombres : le total reste le même.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-trois-nombres_3",
+    "text": "Pour vingt-cinq plus dix-huit plus cinq : vingt-cinq plus cinq, trente. Puis trente plus dix-huit : quarante-huit.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_abeille_1",
+    "text": "Bzzz ! Je suis Mélie. Pour compter mes fleurs vite, je cherche toujours les amis de 10 !",
+    "mood": "wonder",
+    "speaker": "abeille",
+    "engine": "edge",
+    "voice": "fr-FR-EloiseNeural",
+    "rate": 17,
+    "pitch": 16
+  },
+  {
+    "key": "mega_animal_abeille_2",
+    "text": "Je suis une abeille. Mon habitat ? La ruche, avec des milliers de sœurs.",
+    "mood": "instruction",
+    "speaker": "abeille",
+    "engine": "edge",
+    "voice": "fr-FR-EloiseNeural",
+    "rate": 10,
+    "pitch": 13
+  },
+  {
+    "key": "mega_animal_abeille_3",
+    "text": "Ce que je mange ? Le nectar et le pollen des fleurs.",
+    "mood": "instruction",
+    "speaker": "abeille",
+    "engine": "edge",
+    "voice": "fr-FR-EloiseNeural",
+    "rate": 10,
+    "pitch": 13
+  },
+  {
+    "key": "mega_animal_abeille_4",
+    "text": "Le savais-tu ? Je danse pour montrer aux autres abeilles où sont les fleurs ! Avec le nectar, nous fabriquons le miel.",
+    "mood": "instruction",
+    "speaker": "abeille",
+    "engine": "edge",
+    "voice": "fr-FR-EloiseNeural",
+    "rate": 10,
+    "pitch": 13
+  },
+  {
+    "key": "mega_lesson_mega-cp-reste_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CE1 : faire des paquets : le reste. Avec quatorze croquettes rangées par paquets de quatre, on fait trois paquets, et il en reste deux.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-reste_2",
+    "text": "Le reste est toujours plus petit que la taille d'un paquet. Sinon, on pourrait faire un paquet de plus !",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-cp-reste_3",
+    "text": "On vérifie : trois paquets de quatre, douze. Plus les deux qui restent : quatorze.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_chat_1",
+    "text": "Miaou ! Je suis Minou. Je range mes croquettes par paquets… et je mange celles qui restent !",
+    "mood": "wonder",
+    "speaker": "chat",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": 6,
+    "pitch": 8
+  },
+  {
+    "key": "mega_animal_chat_2",
+    "text": "Je suis un chat. Mon habitat ? La maison et le jardin.",
+    "mood": "instruction",
+    "speaker": "chat",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -1,
+    "pitch": 5
+  },
+  {
+    "key": "mega_animal_chat_3",
+    "text": "Ce que je mange ? Des croquettes et du poisson.",
+    "mood": "instruction",
+    "speaker": "chat",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -1,
+    "pitch": 5
+  },
+  {
+    "key": "mega_animal_chat_4",
+    "text": "Le savais-tu ? Je ronronne quand je suis content. Si je tombe, je me retourne en l'air pour atterrir sur mes pattes.",
+    "mood": "instruction",
+    "speaker": "chat",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -1,
+    "pitch": 5
+  },
+  {
     "key": "mega_lesson_mega-ce2-fractions-au-dela_1",
     "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les fractions au-delà de 1. Une bande est partagée en quatre quarts. Tous les quarts réunis font une bande entière.",
     "mood": "instruction",
@@ -5403,5 +6103,825 @@
     "voice": "fr-FR-RemyMultilingualNeural",
     "rate": -1,
     "pitch": -3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-arrondir_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : arrondir et estimer. Quarante-sept est entre quarante et cinquante, mais plus près de cinquante. On l'arrondit à cinquante.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-arrondir_2",
+    "text": "Pour mille deux cent trente, on regarde le chiffre des dizaines : trois, c'est moins que cinq. On arrondit à mille deux cents. À partir de cinq, on arrondit au-dessus.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-arrondir_3",
+    "text": "Quatre cent quatre-vingt-dix-huit plus trois cent deux, c'est à peu près cinq cents plus trois cents : huit cents. On vérifie vite qu'un résultat est raisonnable.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_rhinoceros_1",
+    "text": "Salut, je suis Rocco ! Pas besoin d'être précis au kilo près : j'estime en arrondissant !",
+    "mood": "wonder",
+    "speaker": "rhinoceros",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -5,
+    "pitch": -5
+  },
+  {
+    "key": "mega_animal_rhinoceros_2",
+    "text": "Je suis un rhinocéros blanc. Mon habitat ? La savane d'Afrique.",
+    "mood": "instruction",
+    "speaker": "rhinoceros",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -8
+  },
+  {
+    "key": "mega_animal_rhinoceros_3",
+    "text": "Ce que je mange ? De l'herbe, beaucoup d'herbe.",
+    "mood": "instruction",
+    "speaker": "rhinoceros",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -8
+  },
+  {
+    "key": "mega_animal_rhinoceros_4",
+    "text": "Le savais-tu ? Ma corne est faite de kératine, comme tes ongles ! Malgré mes deux tonnes, je peux courir à 40 kilomètres à l'heure.",
+    "mood": "instruction",
+    "speaker": "rhinoceros",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -8
+  },
+  {
+    "key": "mega_lesson_mega-ce2-parentheses_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les calculs avec parenthèses. Dans quatre plus six, entre parenthèses, multiplié par trois, on calcule d'abord la parenthèse : dix. Puis dix fois trois : trente.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-parentheses_2",
+    "text": "Dans quatre plus six fois trois, on fait d'abord la multiplication : six fois trois, dix-huit. Puis quatre plus dix-huit : vingt-deux.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-parentheses_3",
+    "text": "Trois régimes de huit bananes, et encore cinq bananes : trois fois huit plus cinq, vingt-neuf bananes.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_gorille_1",
+    "text": "Hou hou ! Je suis Gus. Pour partager mes bananes, j'écris mon calcul en une seule ligne.",
+    "mood": "wonder",
+    "speaker": "gorille",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -2,
+    "pitch": -5
+  },
+  {
+    "key": "mega_animal_gorille_2",
+    "text": "Je suis un gorille des plaines. Mon habitat ? Les forêts tropicales d'Afrique centrale.",
+    "mood": "instruction",
+    "speaker": "gorille",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -9,
+    "pitch": -8
+  },
+  {
+    "key": "mega_animal_gorille_3",
+    "text": "Ce que je mange ? Des feuilles, des tiges et des fruits.",
+    "mood": "instruction",
+    "speaker": "gorille",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -9,
+    "pitch": -8
+  },
+  {
+    "key": "mega_animal_gorille_4",
+    "text": "Le savais-tu ? Chaque soir, je me fabrique un nid de feuilles pour dormir. Je me tape la poitrine pour impressionner les autres.",
+    "mood": "instruction",
+    "speaker": "gorille",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -9,
+    "pitch": -8
+  },
+  {
+    "key": "mega_lesson_mega-ce2-fraction-quantite_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : la fraction d'une quantité. Pour prendre un tiers de douze, on partage douze en trois parts égales : chaque part vaut quatre.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-fraction-quantite_2",
+    "text": "Deux tiers, ce sont deux de ces parts : quatre plus quatre, huit.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-fraction-quantite_3",
+    "text": "Pour trouver trois quarts de vingt : on divise par quatre, puis on multiplie par trois. Vingt divisé par quatre, cinq. Cinq fois trois, quinze.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_lama_1",
+    "text": "Bonjour, je suis Lola ! Je vends ma laine au marché, un quart par-ci, un tiers par-là.",
+    "mood": "wonder",
+    "speaker": "lama",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": 0,
+    "pitch": 7
+  },
+  {
+    "key": "mega_animal_lama_2",
+    "text": "Je suis un lama. Mon habitat ? Les montagnes des Andes, en Amérique du Sud.",
+    "mood": "instruction",
+    "speaker": "lama",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -7,
+    "pitch": 4
+  },
+  {
+    "key": "mega_animal_lama_3",
+    "text": "Ce que je mange ? De l'herbe et des feuilles.",
+    "mood": "instruction",
+    "speaker": "lama",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -7,
+    "pitch": 4
+  },
+  {
+    "key": "mega_animal_lama_4",
+    "text": "Le savais-tu ? Ma laine épaisse me protège du froid des montagnes. Quand je suis fâché, je peux cracher !",
+    "mood": "instruction",
+    "speaker": "lama",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -7,
+    "pitch": 4
+  },
+  {
+    "key": "mega_lesson_mega-ce2-dixiemes_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : dixièmes et centièmes. Une unité partagée en dix parts égales : chaque part est un dixième. On l'écrit zéro virgule un.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-dixiemes_2",
+    "text": "Un dixième partagé en dix, c'est un centième : zéro virgule zéro un. Il faut cent centièmes pour faire une unité.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-dixiemes_3",
+    "text": "Dans trois virgule quarante-sept : trois unités, quatre dixièmes et sept centièmes. C'est aussi trois cent quarante-sept centièmes.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_paon_1",
+    "text": "Bonjour, je suis Paco ! Je mesure mes plumes au centième de mètre près.",
+    "mood": "wonder",
+    "speaker": "paon",
+    "engine": "edge",
+    "voice": "fr-FR-YvetteNeural",
+    "rate": 6,
+    "pitch": 9
+  },
+  {
+    "key": "mega_animal_paon_2",
+    "text": "Je suis un paon bleu. Mon habitat ? Les forêts de l'Inde et les grands parcs.",
+    "mood": "instruction",
+    "speaker": "paon",
+    "engine": "edge",
+    "voice": "fr-FR-YvetteNeural",
+    "rate": -1,
+    "pitch": 6
+  },
+  {
+    "key": "mega_animal_paon_3",
+    "text": "Ce que je mange ? Des graines, des insectes et de petits fruits.",
+    "mood": "instruction",
+    "speaker": "paon",
+    "engine": "edge",
+    "voice": "fr-FR-YvetteNeural",
+    "rate": -1,
+    "pitch": 6
+  },
+  {
+    "key": "mega_animal_paon_4",
+    "text": "Le savais-tu ? Ma longue traîne a plus de cent plumes avec des « yeux » brillants. Je la déploie en éventail : on dit que je fais la roue.",
+    "mood": "instruction",
+    "speaker": "paon",
+    "engine": "edge",
+    "voice": "fr-FR-YvetteNeural",
+    "rate": -1,
+    "pitch": 6
+  },
+  {
+    "key": "mega_lesson_mega-ce2-romains_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les chiffres romains. Les Romains écrivaient les nombres avec des lettres : I vaut un, V vaut cinq, X vaut dix, L vaut cinquante et C vaut cent.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-romains_2",
+    "text": "Quand les lettres vont de la plus grande à la plus petite, on additionne : X, V, I, c'est dix plus cinq plus un, seize.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-romains_3",
+    "text": "Une petite lettre placée juste avant une plus grande se retire : I avant V, c'est cinq moins un, quatre. I avant X, c'est neuf.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_aigle_1",
+    "text": "Kiiik ! Je suis Altaïr. Du haut du ciel, je lis les nombres gravés sur les vieux monuments romains.",
+    "mood": "wonder",
+    "speaker": "aigle",
+    "engine": "edge",
+    "voice": "fr-FR-YvetteNeural",
+    "rate": 9,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_aigle_2",
+    "text": "Je suis un aigle royal. Mon habitat ? Les montagnes, où je fais mon nid en haut des falaises.",
+    "mood": "instruction",
+    "speaker": "aigle",
+    "engine": "edge",
+    "voice": "fr-FR-YvetteNeural",
+    "rate": 2,
+    "pitch": 0
+  },
+  {
+    "key": "mega_animal_aigle_3",
+    "text": "Ce que je mange ? Des lapins, des marmottes et des oiseaux.",
+    "mood": "instruction",
+    "speaker": "aigle",
+    "engine": "edge",
+    "voice": "fr-FR-YvetteNeural",
+    "rate": 2,
+    "pitch": 0
+  },
+  {
+    "key": "mega_animal_aigle_4",
+    "text": "Le savais-tu ? Ma vue est bien meilleure que la tienne : je repère un lapin à plus d'un kilomètre ! Mes ailes ouvertes mesurent deux mètres.",
+    "mood": "instruction",
+    "speaker": "aigle",
+    "engine": "edge",
+    "voice": "fr-FR-YvetteNeural",
+    "rate": 2,
+    "pitch": 0
+  },
+  {
+    "key": "mega_lesson_mega-ce2-tonnes_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : tonnes et kilogrammes. Une tonne, c'est mille kilogrammes. C'est à peu près le poids d'un gros bison… ou d'une petite voiture !",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-tonnes_2",
+    "text": "Trois tonnes et deux cents kilos, c'est trois mille deux cents kilogrammes.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-tonnes_3",
+    "text": "Pour comparer deux tonnes et mille neuf cents kilos, on écrit tout en kilogrammes : deux mille kilos, c'est plus lourd.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_bison_1",
+    "text": "Bonjour, je suis Basile. Je pèse presque une tonne, alors je fais attention aux ponts !",
+    "mood": "wonder",
+    "speaker": "bison",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -5,
+    "pitch": -6
+  },
+  {
+    "key": "mega_animal_bison_2",
+    "text": "Je suis un bison d'Europe. Mon habitat ? Les grandes forêts de Pologne.",
+    "mood": "instruction",
+    "speaker": "bison",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -9
+  },
+  {
+    "key": "mega_animal_bison_3",
+    "text": "Ce que je mange ? De l'herbe, des feuilles et de l'écorce.",
+    "mood": "instruction",
+    "speaker": "bison",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -9
+  },
+  {
+    "key": "mega_animal_bison_4",
+    "text": "Le savais-tu ? Je suis le plus lourd animal sauvage d'Europe : je peux peser presque une tonne ! Ma fourrure épaisse me protège de la neige.",
+    "mood": "instruction",
+    "speaker": "bison",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -9
+  },
+  {
+    "key": "mega_lesson_mega-ce2-programmes_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : les programmes de calcul. Un programme de calcul, c'est une suite d'étapes. Choisis un nombre, multiplie-le par trois, puis ajoute quatre. Avec cinq : quinze, puis dix-neuf.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-programmes_2",
+    "text": "Ajouter quatre puis multiplier par trois ne donne pas la même chose : cinq plus quatre, neuf ; neuf fois trois, vingt-sept.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-programmes_3",
+    "text": "Le programme « multiplier par deux, puis ajouter six » donne vingt. On remonte : vingt moins six, quatorze ; quatorze divisé par deux, sept. Le nombre de départ était sept.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_requin_1",
+    "text": "Salut, je suis Rémi ! J'invente des machines à calculer : on met un nombre, et hop, il en sort un autre !",
+    "mood": "wonder",
+    "speaker": "requin",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": 3,
+    "pitch": 1
+  },
+  {
+    "key": "mega_animal_requin_2",
+    "text": "Je suis un requin-baleine. Mon habitat ? Les mers chaudes du monde entier.",
+    "mood": "instruction",
+    "speaker": "requin",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -4,
+    "pitch": -2
+  },
+  {
+    "key": "mega_animal_requin_3",
+    "text": "Ce que je mange ? Du plancton, de minuscules êtres vivants de la mer.",
+    "mood": "instruction",
+    "speaker": "requin",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -4,
+    "pitch": -2
+  },
+  {
+    "key": "mega_animal_requin_4",
+    "text": "Le savais-tu ? Je suis le plus grand poisson du monde, mais je suis très doux ! J'avale l'eau et je filtre le plancton.",
+    "mood": "instruction",
+    "speaker": "requin",
+    "engine": "edge",
+    "voice": "fr-CA-JeanNeural",
+    "rate": -4,
+    "pitch": -2
+  },
+  {
+    "key": "mega_lesson_mega-ce2-fois20_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : multiplier par 20, 30, 200…. Multiplier par vingt, c'est multiplier par deux, puis par dix. Sept fois vingt : sept fois deux, quatorze, puis cent quarante.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-fois20_2",
+    "text": "Six fois trente : six fois trois, dix-huit, puis on multiplie par dix : cent quatre-vingts.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-fois20_3",
+    "text": "Quatre fois trois cents : quatre fois trois, douze, puis cent fois plus : mille deux cents.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_cerf_1",
+    "text": "Bonjour, je suis Cyprien. Je compte les arbres de ma forêt, rangée par rangée.",
+    "mood": "wonder",
+    "speaker": "cerf",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -1,
+    "pitch": -2
+  },
+  {
+    "key": "mega_animal_cerf_2",
+    "text": "Je suis un cerf élaphe. Mon habitat ? Les grandes forêts de France.",
+    "mood": "instruction",
+    "speaker": "cerf",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -8,
+    "pitch": -5
+  },
+  {
+    "key": "mega_animal_cerf_3",
+    "text": "Ce que je mange ? De l'herbe, des feuilles et des glands.",
+    "mood": "instruction",
+    "speaker": "cerf",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -8,
+    "pitch": -5
+  },
+  {
+    "key": "mega_animal_cerf_4",
+    "text": "Le savais-tu ? Mes bois tombent chaque hiver et repoussent au printemps, encore plus grands ! En automne, je brame dans la forêt.",
+    "mood": "instruction",
+    "speaker": "cerf",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -8,
+    "pitch": -5
+  },
+  {
+    "key": "mega_lesson_mega-ce2-diagramme_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : lire un diagramme en barres. Chaque barre montre une quantité. Plus la barre est haute, plus le nombre est grand. Ici, mardi est le meilleur jour de pêche.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-diagramme_2",
+    "text": "On suit le haut de la barre jusqu'à l'axe des nombres, à gauche. Chaque trait vaut dix. La barre de mardi s'arrête entre trente et quarante, au milieu : trente-cinq.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-diagramme_3",
+    "text": "Pour savoir combien de poissons de plus mardi que mercredi, on soustrait : trente-cinq moins quinze, vingt.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_ours-polaire_1",
+    "text": "Bonjour, je suis Neige. Je note mes pêches dans un diagramme pour ne jamais les oublier !",
+    "mood": "wonder",
+    "speaker": "ours-polaire",
+    "engine": "edge",
+    "voice": "fr-CA-SylvieNeural",
+    "rate": -2,
+    "pitch": 1
+  },
+  {
+    "key": "mega_animal_ours-polaire_2",
+    "text": "Je suis une ourse polaire. Mon habitat ? La banquise de l'Arctique, tout au nord de la Terre.",
+    "mood": "instruction",
+    "speaker": "ours-polaire",
+    "engine": "edge",
+    "voice": "fr-CA-SylvieNeural",
+    "rate": -9,
+    "pitch": -2
+  },
+  {
+    "key": "mega_animal_ours-polaire_3",
+    "text": "Ce que je mange ? Des phoques et des poissons.",
+    "mood": "instruction",
+    "speaker": "ours-polaire",
+    "engine": "edge",
+    "voice": "fr-CA-SylvieNeural",
+    "rate": -9,
+    "pitch": -2
+  },
+  {
+    "key": "mega_animal_ours-polaire_4",
+    "text": "Le savais-tu ? Ma peau est noire sous mes poils transparents, qui paraissent blancs ! Je nage très bien dans l'eau glacée.",
+    "mood": "instruction",
+    "speaker": "ours-polaire",
+    "engine": "edge",
+    "voice": "fr-CA-SylvieNeural",
+    "rate": -9,
+    "pitch": -2
+  },
+  {
+    "key": "mega_lesson_mega-ce2-cercle_1",
+    "text": "Bonjour ! Aujourd'hui, une notion de CM1 : le cercle : rayon et diamètre. Tous les points du cercle sont à la même distance du centre. Cette distance, c'est le rayon.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-cercle_2",
+    "text": "Le diamètre traverse le cercle en passant par le centre. Il mesure deux rayons.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_lesson_mega-ce2-cercle_3",
+    "text": "Pour tracer un cercle de trois centimètres de rayon, on écarte le compas de trois centimètres, on pique la pointe au centre et on tourne.",
+    "mood": "instruction",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_animal_crocodile_1",
+    "text": "Bonjour, je suis Coco. Je décore mon bassin avec des bouées bien rondes.",
+    "mood": "wonder",
+    "speaker": "crocodile",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -5,
+    "pitch": -5
+  },
+  {
+    "key": "mega_animal_crocodile_2",
+    "text": "Je suis un crocodile du Nil. Mon habitat ? Les fleuves et les lacs d'Afrique.",
+    "mood": "instruction",
+    "speaker": "crocodile",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -8
+  },
+  {
+    "key": "mega_animal_crocodile_3",
+    "text": "Ce que je mange ? Des poissons et des animaux venus boire.",
+    "mood": "instruction",
+    "speaker": "crocodile",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -8
+  },
+  {
+    "key": "mega_animal_crocodile_4",
+    "text": "Le savais-tu ? Mes yeux et mes narines sont en haut de ma tête : je vois et je respire en restant caché sous l'eau. Mes dents repoussent toute ma vie !",
+    "mood": "instruction",
+    "speaker": "crocodile",
+    "engine": "edge",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": -12,
+    "pitch": -8
+  },
+  {
+    "key": "mega_habitat_mare_1",
+    "text": "Bienvenue sur le chantier de la mare ! Pour construire la mare, réponds à 8 questions des méga défis que tu as réussis. Chaque bonne réponse pose un morceau du décor.",
+    "mood": "wonder",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_mare_2",
+    "text": "Bravo ! La mare est construite ! Les animaux de la mare vont pouvoir s'y installer.",
+    "mood": "praise",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_foret_1",
+    "text": "Bienvenue sur le chantier de la forêt ! Pour construire la forêt et la montagne, réponds à 8 questions des méga défis que tu as réussis. Chaque bonne réponse pose un morceau du décor.",
+    "mood": "wonder",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_foret_2",
+    "text": "Bravo ! La forêt et la montagne sont construites ! Les animaux de la forêt vont pouvoir s'y installer.",
+    "mood": "praise",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_savane_1",
+    "text": "Bienvenue sur le chantier de la savane ! Pour construire la savane, réponds à 8 questions des méga défis que tu as réussis. Chaque bonne réponse pose un morceau du décor.",
+    "mood": "wonder",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_savane_2",
+    "text": "Bravo ! La savane est construite ! Les animaux de la savane vont pouvoir s'y installer.",
+    "mood": "praise",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_jungle_1",
+    "text": "Bienvenue sur le chantier de la jungle ! Pour construire la jungle, réponds à 8 questions des méga défis que tu as réussis. Chaque bonne réponse pose un morceau du décor.",
+    "mood": "wonder",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_jungle_2",
+    "text": "Bravo ! La jungle est construite ! Les animaux de la jungle vont pouvoir s'y installer.",
+    "mood": "praise",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_banquise_1",
+    "text": "Bienvenue sur le chantier de la banquise ! Pour construire la banquise, réponds à 8 questions des méga défis que tu as réussis. Chaque bonne réponse pose un morceau du décor.",
+    "mood": "wonder",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_banquise_2",
+    "text": "Bravo ! La banquise est construite ! Les animaux de la banquise vont pouvoir s'y installer.",
+    "mood": "praise",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_ocean_1",
+    "text": "Bienvenue sur le chantier de l'océan ! Pour construire l'océan, réponds à 8 questions des méga défis que tu as réussis. Chaque bonne réponse pose un morceau du décor.",
+    "mood": "wonder",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
+  },
+  {
+    "key": "mega_habitat_ocean_2",
+    "text": "Bravo ! L'océan est construit ! Les animaux de l'océan vont pouvoir s'y installer.",
+    "mood": "praise",
+    "speaker": "chouette",
+    "engine": "edge",
+    "voice": "fr-FR-VivienneMultilingualNeural",
+    "rate": -8,
+    "pitch": 3
   }
 ]
