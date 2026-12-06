@@ -125,7 +125,9 @@ window.BonusQuest = (function () {
     const keys = Object.keys(v);
     try { return Function(...keys, '"use strict"; return (' + expr + ");")(...keys.map((k) => v[k])); } catch (e) { return NaN; }
   };
-  const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in v ? nf(v[k]) : m));
+  // {R:a} : le nombre a en chiffres romains (méga défi des chiffres romains)
+  const roman = (n) => { if (typeof n !== "number") return n; let s = ""; [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].forEach(([v, r]) => { while (n >= v) { s += r; n -= v; } }); return s; };
+  const fill = (s, v) => String(s).replace(/\{(R:)?(\w+)\}/g, (m, r, k) => (k in v ? (r ? roman(v[k]) : nf(v[k])) : m));
   function build(tpl) {
     for (let i = 0; i < 400; i++) {
       const v = {};

@@ -728,6 +728,452 @@ window.MegaDefis = (function () {
         explain: ["On calcule combien il y a de jetons rouges après l'ajout.", "On calcule combien il reste de jetons bleus après le retrait.", "Pour avoir les mêmes chances, les deux couleurs doivent être aussi nombreuses. On cherche combien de bleus il manque."]
       } })
   );
+
+  /* ---------- 20 nouveaux méga défis : 10 en CP (notions de CE1), 10 en CE2 (notions de CM1) ---------- */
+  const svg = (inner) => '<svg class="mg-svg" viewBox="0 0 120 105" aria-hidden="true">' + inner + "</svg>";
+  const INK = ' stroke="#2d3250" stroke-width="4" stroke-linejoin="round"';
+  const poly = (n) => Array.from({ length: n }, (_, i) => { const t = (i / n) * 2 * Math.PI - Math.PI / 2; return (60 + 44 * Math.cos(t)).toFixed(1) + "," + (56 + 44 * Math.sin(t)).toFixed(1); }).join(" ");
+  const SHAPES = {
+    "Un carré": '<rect x="22" y="15" width="76" height="76" fill="#ffe08a"' + INK + "/>",
+    "Un rectangle": '<rect x="6" y="28" width="108" height="52" fill="#ffe08a"' + INK + "/>",
+    "Un triangle": '<polygon points="60,10 112,96 8,96" fill="#ffe08a"' + INK + "/>",
+    "Un cercle": '<circle cx="60" cy="53" r="44" fill="#ffe08a"' + INK + "/>",
+    "Un pentagone": '<polygon points="' + poly(5) + '" fill="#ffe08a"' + INK + "/>",
+    "Un hexagone": '<polygon points="' + poly(6) + '" fill="#ffe08a"' + INK + "/>"
+  };
+  const SIDES = { "Un carré": 4, "Un rectangle": 4, "Un triangle": 3, "Un pentagone": 5, "Un hexagone": 6 };
+  const shape = (k) => svg(SHAPES[k]);
+  // un cube (w = 55) ou un pavé (w = 85) en perspective, avec ses arêtes cachées en pointillés
+  const box3d = (w) => {
+    const R = 8 + w, B = 32 + w, dot = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#ff5d73"/>';
+    const hid = (x, y) => '<line x1="32" y1="71" x2="' + x + '" y2="' + y + '" stroke="#2d3250" stroke-width="2" stroke-dasharray="4 4"/>';
+    // faces un peu transparentes : on devine les arêtes cachées (pointillés) et le sommet caché (rond clair)
+    return svg('<g fill-opacity="0.78">' +
+      '<polygon points="8,40 32,16 ' + B + ",16 " + R + ',40" fill="#ffd166"' + INK + "/>" +
+      '<polygon points="' + R + ",40 " + B + ",16 " + B + ",71 " + R + ',95" fill="#f4a261"' + INK + "/>" +
+      '<polygon points="8,40 ' + R + ",40 " + R + ',95 8,95" fill="#ffe08a"' + INK + "/></g>" +
+      hid(8, 95) + hid(32, 16) + hid(B, 71) + '<circle cx="32" cy="71" r="3.5" fill="#fff" stroke="#ff5d73" stroke-width="2"/>' +
+      [[8, 40], [R, 40], [R, 95], [8, 95], [32, 16], [B, 16], [B, 71]].map(([x, y]) => dot(x, y)).join(""));
+  };
+  // un cercle avec son centre, un rayon (bleu) et un diamètre (rouge) ; lab : avec les noms écrits
+  const circ = (lab) => svg('<circle cx="60" cy="53" r="42" fill="#e8f7ff"' + INK + "/>" +
+    '<line x1="18" y1="53" x2="102" y2="53" stroke="#ff5d73" stroke-width="4"/><line x1="60" y1="53" x2="60" y2="11" stroke="#3a86ff" stroke-width="4"/><circle cx="60" cy="53" r="4.5" fill="#2d3250"/>' +
+    (lab ? '<text x="64" y="32" font-size="11" font-weight="800" fill="#3a86ff">rayon</text><text x="38" y="70" font-size="11" font-weight="800" fill="#ff5d73">diamètre</text><text x="24" y="47" font-size="10" font-weight="800" fill="#2d3250">centre</text>' : ""));
+  // un diagramme en barres : rows = [[étiquette, valeur]] (valeurs de 0 à 50, une graduation tous les 10)
+  const bars = (rows) => '<div class="mg-bars"><div class="mg-bars-axis">' + [0, 10, 20, 30, 40, 50].map((t) => '<small style="--t:' + t + '">' + t + "</small>").join("") + "</div>" +
+    '<div class="mg-bars-plot">' + rows.map(([l, v]) => '<div class="mg-bar"><i style="--v:' + v + '"></i><small>' + l + "</small></div>").join("") + "</div></div>";
+  const roman = (n) => { let s = ""; [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].forEach(([v, r]) => { while (n >= v) { s += r; n -= v; } }); return s; };
+  const kg = (n) => N(n) + " kg";
+  const DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+  const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  const distinct = (n, gen) => { const s = new Set(); while (s.size < n) s.add(gen()); return [...s]; };
+
+  MEGAS.cp.push(
+    M({ id: "mega-cp-doubles", icon: "✌️", title: "Doubles et moitiés", from: "CE1",
+      animal: { id: "lapin", e: "🐰", name: "Lulu la lapine", hello: "Coucou, je suis Lulu ! Quand je trouve des carottes, j'en garde la moitié pour l'hiver." },
+      lesson: [
+        ["Le double", "Le double d'un nombre, c'est ce nombre ajouté à lui-même. Le double de sept, c'est sept plus sept : quatorze.", emo("🥕", 7) + emo("🥕", 7) + big("double de 7 = 7 + 7 = 14")],
+        ["La moitié", "La moitié, c'est partager en deux parts égales. La moitié de douze, c'est six, car six plus six font douze.", groups("🥕", 2, 6) + big("moitié de 12 = 6")],
+        ["Les grands doubles", "Pour doubler trente-quatre, on double les dizaines puis les unités : soixante plus huit, soixante-huit.", big("double de 34 = 60 + 8 = 68")]
+      ],
+      practice: [
+        () => { const a = ri(6, 45); return Q("Quel est le double de " + a + " ?", 2 * a, [a + 2, 2 * a + 10, 2 * a - 1], "Le double, c'est le nombre ajouté à lui-même : " + a + " + " + a + "."); },
+        () => { const h = ri(4, 45), n = 2 * h; return Q("Quelle est la moitié de " + n + " ?", h, [n - 2, h + 1, h + 10], "Cherche le nombre qui, ajouté à lui-même, donne " + n + "."); },
+        () => { const k = ri(4, 12); return Q("Lulu a " + k + " carottes. Sa sœur en a le double. Combien en ont-elles à elles deux ?", 3 * k, [2 * k, k + 2, 3 * k + 1],
+          "Sa sœur en a " + k + " + " + k + ". Ajoute ensuite les carottes de Lulu.", emo("🥕", k)); }
+      ],
+      problem: {
+        text: "Lulu la lapine cueille {a} carottes le matin. L'après-midi, elle en cueille le double. Le soir, elle donne la moitié de toutes ses carottes à ses voisins. Combien de carottes lui reste-t-il ?",
+        v: { a: [6, 24] }, unit: "carottes",
+        steps: [["Le double de l'après-midi — {a} + {a} = {s1}", "a*2"], ["Toutes les carottes — {a} + {s1} = {s2}", "a+s1"], ["La moitié qu'elle garde — {s2} ÷ 2 = {s3}", "s2/2"]],
+        explain: ["Le double, c'est le nombre ajouté à lui-même : on double les carottes du matin.", "On réunit les carottes du matin et celles de l'après-midi.", "Elle en donne la moitié : il lui reste l'autre moitié. On partage en deux parts égales."]
+      } }),
+    M({ id: "mega-cp-figures", icon: "🔷", title: "Les figures planes", from: "CE1",
+      animal: { id: "cochon", e: "🐷", name: "Pépin le cochon", hello: "Groin ! Je suis Pépin. Avec mes bâtonnets, je construis des carrés, des rectangles et des triangles." },
+      lesson: [
+        ["Le carré", "Le carré a quatre côtés de la même longueur et quatre angles droits.", shape("Un carré") + big("4 côtés égaux · 4 angles droits")],
+        ["Le rectangle", "Le rectangle a aussi quatre angles droits. Ses côtés opposés ont la même longueur : deux longueurs et deux largeurs.", shape("Un rectangle") + big("4 angles droits · 2 longueurs · 2 largeurs")],
+        ["Le triangle et les autres", "Le triangle a trois côtés. Le pentagone en a cinq, l'hexagone six. Le cercle, lui, n'a aucun côté droit.", '<div class="mg-shapes">' + ["Un triangle", "Un pentagone", "Un hexagone"].map((k) => shape(k)).join("") + "</div>" + big("3 · 5 · 6 côtés")]
+      ],
+      practice: [
+        () => { const k = pick(Object.keys(SIDES)); return Q("Combien de côtés a cette figure ?", SIDES[k], [3, 4, 5, 6], "Compte les côtés un par un en suivant le bord avec ton doigt.", shape(k)); },
+        () => { const names = ["Un carré", "Un rectangle", "Un triangle", "Un cercle", "Un hexagone"], k = pick(names);
+          return Q("Comment s'appelle cette figure ?", k, pickN(names.filter((x) => x !== k), 3), "Compte les côtés et regarde s'ils ont la même longueur.", shape(k)); },
+        () => { const d = pick([["J'ai 4 côtés de la même longueur et 4 angles droits.", "Un carré"], ["J'ai 4 angles droits, 2 longueurs et 2 largeurs.", "Un rectangle"], ["J'ai 3 côtés et 3 sommets.", "Un triangle"], ["Je suis tout rond, je n'ai aucun côté droit.", "Un cercle"]]);
+          return Q("Devinette de Pépin : « " + d[0] + " » Qui suis-je ?", d[1], ["Un carré", "Un rectangle", "Un triangle", "Un cercle"].filter((x) => x !== d[1]), "Relis bien chaque indice : le nombre de côtés, puis leur longueur."); }
+      ],
+      problem: {
+        text: "Pépin le cochon a {n} bâtonnets. Il construit {a} triangles et {b} carrés, avec un bâtonnet pour chaque côté. Combien de bâtonnets lui reste-t-il ?",
+        v: { n: [40, 50], a: [2, 6], b: [2, 6] }, unit: "bâtonnets",
+        steps: [["Les triangles — {a} × 3 = {s1}", "a*3"], ["Les carrés — {b} × 4 = {s2}", "b*4"], ["Ce qui reste — {n} − {s1} − {s2} = {s3}", "n-s1-s2"]],
+        explain: ["Un triangle a trois côtés : il faut trois bâtonnets pour chaque triangle.", "Un carré a quatre côtés : il faut quatre bâtonnets pour chaque carré.", "On enlève tous les bâtonnets utilisés du nombre de départ."]
+      } }),
+    M({ id: "mega-cp-suites", icon: "🪜", title: "Compter de 2 en 2, de 5 en 5…", from: "CE1",
+      animal: { id: "escargot", e: "🐌", name: "Gaston l'escargot", hello: "Bonjour… je suis Gaston. Je ne vais pas vite, mais je compte mes pas de dix en dix !" },
+      lesson: [
+        ["Compter de 5 en 5", "On avance de cinq à chaque fois : cinq, dix, quinze, vingt, vingt-cinq.", big("5 → 10 → 15 → 20 → 25")],
+        ["Compter de 10 en 10", "De dix en dix, seul le chiffre des dizaines change : trente-quatre, quarante-quatre, cinquante-quatre.", big("34 → 44 → 54 → 64")],
+        ["Compter de 100 en 100", "De cent en cent, c'est le chiffre des centaines qui change : deux cent cinquante, trois cent cinquante, quatre cent cinquante.", big("250 → 350 → 450 → 550")]
+      ],
+      practice: [
+        () => { const p = pick([2, 5, 10, 100]), s = p === 100 ? ri(1, 5) * 100 + ri(1, 9) * 10 : ri(1, 40), seq = [0, 1, 2, 3].map((i) => s + i * p);
+          return Q(seq.join(", ") + ", … Quel nombre vient ensuite ?", s + 4 * p, [s + 4 * p + 1, s + 5 * p, s + 3 * p + 1], "Regarde de combien on avance d'un nombre au suivant, puis avance encore une fois."); },
+        () => { const p = pick([2, 5, 10]), s = ri(1, 50), seq = [0, 1, 2, 3, 4].map((i) => s + i * p), h = ri(1, 3);
+          return Q(seq.map((x, i) => (i === h ? "?" : x)).join(", ") + " : quel nombre manque ?", seq[h], [seq[h] + 1, seq[h] - 1, seq[h] + p], "Trouve d'abord de combien on avance, puis complète le trou."); },
+        () => { const p = pick([2, 5, 10, 100]), s = ri(1, 30), seq = [0, 1, 2, 3].map((i) => s + i * p);
+          return Q(seq.join(", ") + " : on compte de combien en combien ?", "de " + p + " en " + p, [2, 5, 10, 100].filter((x) => x !== p).map((x) => "de " + x + " en " + x), "Calcule l'écart entre deux nombres qui se suivent."); }
+      ],
+      problem: {
+        text: "Gaston l'escargot grimpe sur un mur. Il part à {a} cm du sol. Chaque heure, il monte de 10 cm. Au bout de {k} heures, il glisse et redescend de {g} cm. À quelle hauteur est-il maintenant ?",
+        v: { a: [12, 38], k: [3, 7], g: [2, 9] }, unit: "cm",
+        steps: [["De 10 en 10 pendant {k} heures — {k} × 10 = {s1} cm", "k*10"], ["La hauteur atteinte — {a} + {s1} = {s2} cm", "a+s1"], ["Après la glissade — {s2} − {g} = {s3} cm", "s2-g"]],
+        explain: ["Chaque heure, il monte de 10 cm : on compte de 10 en 10 autant de fois qu'il y a d'heures.", "Il ne partait pas du sol : on ajoute la hauteur de départ.", "En glissant, il redescend : on enlève les centimètres perdus."]
+      } }),
+    M({ id: "mega-cp-calendrier", icon: "📅", title: "Jours, semaines et mois", from: "CE1",
+      animal: { id: "poule", e: "🐔", name: "Cocotte la poule", hello: "Cot cot ! Je suis Cocotte. Je ponds un œuf chaque jour, alors je connais le calendrier par cœur !" },
+      lesson: [
+        ["La semaine", "Une semaine a sept jours : lundi, mardi, mercredi, jeudi, vendredi, samedi et dimanche.", big("1 semaine = 7 jours")],
+        ["L'année", "Une année a douze mois, de janvier à décembre.", big("1 an = 12 mois<br>janvier → février → … → décembre")],
+        ["Compter les jours", "Deux semaines et trois jours, c'est sept plus sept plus trois : dix-sept jours.", big("2 semaines et 3 jours = 7 + 7 + 3 = 17 jours")]
+      ],
+      practice: [
+        () => { const i = ri(0, 6), k = ri(2, 6); return Q("Aujourd'hui, c'est " + DAYS[i] + ". Quel jour serons-nous dans " + k + " jours ?", DAYS[(i + k) % 7],
+          [DAYS[(i + k + 1) % 7], DAYS[(i + k + 6) % 7], DAYS[(i + k + 3) % 7]], "Récite les jours de la semaine à partir de " + DAYS[i] + " et avance de " + k + "."); },
+        () => { const w = ri(2, 5), d = ri(1, 6); return Q(w + " semaines et " + d + " jours, c'est combien de jours ?", 7 * w + d, [10 * w + d, 7 * w, 7 * w + d + 7], "Une semaine, c'est 7 jours. Calcule " + w + " × 7, puis ajoute " + d + "."); },
+        () => { const i = ri(0, 11); return Q("Quel mois vient juste après " + MONTHS[i] + " ?", MONTHS[(i + 1) % 12], [MONTHS[(i + 11) % 12], MONTHS[(i + 2) % 12], MONTHS[(i + 6) % 12]], "Récite les douze mois dans l'ordre : janvier, février, mars…"); }
+      ],
+      problem: {
+        text: "Cocotte la poule pond un œuf chaque jour. Elle pond pendant {w} semaines et {d} jours. Le fermier prend ensuite {r} œufs pour faire une omelette. Combien d'œufs reste-t-il ?",
+        v: { w: [2, 4], d: [1, 6], r: [3, 9] }, unit: "œufs",
+        steps: [["Les semaines en jours — {w} × 7 = {s1}", "w*7"], ["Avec les jours en plus — {s1} + {d} = {s2}", "s1+d"], ["Après l'omelette — {s2} − {r} = {s3}", "s2-r"]],
+        explain: ["Une semaine a sept jours, et Cocotte pond un œuf par jour : on multiplie les semaines par 7.", "On ajoute les jours en plus : un œuf pour chacun.", "Le fermier prend des œufs : on les enlève."]
+      } }),
+    M({ id: "mega-cp-tables34", icon: "3️⃣", title: "Les tables de 3 et de 4", from: "CE1",
+      animal: { id: "vache", e: "🐮", name: "Marguerite la vache", hello: "Meuh ! Je suis Marguerite. Je range mes seaux de lait par trois et par quatre." },
+      lesson: [
+        ["La table de 3", "Compter de trois en trois : trois, six, neuf, douze, quinze, dix-huit…", big("3 · 6 · 9 · 12 · 15 · 18 · 21 · 24 · 27 · 30")],
+        ["La table de 4", "La table de quatre, c'est le double de la table de deux : quatre, huit, douze, seize…", big("4 · 8 · 12 · 16 · 20 · 24 · 28 · 32 · 36 · 40")],
+        ["Une multiplication en rangées", "Quatre rangées de trois vaches, c'est quatre fois trois : douze vaches.", dots(4, 3, "🐄") + big("4 × 3 = 12")]
+      ],
+      practice: [
+        () => { const t = pick([3, 4]), k = ri(2, 10); return Q(k + " × " + t + " = ?", k * t, [k * t + t, k * t - t, k + t], "Récite la table de " + t + " jusqu'à " + k + " fois " + t + "."); },
+        () => { const t = pick([3, 4]), k = ri(2, 10); return Q(t + " × ? = " + k * t, k, [k + 1, k - 1, k * t], "Compte de " + t + " en " + t + " jusqu'à " + k * t + " : combien de bonds as-tu faits ?"); },
+        () => { const r = ri(2, 5), c = pick([3, 4]); return Q("Combien de fleurs y a-t-il ?", r * c, [r + c, r * c + c, r * c - 1], r + " rangées de " + c + " : c'est " + r + " × " + c + ".", dots(r, c, "🌼")); }
+      ],
+      problem: {
+        text: "Marguerite la vache remplit {a} seaux de 4 litres de lait et {b} bidons de 3 litres. Le fermier verse ensuite {c} litres de lait aux veaux. Combien de litres de lait reste-t-il ?",
+        v: { a: [2, 9], b: [2, 9], c: [3, 12] }, unit: "litres",
+        steps: [["Les seaux — {a} × 4 = {s1} L", "a*4"], ["Les bidons — {b} × 3 = {s2} L", "b*3"], ["Ce qui reste — {s1} + {s2} − {c} = {s3} L", "s1+s2-c"]],
+        explain: ["Chaque seau contient 4 litres : c'est la table de 4.", "Chaque bidon contient 3 litres : c'est la table de 3.", "On réunit le lait des seaux et des bidons, puis on enlève ce que boivent les veaux."]
+      } }),
+    M({ id: "mega-cp-centaines", icon: "🧶", title: "Calculer avec les centaines", from: "CE1",
+      animal: { id: "mouton", e: "🐑", name: "Frisette la brebis", hello: "Bêêê ! Je suis Frisette. Ma laine se pèse par centaines de grammes !" },
+      lesson: [
+        ["Ajouter des centaines", "Trois cents plus quatre cents, c'est trois centaines plus quatre centaines : sept centaines, sept cents.", blocks(3, 0, 0) + blocks(4, 0, 0) + big("300 + 400 = 700")],
+        ["Enlever des centaines", "Huit cents moins cinq cents, c'est huit centaines moins cinq centaines : trois centaines, trois cents.", big("800 − 500 = 300")],
+        ["Ajouter des dizaines", "Deux cent quarante plus trente : on ajoute trois dizaines aux quatre dizaines. Ça fait deux cent soixante-dix.", blocks(2, 4, 0) + big("240 + 30 = 270")]
+      ],
+      practice: [
+        () => { const x = ri(1, 6), y = ri(1, 9 - x); return Q(x * 100 + " + " + y * 100 + " = ?", (x + y) * 100, [x + y, (x + y) * 10, (x + y + 1) * 100], "Compte les centaines : " + x + " centaines + " + y + " centaines."); },
+        () => { const x = ri(4, 9), y = ri(1, x - 1); return Q(x * 100 + " − " + y * 100 + " = ?", (x - y) * 100, [(x + y) * 100, (x - y) * 10, (x - y + 1) * 100], "Compte les centaines : " + x + " centaines − " + y + " centaines."); },
+        () => { const n = ri(1, 8) * 100 + ri(1, 5) * 10, d = ri(1, 3) * 10; return Q(n + " + " + d + " = ?", n + d, [n + d * 10, n + 100, n + d + 10], "On ajoute des dizaines : seul le chiffre des dizaines change."); }
+      ],
+      problem: {
+        text: "Le fermier tond Frisette et ses amies. Il récolte {a} g de laine le matin et {b} g l'après-midi. Il en vend {c} g au marché, puis il retrouve {d} g de laine oubliés dans un panier. Combien de grammes de laine a-t-il maintenant ?",
+        v: { x: [2, 5], y: [1, 4], z: [1, 4], w: [1, 9] }, let: { a: "x*100", b: "y*100", c: "z*100", d: "w*10" }, unit: "g",
+        steps: [["Toute la laine du jour — {a} + {b} = {s1} g", "a+b"], ["Après le marché — {s1} − {c} = {s2} g", "s1-c"], ["Avec le panier — {s2} + {d} = {s3} g", "s2+d"]],
+        explain: ["On additionne des centaines : la laine du matin et celle de l'après-midi.", "Il vend de la laine : on enlève des centaines.", "Il en retrouve : on ajoute des dizaines. Seul le chiffre des dizaines change."]
+      } }),
+    M({ id: "mega-cp-ecart", icon: "↔️", title: "Combien de plus, combien de moins ?", from: "CE1",
+      animal: { id: "cheval", e: "🐴", name: "Caramel le cheval", hello: "Hiii ! Je suis Caramel. Je saute plus d'obstacles que mes amis… mais combien de plus ?" },
+      lesson: [
+        ["Chercher l'écart", "Caramel a douze pommes, Pompon en a huit. L'écart, c'est douze moins huit : Caramel en a quatre de plus.", emo("🍎", 12) + emo("🍏", 8) + big("12 − 8 = 4 de plus")],
+        ["« De plus » : on ajoute", "Pompon a cinq pommes de plus que Caramel, qui en a huit. Pompon en a donc huit plus cinq : treize.", big("8 + 5 = 13")],
+        ["« De moins » : on enlève", "Lili a trois pommes de moins que Caramel, qui en a huit. Elle en a huit moins trois : cinq.", big("8 − 3 = 5")]
+      ],
+      practice: [
+        () => { const a = ri(25, 60), b = ri(10, a - 3); return Q("Caramel a " + a + " carottes, Pompon en a " + b + ". Combien Caramel en a-t-il de plus ?", a - b, [a + b, a - b + 1, a - b + 10], "Pour trouver l'écart, on enlève le petit nombre du grand : " + a + " − " + b + "."); },
+        () => { const a = ri(12, 50), k = ri(3, 19); return Q("Pompon a " + a + " pommes. Caramel en a " + k + " de plus. Combien de pommes a Caramel ?", a + k, [a - k, a + k + 1, k], "« De plus » : Caramel en a autant que Pompon, et encore " + k + "."); },
+        () => { const a = ri(20, 60), k = ri(3, 15); return Q("Caramel saute " + a + " haies. Lili en saute " + k + " de moins. Combien de haies Lili saute-t-elle ?", a - k, [a + k, a - k - 1, k], "« De moins » : on enlève " + k + " au nombre de Caramel."); }
+      ],
+      problem: {
+        text: "Caramel saute {a} obstacles. Pompon en saute {b} de moins que Caramel. Lili en saute {c} de plus que Pompon. Combien d'obstacles Lili saute-t-elle de moins que Caramel ?",
+        v: { a: [30, 60], b: [10, 20], c: [2, 8] }, unit: "obstacles",
+        steps: [["Pompon — {a} − {b} = {s1}", "a-b"], ["Lili — {s1} + {c} = {s2}", "s1+c"], ["L'écart entre Caramel et Lili — {a} − {s2} = {s3}", "a-s2"]],
+        explain: ["« De moins que Caramel » : on enlève au nombre de Caramel.", "« De plus que Pompon » : on ajoute au nombre de Pompon.", "Pour savoir combien de moins, on cherche l'écart : le grand nombre moins le petit."]
+      } }),
+    M({ id: "mega-cp-solides", icon: "🧊", title: "Cubes et pavés", from: "CE1",
+      animal: { id: "souris", e: "🐭", name: "Mimi la souris", hello: "Couic ! Je suis Mimi. Je cache mon fromage dans des boîtes en forme de cube et de pavé." },
+      lesson: [
+        ["Le cube", "Un cube a six faces. Ce sont six carrés tous pareils, comme sur un dé.", box3d(55) + big("le cube : 6 faces carrées")],
+        ["Arêtes et sommets", "Les arêtes sont les bords, là où deux faces se touchent. Les sommets sont les coins. Un cube a douze arêtes et huit sommets.", box3d(55) + big("12 arêtes · 8 sommets (les points roses)")],
+        ["Le pavé", "Le pavé ressemble à une boîte à chaussures. Il a six faces rectangulaires, douze arêtes et huit sommets, comme le cube.", box3d(85) + big("le pavé : 6 faces · 12 arêtes · 8 sommets")]
+      ],
+      practice: [
+        () => { const s = pick(["cube", "pavé"]), q = pick([["faces", 6], ["arêtes", 12], ["sommets", 8]]);
+          return Q((q[0] === "arêtes" ? "Combien d'" : "Combien de ") + q[0] + " a un " + s + " ?", q[1], [4, 6, 8, 12], "Faces : les côtés plats. Arêtes : les bords. Sommets : les coins. Le cube et le pavé ont les mêmes nombres !", box3d(s === "cube" ? 55 : 85)); },
+        () => { const cube = Math.random() < 0.5; return Q(cube ? "Quel objet a la forme d'un cube ?" : "Quel objet a la forme d'un pavé ?", cube ? "Un dé 🎲" : "Une boîte à chaussures 👟",
+          ["Un ballon ⚽", "Une canette 🥫", "Un cornet de glace 🍦"], "Le cube a six faces carrées toutes pareilles. Le pavé a des faces rectangulaires."); },
+        () => { const cube = Math.random() < 0.5; return Q(cube ? "Quelle forme ont les faces d'un cube ?" : "Quelle forme ont les faces d'un pavé ?", cube ? "Des carrés" : "Des rectangles",
+          cube ? ["Des rectangles allongés", "Des triangles", "Des ronds"] : ["Des triangles", "Des ronds", "Des étoiles"], "Regarde une face toute seule : combien a-t-elle de côtés ?", box3d(cube ? 55 : 85)); }
+      ],
+      problem: {
+        text: "Mimi la souris construit {k} cubes avec des pailles et des perles. Elle met une paille sur chaque arête et une perle sur chaque sommet. Combien de pailles et de perles utilise-t-elle en tout ?",
+        v: { k: [2, 5] }, unit: "pailles et perles", visual: box3d(55),
+        steps: [["Les pailles — {k} × 12 = {s1}", "k*12"], ["Les perles — {k} × 8 = {s2}", "k*8"], ["En tout — {s1} + {s2} = {s3}", "s1+s2"]],
+        explain: ["Un cube a douze arêtes : il faut douze pailles par cube.", "Un cube a huit sommets : il faut huit perles par cube.", "On additionne les pailles et les perles."]
+      } }),
+    M({ id: "mega-cp-trois-nombres", icon: "🤝", title: "Additionner trois nombres", from: "CE1",
+      animal: { id: "abeille", e: "🐝", name: "Mélie l'abeille", hello: "Bzzz ! Je suis Mélie. Pour compter mes fleurs vite, je cherche toujours les amis de 10 !" },
+      lesson: [
+        ["Chercher les amis de 10", "Dans sept plus cinq plus trois, on repère sept plus trois, qui font dix. Puis dix plus cinq : quinze.", big("7 + 5 + 3 = (7 + 3) + 5 = 15")],
+        ["L'ordre ne change rien", "Dans une addition, on peut changer l'ordre des nombres : le total reste le même.", big("4 + 9 + 6 = 4 + 6 + 9 = 19")],
+        ["Avec des dizaines", "Pour vingt-cinq plus dix-huit plus cinq : vingt-cinq plus cinq, trente. Puis trente plus dix-huit : quarante-huit.", big("25 + 18 + 5 = 30 + 18 = 48")]
+      ],
+      practice: [
+        () => { const a = ri(1, 9), c = 10 - a, b = ri(2, 9); return Q(shuffle([a, b, c]).join(" + ") + " = ?", 10 + b, [9 + b, 11 + b, a + b], "Cherche deux nombres qui font 10 ensemble, puis ajoute le troisième."); },
+        () => { let a, b; do { a = ri(1, 9); } while (a === 5); const c = 10 - a; do { b = ri(1, 9); } while (b === a || b === c || a + b === 10 || b + c === 10);
+          const pair = (x, y) => Math.min(x, y) + " et " + Math.max(x, y);
+          return Q("Dans " + shuffle([a, b, c]).join(" + ") + ", quels nombres font 10 ensemble ?", pair(a, c), [pair(a, b), pair(b, c), "Aucun"], "Les amis de 10 : 1 et 9, 2 et 8, 3 et 7, 4 et 6, 5 et 5."); },
+        () => { const u = ri(1, 9), a = ri(1, 7) * 10 + u, c = ri(0, 2) * 10 + 10 - u, b = ri(11, 39);
+          return Q(a + " + " + b + " + " + c + " = ?", a + b + c, [a + b + c + 10, a + b + c - 10, a + c], "Commence par " + a + " + " + c + " : ça tombe juste sur une dizaine !"); }
+      ],
+      problem: {
+        text: "Mélie l'abeille butine {a} fleurs le matin, {b} fleurs à midi et {c} fleurs le soir. La reine voudrait 100 fleurs aujourd'hui. Combien de fleurs Mélie doit-elle encore butiner ?",
+        v: { x: [1, 4], u: [1, 9], b: [12, 38], y: [0, 2] }, let: { a: "x*10+u", c: "y*10+10-u" }, check: "s2<100", unit: "fleurs",
+        steps: [["Les amis de 10 d'abord — {a} + {c} = {s1}", "a+c"], ["Avec les fleurs de midi — {s1} + {b} = {s2}", "s1+b"], ["Ce qui manque pour 100 — 100 − {s2} = {s3}", "100-s2"]],
+        explain: ["On cherche deux nombres dont les unités font 10 : le matin et le soir. Le total tombe juste sur une dizaine.", "On ajoute le troisième nombre, les fleurs de midi.", "Pour savoir combien il manque, on calcule l'écart jusqu'à 100."]
+      } }),
+    M({ id: "mega-cp-reste", icon: "🍪", title: "Faire des paquets : le reste", from: "CE1",
+      animal: { id: "chat", e: "🐱", name: "Minou le chat", hello: "Miaou ! Je suis Minou. Je range mes croquettes par paquets… et je mange celles qui restent !" },
+      lesson: [
+        ["Faire des paquets", "Avec quatorze croquettes rangées par paquets de quatre, on fait trois paquets, et il en reste deux.", groups("🐟", 3, 4) + emo("🐟", 2) + big("14 = 3 × 4 + 2")],
+        ["Le reste est plus petit", "Le reste est toujours plus petit que la taille d'un paquet. Sinon, on pourrait faire un paquet de plus !", big("reste &lt; taille d'un paquet<br>2 &lt; 4 ✔️")],
+        ["Vérifier", "On vérifie : trois paquets de quatre, douze. Plus les deux qui restent : quatorze.", big("3 × 4 + 2 = 14 ✔️")]
+      ],
+      practice: [
+        () => { const k = pick([2, 3, 4, 5]), q = ri(2, 5), r = ri(1, k - 1), n = k * q + r;
+          return Q("Avec " + n + " croquettes, combien de paquets de " + k + " peut-on faire ?", q, [q + 1, q - 1, r], "Fais des paquets de " + k + " jusqu'à ce qu'il n'en reste plus assez.", emo("🍪", n)); },
+        () => { const k = pick([3, 4, 5]), q = ri(2, 5), r = ri(1, k - 1), n = k * q + r;
+          return Q("Avec " + n + " croquettes rangées par paquets de " + k + ", combien en reste-t-il ?", r, [0, k, q], "Le reste est toujours plus petit que " + k + ".", emo("🍪", n)); },
+        () => { const k = pick([3, 4, 5]), q = ri(2, 4), r = ri(1, k - 1);
+          return Q("Quel calcul correspond à ce dessin ?", q + " × " + k + " + " + r, [(q + 1) + " × " + k + " + " + r, q + " × " + k + " + " + (r + k), k + " + " + q + " + " + r],
+            "Compte les paquets, ce qu'il y a dans chaque paquet, puis ce qui reste à côté.", groups("🐟", q, k) + emo("🐟", r)); }
+      ],
+      problem: {
+        text: "Minou le chat a {n} croquettes. Il les range dans des bols, {k} croquettes par bol. Il remplit le plus de bols possible. Combien de croquettes restent à côté des bols ?",
+        v: { k: [3, 5], q: [3, 8], r: [1, 4] }, let: { n: "k*q+r" }, check: "r<k", unit: "croquettes",
+        steps: [["Les bols pleins — dans {n}, combien de fois {k} ? {s1} bols", "(n-n%k)/k"], ["Les croquettes dans les bols — {s1} × {k} = {s2}", "s1*k"], ["Ce qui reste à côté — {n} − {s2} = {s3}", "n-s2"]],
+        explain: ["On cherche combien de paquets de {k} on peut faire avec {n} croquettes, sans dépasser.", "On calcule combien de croquettes sont dans les bols pleins.", "Ce qui n'est pas dans les bols, c'est le reste. Il doit être plus petit que {k}."]
+      } })
+  );
+
+  MEGAS.ce2.push(
+    M({ id: "mega-ce2-arrondir", icon: "🎯", title: "Arrondir et estimer", from: "CM1",
+      animal: { id: "rhinoceros", e: "🦏", name: "Rocco le rhinocéros", hello: "Salut, je suis Rocco ! Pas besoin d'être précis au kilo près : j'estime en arrondissant !" },
+      lesson: [
+        ["À la dizaine la plus proche", "Quarante-sept est entre quarante et cinquante, mais plus près de cinquante. On l'arrondit à cinquante.", big("40 … <b>47</b> … 50 → 50")],
+        ["À la centaine la plus proche", "Pour mille deux cent trente, on regarde le chiffre des dizaines : trois, c'est moins que cinq. On arrondit à mille deux cents. À partir de cinq, on arrondit au-dessus.", big("1 2<b>3</b>0 → 1 200 · 1 2<b>7</b>0 → 1 300")],
+        ["Estimer un calcul", "Quatre cent quatre-vingt-dix-huit plus trois cent deux, c'est à peu près cinq cents plus trois cents : huit cents. On vérifie vite qu'un résultat est raisonnable.", big("498 + 302 ≈ 500 + 300 = 800")]
+      ],
+      practice: [
+        () => { let n; do { n = ri(11, 989); } while (n % 10 === 0); const r = Math.round(n / 10) * 10;
+          return Q("Arrondis " + n + " à la dizaine la plus proche.", r, [r + 10, r - 10, n - (n % 10) + 5], "Regarde le chiffre des unités : de 0 à 4, on arrondit en dessous ; de 5 à 9, au-dessus."); },
+        () => { let n; do { n = ri(1100, 9899); } while (n % 100 === 0); const r = Math.round(n / 100) * 100;
+          return Q("Arrondis " + N(n) + " à la centaine la plus proche.", N(r), [N(r + 100), N(r - 100), N(Math.round(n / 10) * 10), N(r + 1000)], "Regarde le chiffre des dizaines : de 0 à 4, on arrondit en dessous ; de 5 à 9, au-dessus."); },
+        () => { const x = ri(2, 6), y = ri(1, 8 - x), a = x * 100 + pick([-3, -2, -1, 1, 2, 3]), b = y * 100 + pick([-3, -2, -1, 1, 2, 3]);
+          return Q("Quel est l'ordre de grandeur de " + a + " + " + b + " ?", (x + y) * 100, [(x + y + 1) * 100, (x + y - 1) * 100, (x + y) * 10], "Arrondis chaque nombre à la centaine, puis additionne."); }
+      ],
+      problem: {
+        text: "Rocco le rhinocéros transporte trois chargements de bois : {a} kg, {b} kg et {c} kg. Il arrondit chaque chargement à la centaine pour estimer le poids total. Quelle est son estimation ?",
+        v: { x: [3, 7], y: [2, 6], z: [2, 5], p: [1, 4], q: [1, 4], r: [1, 4] }, let: { a: "x*100-p", b: "y*100+q", c: "z*100-r" }, unit: "kg",
+        steps: [["On arrondit {a} — {a} ≈ {s1}", "x*100"], ["On arrondit {b} — {b} ≈ {s2}", "y*100"], ["On arrondit {c} — {c} ≈ {s3}", "z*100"], ["L'estimation — {s1} + {s2} + {s3} = {s4}", "s1+s2+s3"]],
+        explain: ["On cherche la centaine la plus proche du premier chargement.", "On fait pareil pour le deuxième chargement.", "Et pour le troisième.", "On additionne les nombres arrondis : c'est facile, ce sont des centaines !"]
+      } }),
+    M({ id: "mega-ce2-parentheses", icon: "🔣", title: "Les calculs avec parenthèses", from: "CM1",
+      animal: { id: "gorille", e: "🦍", name: "Gus le gorille", hello: "Hou hou ! Je suis Gus. Pour partager mes bananes, j'écris mon calcul en une seule ligne." },
+      lesson: [
+        ["D'abord les parenthèses", "Dans quatre plus six, entre parenthèses, multiplié par trois, on calcule d'abord la parenthèse : dix. Puis dix fois trois : trente.", big("(4 + 6) × 3 = 10 × 3 = 30")],
+        ["Sans parenthèses : la multiplication d'abord", "Dans quatre plus six fois trois, on fait d'abord la multiplication : six fois trois, dix-huit. Puis quatre plus dix-huit : vingt-deux.", big("4 + 6 × 3 = 4 + 18 = 22")],
+        ["Écrire un problème en une ligne", "Trois régimes de huit bananes, et encore cinq bananes : trois fois huit plus cinq, vingt-neuf bananes.", big("3 × 8 + 5 = 24 + 5 = 29")]
+      ],
+      practice: [
+        () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 6); return Q("(" + a + " + " + b + ") × " + c + " = ?", (a + b) * c, [a + b * c, a * c + b, (a + b) * c + c], "Calcule d'abord ce qu'il y a entre les parenthèses."); },
+        () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 6); return Q(a + " + " + b + " × " + c + " = ?", a + b * c, [(a + b) * c, a + b + c, a + b * c + 1], "Sans parenthèses, on fait la multiplication en premier."); },
+        () => { const k = ri(2, 6), q = ri(4, 9), r = ri(2, 9);
+          return Q("Gus a " + k + " sacs de " + q + " noix et " + r + " noix en plus. Quel calcul donne le nombre total de noix ?", k + " × " + q + " + " + r,
+            [k + " × (" + q + " + " + r + ")", "(" + k + " + " + q + ") × " + r, k + " + " + q + " + " + r], "D'abord les sacs : " + k + " fois " + q + ". Puis on ajoute les noix en plus."); }
+      ],
+      problem: {
+        text: "Gus a {a} régimes de {b} bananes et {c} bananes en vrac. Il partage toutes ses bananes en parts égales entre {k} gorilles. Le calcul s'écrit ({a} × {b} + {c}) ÷ {k}. Combien de bananes reçoit chaque gorille ?",
+        v: { k: [3, 6], q: [4, 9], a: [2, 5], b: [4, 8] }, let: { c: "k*q-a*b" }, check: "c>=1 && c<=20", unit: "bananes",
+        steps: [["Les régimes — {a} × {b} = {s1}", "a*b"], ["Avec les bananes en vrac — {s1} + {c} = {s2}", "s1+c"], ["Le partage — {s2} ÷ {k} = {s3}", "s2/k"]],
+        explain: ["Dans la parenthèse, on commence par la multiplication : les bananes des régimes.", "On termine la parenthèse en ajoutant les bananes en vrac.", "La parenthèse est finie : on peut maintenant partager entre les gorilles."]
+      } }),
+    M({ id: "mega-ce2-fraction-quantite", icon: "🥧", title: "La fraction d'une quantité", from: "CM1",
+      animal: { id: "lama", e: "🦙", name: "Lola le lama", hello: "Bonjour, je suis Lola ! Je vends ma laine au marché, un quart par-ci, un tiers par-là." },
+      lesson: [
+        ["Un tiers de douze", "Pour prendre un tiers de douze, on partage douze en trois parts égales : chaque part vaut quatre.", groups("🧶", 3, 4) + big("1/3 de 12 = 12 ÷ 3 = 4")],
+        ["Deux tiers de douze", "Deux tiers, ce sont deux de ces parts : quatre plus quatre, huit.", big("2/3 de 12 = 2 × 4 = 8")],
+        ["La méthode", "Pour trouver trois quarts de vingt : on divise par quatre, puis on multiplie par trois. Vingt divisé par quatre, cinq. Cinq fois trois, quinze.", big("3/4 de 20 = (20 ÷ 4) × 3 = 15")]
+      ],
+      practice: [
+        () => { const n = pick([2, 3, 4, 5, 10]), p = ri(2, 10), t = n * p; return Q("Combien vaut 1/" + n + " de " + t + " ?", p, [p + 1, t - p, n], "Partage " + t + " en " + n + " parts égales."); },
+        () => { const n = pick([3, 4, 5]), k = ri(2, n - 1), p = ri(2, 9), t = n * p;
+          return Q("Combien valent " + k + "/" + n + " de " + t + " ?", k * p, [p, k * p + p, t - k * p, k * p - 1], "D'abord 1/" + n + " de " + t + ", puis multiplie par " + k + "."); },
+        () => { const n = pick([2, 3, 4]), p = ri(3, 9), t = n * p;
+          return Q("Lola a " + t + " pommes. Elle en mange 1/" + n + ". Combien lui en reste-t-il ?", t - p, [p, t, t - p - 1], "Calcule d'abord la part mangée : " + t + " ÷ " + n + ". Enlève-la ensuite."); }
+      ],
+      problem: {
+        text: "Lola le lama porte {t} kg de laine au marché. Elle vend les {k} quarts de sa laine. Combien de kilos de laine lui reste-t-il ?",
+        v: { p: [4, 15], k: [2, 3] }, let: { t: "p*4" }, unit: "kg",
+        steps: [["Un quart — {t} ÷ 4 = {s1} kg", "t/4"], ["Les {k} quarts vendus — {s1} × {k} = {s2} kg", "s1*k"], ["Ce qui reste — {t} − {s2} = {s3} kg", "t-s2"]],
+        explain: ["Un quart, c'est une part quand on partage en 4 parts égales.", "Elle vend {k} de ces parts : on multiplie un quart par {k}.", "On enlève la laine vendue de la laine de départ."]
+      } }),
+    M({ id: "mega-ce2-dixiemes", icon: "🔬", title: "Dixièmes et centièmes", from: "CM1",
+      animal: { id: "paon", e: "🦚", name: "Paco le paon", hello: "Bonjour, je suis Paco ! Je mesure mes plumes au centième de mètre près." },
+      lesson: [
+        ["Le dixième", "Une unité partagée en dix parts égales : chaque part est un dixième. On l'écrit zéro virgule un.", frac(1, 10) + big("1/10 = 0,1")],
+        ["Le centième", "Un dixième partagé en dix, c'est un centième : zéro virgule zéro un. Il faut cent centièmes pour faire une unité.", big("1 = 10 dixièmes = 100 centièmes<br>1/100 = 0,01")],
+        ["Lire un nombre à virgule", "Dans trois virgule quarante-sept : trois unités, quatre dixièmes et sept centièmes. C'est aussi trois cent quarante-sept centièmes.", ptable(["Unités", "Dixièmes", "Centièmes"], [[3, 4, 7]]) + big("3,47 = 3 + 0,4 + 0,07")]
+      ],
+      practice: [
+        () => { const u = ri(1, 9), d = ri(1, 9), c = ri(1, 9), w = pick([["dixièmes", d], ["centièmes", c], ["unités", u]]);
+          return Q("Dans " + u + "," + d + c + ", quel est le chiffre des " + w[0] + " ?", w[1], [u, d, c], "Juste après la virgule : les dixièmes. Encore après : les centièmes."); },
+        () => { const k = ri(1, 9), ten = Math.random() < 0.5;
+          return Q("Comment écrit-on " + k + "/" + (ten ? 10 : 100) + " avec une virgule ?", ten ? "0," + k : "0,0" + k, ten ? ["0,0" + k, k + ",0", "1," + k] : ["0," + k, k + ",00", "1,0" + k],
+            "Dixièmes : un chiffre après la virgule. Centièmes : deux chiffres après la virgule."); },
+        () => { const u = ri(1, 5), d = ri(0, 9), c = ri(1, 9), n = 100 * u + 10 * d + c;
+          return Q(u + "," + d + c + ", c'est combien de centièmes ?", n, [10 * u + d, u + d + c, n * 10], "Une unité, c'est cent centièmes ; un dixième, c'est dix centièmes."); }
+      ],
+      problem: {
+        text: "La queue de Paco le paon mesure {a},{b}{c} m. Celle de son petit frère mesure {e} centièmes de mètre de moins. Combien de centièmes de mètre, c'est-à-dire de centimètres, mesure la queue du petit frère ?",
+        v: { a: [1, 2], b: [1, 9], c: [1, 9], e: [15, 60] }, unit: "cm",
+        steps: [["Les mètres en centièmes — {a} × 100 = {s1}", "a*100"], ["Avec les dixièmes et les centièmes — {s1} + {b}0 + {c} = {s2}", "s1+b*10+c"], ["La queue du petit frère — {s2} − {e} = {s3}", "s2-e"]],
+        explain: ["Un mètre, c'est cent centièmes de mètre : on transforme les unités.", "Chaque dixième vaut dix centièmes, et on ajoute les centièmes. On a toute la longueur en centièmes.", "Le petit frère a {e} centièmes de moins : on les enlève."]
+      } }),
+    M({ id: "mega-ce2-romains", icon: "🏛️", title: "Les chiffres romains", from: "CM1",
+      animal: { id: "aigle", e: "🦅", name: "Altaïr l'aigle", hello: "Kiiik ! Je suis Altaïr. Du haut du ciel, je lis les nombres gravés sur les vieux monuments romains." },
+      lesson: [
+        ["Des lettres pour les nombres", "Les Romains écrivaient les nombres avec des lettres : I vaut un, V vaut cinq, X vaut dix, L vaut cinquante et C vaut cent.", ptable(["I", "V", "X", "L", "C"], [[1, 5, 10, 50, 100]])],
+        ["On ajoute", "Quand les lettres vont de la plus grande à la plus petite, on additionne : X, V, I, c'est dix plus cinq plus un, seize.", big("XVI = 10 + 5 + 1 = 16<br>XXVII = 10 + 10 + 5 + 1 + 1 = 27")],
+        ["On retire", "Une petite lettre placée juste avant une plus grande se retire : I avant V, c'est cinq moins un, quatre. I avant X, c'est neuf.", big("IV = 4 · IX = 9 · XL = 40 · XIX = 19")]
+      ],
+      practice: [
+        () => { const n = ri(4, 39); return Q("Combien vaut " + roman(n) + " ?", n, [n + 2, n - 2, n + 10], "I = 1, V = 5, X = 10. Une petite lettre avant une plus grande se retire."); },
+        () => { const n = ri(4, 38); return Q("Comment écrit-on " + n + " en chiffres romains ?", roman(n), [roman(n + 1), roman(n - 1), roman(n + 10)], "Écris d'abord les dizaines avec des X, puis les unités."); },
+        () => { const arr = distinct(4, () => ri(10, 89)), top = Math.max(...arr);
+          return Q("Quel nombre est le plus grand ?", roman(top), arr.filter((x) => x !== top).map(roman), "Traduis chaque nombre, puis compare. L vaut 50."); }
+      ],
+      problem: {
+        text: "Altaïr l'aigle survole une ville romaine. Sur une colonne, il lit {R:a}. Sur une autre, il lit {R:b}. Combien font ces deux nombres ensemble ?",
+        speech: "Altaïr l'aigle survole une ville romaine. Sur deux colonnes, il lit deux nombres écrits en chiffres romains : regarde-les bien à l'écran ! Combien font ces deux nombres ensemble ?",
+        v: { a: [12, 49], b: [11, 39] }, unit: "",
+        steps: [["On traduit {R:a} — c'est {s1}", "a"], ["On traduit {R:b} — c'est {s2}", "b"], ["La somme — {s1} + {s2} = {s3}", "s1+s2"]],
+        explain: ["On lit les lettres de gauche à droite : X vaut 10, V vaut 5, I vaut 1, L vaut 50. Une petite lettre avant une plus grande se retire.", "On traduit le deuxième nombre de la même façon.", "On additionne les deux nombres traduits."]
+      } }),
+    M({ id: "mega-ce2-tonnes", icon: "🚛", title: "Tonnes et kilogrammes", from: "CM1",
+      animal: { id: "bison", e: "🦬", name: "Basile le bison", hello: "Bonjour, je suis Basile. Je pèse presque une tonne, alors je fais attention aux ponts !" },
+      lesson: [
+        ["La tonne", "Une tonne, c'est mille kilogrammes. C'est à peu près le poids d'un gros bison… ou d'une petite voiture !", big("1 t = 1 000 kg")],
+        ["Convertir", "Trois tonnes et deux cents kilos, c'est trois mille deux cents kilogrammes.", big("3 t 200 kg = 3 000 kg + 200 kg = 3 200 kg")],
+        ["Comparer des masses", "Pour comparer deux tonnes et mille neuf cents kilos, on écrit tout en kilogrammes : deux mille kilos, c'est plus lourd.", big("2 t = 2 000 kg &gt; 1 900 kg")]
+      ],
+      practice: [
+        () => { const t = ri(2, 9); return Q(t + " t, c'est combien de kilogrammes ?", kg(1000 * t), [kg(100 * t), kg(10 * t), kg(1000 * t + 100)], "Une tonne, c'est mille kilogrammes."); },
+        () => { const t = ri(2, 6), k = ri(1, 9) * 100;
+          return Q(t + " t et " + k + " kg, c'est combien de kilogrammes ?", kg(1000 * t + k), [kg(100 * t + k), kg(1000 * t + 10 * k), kg(1000 * (t + 1) + k)], "Transforme d'abord les tonnes en kilogrammes, puis ajoute " + k + " kg."); },
+        () => { const lab = (v) => (v % 1000 === 0 ? v / 1000 + " t" : v > 1000 && Math.random() < 0.5 ? Math.floor(v / 1000) + " t " + (v % 1000) + " kg" : kg(v));
+          const arr = distinct(4, () => ri(8, 60) * 100).map((v) => [lab(v), v]), top = arr.reduce((a, b) => (b[1] > a[1] ? b : a));
+          return Q("Lequel est le plus lourd ?", top[0], arr.filter((x) => x !== top).map((x) => x[0]), "Écris toutes les masses en kilogrammes avant de comparer."); }
+      ],
+      problem: {
+        text: "Un pont supporte au plus {t} tonnes. Un camion vide pèse {c} kg. Il transporte {n} bisons de {a} kg chacun. Combien de kilos peut-on encore ajouter sans dépasser la limite du pont ?",
+        v: { t: [8, 12], cc: [25, 45], n: [3, 6], aa: [70, 95] }, let: { c: "cc*100", a: "aa*10" }, unit: "kg",
+        steps: [["Les bisons — {n} × {a} = {s1} kg", "n*a"], ["Avec le camion — {s1} + {c} = {s2} kg", "s1+c"], ["Ce qu'on peut ajouter — {t} × 1 000 − {s2} = {s3} kg", "t*1000-s2"]],
+        explain: ["Tous les bisons pèsent pareil : on multiplie.", "On ajoute le poids du camion vide.", "On écrit la limite du pont en kilogrammes, puis on calcule l'écart."]
+      } }),
+    M({ id: "mega-ce2-programmes", icon: "⚙️", title: "Les programmes de calcul", from: "CM1",
+      animal: { id: "requin", e: "🦈", name: "Rémi le requin", water: true, hello: "Salut, je suis Rémi ! J'invente des machines à calculer : on met un nombre, et hop, il en sort un autre !" },
+      lesson: [
+        ["Une machine à calculer", "Un programme de calcul, c'est une suite d'étapes. Choisis un nombre, multiplie-le par trois, puis ajoute quatre. Avec cinq : quinze, puis dix-neuf.", big("5 → × 3 → 15 → + 4 → 19")],
+        ["L'ordre compte", "Ajouter quatre puis multiplier par trois ne donne pas la même chose : cinq plus quatre, neuf ; neuf fois trois, vingt-sept.", big("5 → + 4 → 9 → × 3 → 27")],
+        ["Remonter le programme", "Le programme « multiplier par deux, puis ajouter six » donne vingt. On remonte : vingt moins six, quatorze ; quatorze divisé par deux, sept. Le nombre de départ était sept.", big("? → × 2 → + 6 → 20<br>20 − 6 = 14 · 14 ÷ 2 = 7")]
+      ],
+      practice: [
+        () => { const x = ri(2, 12), m = ri(2, 5), a = ri(1, 9); return Q("Je choisis " + x + ". Je multiplie par " + m + ", puis j'ajoute " + a + ". Quel est le résultat ?", x * m + a, [(x + a) * m, x * m, x + m + a], "Fais les étapes dans l'ordre : d'abord × " + m + ", ensuite + " + a + "."); },
+        () => { const x = ri(2, 12), m = ri(2, 5), a = ri(1, 9); return Q("Je choisis " + x + ". J'ajoute " + a + ", puis je multiplie par " + m + ". Quel est le résultat ?", (x + a) * m, [x * m + a, x + a + m, (x + a) * m + m], "Fais les étapes dans l'ordre : d'abord + " + a + ", ensuite × " + m + "."); },
+        () => { const x = ri(2, 12), m = ri(2, 5), a = ri(1, 9);
+          return Q("Je multiplie un nombre par " + m + ", puis j'ajoute " + a + ". Je trouve " + (x * m + a) + ". Quel était le nombre de départ ?", x, [x + 1, x * m, x + a], "Remonte le programme : enlève " + a + ", puis divise par " + m + "."); }
+      ],
+      problem: {
+        text: "Rémi le requin invente un programme de calcul : choisis un nombre, multiplie-le par {m}, enlève {a}, puis multiplie le résultat par 2. Rémi choisit {x}. Quel nombre trouve-t-il ?",
+        v: { x: [6, 15], m: [3, 6], a: [2, 9] }, unit: "", visual: big("{x} → × {m} → − {a} → × 2 → ?"),
+        steps: [["Je multiplie par {m} — {x} × {m} = {s1}", "x*m"], ["J'enlève {a} — {s1} − {a} = {s2}", "s1-a"], ["Je multiplie par 2 — {s2} × 2 = {s3}", "s2*2"]],
+        explain: ["Première étape du programme : on multiplie le nombre choisi.", "Deuxième étape : on enlève, au résultat qu'on vient de trouver.", "Dernière étape : on double ce nouveau résultat."]
+      } }),
+    M({ id: "mega-ce2-fois20", icon: "🌲", title: "Multiplier par 20, 30, 200…", from: "CM1",
+      animal: { id: "cerf", e: "🦌", name: "Cyprien le cerf", hello: "Bonjour, je suis Cyprien. Je compte les arbres de ma forêt, rangée par rangée." },
+      lesson: [
+        ["Multiplier par vingt", "Multiplier par vingt, c'est multiplier par deux, puis par dix. Sept fois vingt : sept fois deux, quatorze, puis cent quarante.", big("7 × 20 = 7 × 2 × 10 = 140")],
+        ["Avec trente, quarante…", "Six fois trente : six fois trois, dix-huit, puis on multiplie par dix : cent quatre-vingts.", big("6 × 30 = 18 × 10 = 180")],
+        ["Avec deux cents, trois cents…", "Quatre fois trois cents : quatre fois trois, douze, puis cent fois plus : mille deux cents.", big("4 × 300 = 12 × 100 = 1 200")]
+      ],
+      practice: [
+        () => { const a = ri(2, 9), t = ri(2, 9); return Q(a + " × " + t * 10 + " = ?", N(a * t * 10), [N(a * t), N(a * t * 100), N(a * t * 10 + 10)], "Calcule " + a + " × " + t + ", puis multiplie par 10."); },
+        () => { const a = ri(2, 9), t = ri(2, 9); return Q(a + " × " + t * 100 + " = ?", N(a * t * 100), [N(a * t * 10), N(a * t * 1000), N(a * t * 100 + 100)], "Calcule " + a + " × " + t + ", puis multiplie par 100."); },
+        () => { const a = ri(2, 9), t = ri(2, 9); return Q(a + " × ? = " + N(a * t * 10), t * 10, [t, t * 100, t * 10 + 10], "Cherche d'abord combien de fois " + a + " dans " + a * t + ", puis pense aux dizaines."); }
+      ],
+      problem: {
+        text: "Cyprien le cerf compte les arbres de sa forêt. Il y a {a} rangées de {b} chênes et {c} rangées de {d} hêtres. Combien d'arbres y a-t-il en tout ?",
+        v: { a: [3, 9], t: [2, 9], c: [2, 8], u: [2, 6] }, let: { b: "t*10", d: "u*100" }, unit: "arbres",
+        steps: [["Les chênes — {a} × {b} = {s1}", "a*b"], ["Les hêtres — {c} × {d} = {s2}", "c*d"], ["En tout — {s1} + {s2} = {s3}", "s1+s2"]],
+        explain: ["Toutes les rangées de chênes ont autant d'arbres : on multiplie par un nombre de dizaines.", "Même chose pour les hêtres, avec des centaines.", "On additionne les chênes et les hêtres."]
+      } }),
+    M({ id: "mega-ce2-diagramme", icon: "📈", title: "Lire un diagramme en barres", from: "CM1",
+      animal: { id: "ours-polaire", e: "🐻‍❄️", name: "Neige l'ourse polaire", hello: "Bonjour, je suis Neige. Je note mes pêches dans un diagramme pour ne jamais les oublier !" },
+      lesson: [
+        ["Un diagramme en barres", "Chaque barre montre une quantité. Plus la barre est haute, plus le nombre est grand. Ici, mardi est le meilleur jour de pêche.", bars([["Lun", 20], ["Mar", 35], ["Mer", 15]])],
+        ["Lire une barre", "On suit le haut de la barre jusqu'à l'axe des nombres, à gauche. Chaque trait vaut dix. La barre de mardi s'arrête entre trente et quarante, au milieu : trente-cinq.", bars([["Lun", 20], ["Mar", 35], ["Mer", 15]]) + big("mardi : 35 poissons")],
+        ["Comparer deux barres", "Pour savoir combien de poissons de plus mardi que mercredi, on soustrait : trente-cinq moins quinze, vingt.", big("35 − 15 = 20 de plus")]
+      ],
+      practice: [
+        () => { const vals = [0, 1, 2, 3].map(() => 5 * ri(1, 10)), i = ri(0, 3);
+          return Q("Combien de poissons Neige a-t-elle pêchés le " + DAYS[i] + " ?", vals[i], [vals[i] + 5, vals[i] - 5, vals[i] + 10], "Suis le haut de la barre jusqu'à l'axe des nombres. Chaque trait vaut 10.", bars(vals.map((v, j) => [DAYS[j].slice(0, 3), v]))); },
+        () => { const vals = distinct(4, () => 5 * ri(1, 10)), i = vals.indexOf(Math.max(...vals));
+          return Q("Quel jour Neige a-t-elle pêché le plus de poissons ?", DAYS[i], DAYS.slice(0, 4).filter((_, j) => j !== i), "Cherche la barre la plus haute.", bars(vals.map((v, j) => [DAYS[j].slice(0, 3), v]))); },
+        () => { const vals = distinct(4, () => 5 * ri(1, 10)), [j, i] = pickN([0, 1, 2, 3], 2).sort((p, q) => vals[p] - vals[q]);
+          return Q("Combien de poissons de plus le " + DAYS[i] + " que le " + DAYS[j] + " ?", vals[i] - vals[j], [vals[i] + vals[j], vals[i] - vals[j] + 5, vals[i]], "Lis les deux barres, puis soustrais la petite de la grande.", bars(vals.map((v, k) => [DAYS[k].slice(0, 3), v]))); }
+      ],
+      problem: {
+        text: "Neige l'ourse polaire note dans ce diagramme les poissons pêchés lundi, mardi et mercredi. Elle en mange {e}. Combien de poissons lui reste-t-il ?",
+        speech: "Neige l'ourse polaire note dans un diagramme en barres les poissons pêchés lundi, mardi et mercredi. Lis bien la hauteur de chaque barre. Elle en mange {e}. Combien de poissons lui reste-t-il ?",
+        v: { x: [2, 10], y: [2, 10], z: [2, 10], e: [10, 30] }, let: { a: "x*5", b: "y*5", c: "z*5" }, unit: "poissons",
+        visual: bars([["Lun", "{a}"], ["Mar", "{b}"], ["Mer", "{c}"]]),
+        steps: [["Lundi et mardi — {a} + {b} = {s1}", "a+b"], ["Avec mercredi — {s1} + {c} = {s2}", "s1+c"], ["Après le repas — {s2} − {e} = {s3}", "s2-e"]],
+        explain: ["On lit les barres de lundi et de mardi sur l'axe, puis on les additionne.", "On lit la barre de mercredi et on l'ajoute.", "Neige mange des poissons : on les enlève du total."]
+      } }),
+    M({ id: "mega-ce2-cercle", icon: "⭕", title: "Le cercle : rayon et diamètre", from: "CM1",
+      animal: { id: "crocodile", e: "🐊", name: "Coco le crocodile", water: true, hello: "Bonjour, je suis Coco. Je décore mon bassin avec des bouées bien rondes." },
+      lesson: [
+        ["Le centre et le rayon", "Tous les points du cercle sont à la même distance du centre. Cette distance, c'est le rayon.", circ(true) + big("le rayon va du centre jusqu'au cercle")],
+        ["Le diamètre", "Le diamètre traverse le cercle en passant par le centre. Il mesure deux rayons.", circ(true) + big("diamètre = 2 × rayon")],
+        ["Tracer au compas", "Pour tracer un cercle de trois centimètres de rayon, on écarte le compas de trois centimètres, on pique la pointe au centre et on tourne.", big("compas écarté de 3 cm → rayon 3 cm<br>diamètre 6 cm")]
+      ],
+      practice: [
+        () => { const r = ri(2, 15); return Q("Un cercle a un rayon de " + r + " cm. Combien mesure son diamètre, en cm ?", 2 * r, [r, r + 2, 4 * r], "Le diamètre mesure deux rayons."); },
+        () => { const r = ri(2, 15); return Q("Un cercle a un diamètre de " + 2 * r + " cm. Combien mesure son rayon, en cm ?", r, [2 * r, 4 * r, r + 2], "Le rayon, c'est la moitié du diamètre."); },
+        () => { const k = pick([["Le segment bleu, du centre jusqu'au cercle, s'appelle…", "Le rayon"], ["Le segment rouge, qui traverse le cercle en passant par le centre, s'appelle…", "Le diamètre"], ["Le point au milieu du cercle s'appelle…", "Le centre"]]);
+          return Q(k[0], k[1], ["Le rayon", "Le diamètre", "Le centre", "Le côté"].filter((x) => x !== k[1]), "Le centre est au milieu, le rayon va du centre au cercle, le diamètre traverse tout le cercle.", circ(false)); }
+      ],
+      problem: {
+        text: "Coco le crocodile aligne {k} bouées rondes de {r} cm de rayon, collées les unes aux autres, le long du bord de son bassin. Le bord mesure {L} cm. Quelle longueur du bord reste libre ?",
+        v: { k: [3, 6], r: [5, 12], L: [100, 180] }, unit: "cm",
+        steps: [["Le diamètre d'une bouée — {r} × 2 = {s1} cm", "r*2"], ["Toutes les bouées — {s1} × {k} = {s2} cm", "s1*k"], ["La place libre — {L} − {s2} = {s3} cm", "L-s2"]],
+        explain: ["Une bouée posée le long du bord prend la place de son diamètre : deux rayons.", "Les bouées sont collées : on multiplie par le nombre de bouées.", "On enlève la place prise par les bouées à la longueur du bord."]
+      } })
+  );
+
   const EXTRA_FACTS = {
     raton: { kind: "un raton laveur", home: "l'Amérique du Nord, où je vis dans les bois et près des villes", eats: "des fruits, des graines et de petits animaux", food: "🍇", move: "walk", cry: "Trrr !",
       fact: "Mes pattes avant sont très habiles. Je les utilise pour explorer et saisir ma nourriture." },
@@ -768,7 +1214,48 @@ window.MegaDefis = (function () {
     guepard: { kind: "un guépard", home: "la savane d'Afrique", eats: "des gazelles et des antilopes", food: "🍖", move: "gallop", cry: "Miaou… rrr !",
       fact: "Je cours jusqu'à 110 kilomètres à l'heure, aussi vite qu'une voiture sur l'autoroute ! Mais seulement pendant quelques secondes." },
     elephant: { kind: "une éléphante d'Afrique", home: "la savane et les forêts d'Afrique", eats: "de l'herbe, des branches et des fruits, 150 kilos par jour", food: "🌿", move: "walk", cry: "Pouuuu !",
-      fact: "Je suis le plus gros animal sur terre ! Ma trompe a environ 40 000 muscles, et je m'en sers pour boire, me doucher et dire bonjour." }
+      fact: "Je suis le plus gros animal sur terre ! Ma trompe a environ 40 000 muscles, et je m'en sers pour boire, me doucher et dire bonjour." },
+    // les 20 animaux des nouveaux méga défis
+    lapin: { kind: "une lapine de garenne", home: "les prairies et les lisières des bois d'Europe", eats: "de l'herbe, des feuilles et des racines", food: "🥕", move: "hop", cry: "Couic !",
+      fact: "Mes longues oreilles tournent comme des antennes pour entendre les dangers. Et mes dents de devant poussent toute ma vie !" },
+    cochon: { kind: "un cochon", home: "la ferme, où je me roule dans la boue pour me rafraîchir", eats: "des céréales, des légumes et des fruits", food: "🌽", move: "walk", cry: "Groin groin !",
+      fact: "Je suis très intelligent : je reconnais mon nom ! Mon groin sent les odeurs cachées sous la terre." },
+    escargot: { kind: "un escargot de Bourgogne", home: "les jardins et les bois humides de France", eats: "des feuilles et des plantes tendres", food: "🥬", move: "slow", cry: "Slurp…",
+      fact: "Je transporte ma maison sur mon dos : ma coquille grandit avec moi. Ma bave m'aide à glisser, même sur une lame de couteau !" },
+    poule: { kind: "une poule", home: "la basse-cour de la ferme", eats: "des graines, des vers et des restes de légumes", food: "🌾", move: "walk", cry: "Cot cot codet !",
+      fact: "Je peux pondre presque un œuf par jour. J'avale aussi de petits cailloux : ils m'aident à écraser les graines dans mon ventre." },
+    vache: { kind: "une vache", home: "les prés et les étables de la ferme", eats: "de l'herbe et du foin, plus de 50 kilos par jour", food: "🌾", move: "walk", cry: "Meuh !",
+      fact: "Mon estomac a quatre parties ! Je mâche mon herbe, je l'avale, puis je la fais remonter pour la remâcher : on dit que je rumine." },
+    mouton: { kind: "une brebis", home: "les prés et les montagnes, avec mon troupeau", eats: "de l'herbe et du foin", food: "🌿", move: "walk", cry: "Bêêê !",
+      fact: "Ma laine pousse toute l'année. Une fois par an, on me tond pour me rafraîchir, et ma laine sert à tricoter des pulls." },
+    cheval: { kind: "un cheval", home: "les prés et les écuries", eats: "de l'herbe, du foin et des carottes", food: "🥕", move: "gallop", cry: "Hiiiii !",
+      fact: "Je peux dormir debout ! Mes yeux, sur les côtés de ma tête, voient presque tout autour de moi." },
+    souris: { kind: "une souris", home: "les champs, les granges et parfois les maisons", eats: "des graines, des fruits et un peu de fromage", food: "🧀", move: "walk", cry: "Couic couic !",
+      fact: "Mes moustaches m'aident à trouver mon chemin dans le noir. Je me faufile dans un trou gros comme un crayon !" },
+    abeille: { kind: "une abeille", home: "la ruche, avec des milliers de sœurs", eats: "le nectar et le pollen des fleurs", food: "🌼", move: "fly", cry: "Bzzz !",
+      fact: "Je danse pour montrer aux autres abeilles où sont les fleurs ! Avec le nectar, nous fabriquons le miel." },
+    chat: { kind: "un chat", home: "la maison et le jardin", eats: "des croquettes et du poisson", food: "🐟", move: "walk", cry: "Miaou !",
+      fact: "Je ronronne quand je suis content. Si je tombe, je me retourne en l'air pour atterrir sur mes pattes." },
+    rhinoceros: { kind: "un rhinocéros blanc", home: "la savane d'Afrique", eats: "de l'herbe, beaucoup d'herbe", food: "🌾", move: "walk", cry: "Hmpf !",
+      fact: "Ma corne est faite de kératine, comme tes ongles ! Malgré mes deux tonnes, je peux courir à 40 kilomètres à l'heure." },
+    gorille: { kind: "un gorille des plaines", home: "les forêts tropicales d'Afrique centrale", eats: "des feuilles, des tiges et des fruits", food: "🍌", move: "walk", cry: "Hou hou !",
+      fact: "Chaque soir, je me fabrique un nid de feuilles pour dormir. Je me tape la poitrine pour impressionner les autres." },
+    lama: { kind: "un lama", home: "les montagnes des Andes, en Amérique du Sud", eats: "de l'herbe et des feuilles", food: "🌿", move: "walk", cry: "Mmmh mmmh !",
+      fact: "Ma laine épaisse me protège du froid des montagnes. Quand je suis fâché, je peux cracher !" },
+    paon: { kind: "un paon bleu", home: "les forêts de l'Inde et les grands parcs", eats: "des graines, des insectes et de petits fruits", food: "🌾", move: "walk", cry: "Léon ! Léon !",
+      fact: "Ma longue traîne a plus de cent plumes avec des « yeux » brillants. Je la déploie en éventail : on dit que je fais la roue." },
+    aigle: { kind: "un aigle royal", home: "les montagnes, où je fais mon nid en haut des falaises", eats: "des lapins, des marmottes et des oiseaux", food: "🍖", move: "fly", cry: "Kiiik !",
+      fact: "Ma vue est bien meilleure que la tienne : je repère un lapin à plus d'un kilomètre ! Mes ailes ouvertes mesurent deux mètres." },
+    bison: { kind: "un bison d'Europe", home: "les grandes forêts de Pologne", eats: "de l'herbe, des feuilles et de l'écorce", food: "🌿", move: "gallop", cry: "Mmmeuh !",
+      fact: "Je suis le plus lourd animal sauvage d'Europe : je peux peser presque une tonne ! Ma fourrure épaisse me protège de la neige." },
+    requin: { kind: "un requin-baleine", home: "les mers chaudes du monde entier", eats: "du plancton, de minuscules êtres vivants de la mer", food: "🦐", move: "swim", cry: "Glouglou !",
+      fact: "Je suis le plus grand poisson du monde, mais je suis très doux ! J'avale l'eau et je filtre le plancton." },
+    cerf: { kind: "un cerf élaphe", home: "les grandes forêts de France", eats: "de l'herbe, des feuilles et des glands", food: "🌰", move: "gallop", cry: "Brrâââme !",
+      fact: "Mes bois tombent chaque hiver et repoussent au printemps, encore plus grands ! En automne, je brame dans la forêt." },
+    "ours-polaire": { kind: "une ourse polaire", home: "la banquise de l'Arctique, tout au nord de la Terre", eats: "des phoques et des poissons", food: "🐟", move: "walk", cry: "Grrraou !",
+      fact: "Ma peau est noire sous mes poils transparents, qui paraissent blancs ! Je nage très bien dans l'eau glacée." },
+    crocodile: { kind: "un crocodile du Nil", home: "les fleuves et les lacs d'Afrique", eats: "des poissons et des animaux venus boire", food: "🐟", move: "swim", cry: "Grrr…",
+      fact: "Mes yeux et mes narines sont en haut de ma tête : je vois et je respire en restant caché sous l'eau. Mes dents repoussent toute ma vie !" }
   };
   const ALL = MEGAS.cp.concat(MEGAS.ce2);
 
@@ -900,6 +1387,39 @@ window.MegaDefis = (function () {
     lion: [T(110, 0, 0.5, "sawtooth", 0.08), T(90, 0.4, 0.7, "sawtooth", 0.07)],
     hippo: [T(150, 0, 0.18, "square", 0.06), T(130, 0.2, 0.18, "square", 0.06), T(120, 0.4, 0.3, "square", 0.05)],
     tigre: [T(140, 0, 0.35, "sawtooth", 0.07), T(220, 0.3, 0.3, "sawtooth", 0.06), T(120, 0.55, 0.5, "sawtooth", 0.06)]
+  });
+  // les 20 animaux des nouveaux méga défis : voix et cri synthétisé
+  Object.assign(VOICES, {
+    lapin: [["Eloise Online", "Charline"], 1.2, 1.3], cochon: [["Jean Online", "Henri"], 1.0, 0.95], escargot: [["Gerard Online", "Henri Online"], 0.72, 0.95],
+    poule: [["Sylvie Online", "Vivienne"], 1.18, 1.25], vache: [["Denise Online", "Ariane"], 0.85, 0.9], mouton: [["Vivienne", "Denise Online"], 1.0, 1.12],
+    cheval: [["Antoine Online", "Remy Online"], 1.1, 1.0], souris: [["Charline Online", "Eloise"], 1.3, 1.45], abeille: [["Eloise Online", "Sylvie Online"], 1.25, 1.35],
+    chat: [["Remy Online", "Antoine"], 1.05, 1.12], rhinoceros: [["Thierry Online", "Gerard Online"], 0.85, 0.78], gorille: [["Henri Online", "Jean Online"], 0.9, 0.8],
+    lama: [["Ariane Online", "Vivienne"], 0.95, 1.1], paon: [["Fabrice Online", "Antoine Online"], 1.05, 1.15], aigle: [["Antoine Online", "Fabrice"], 1.1, 1.0],
+    bison: [["Gerard Online", "Thierry"], 0.85, 0.75], requin: [["Jean Online", "Remy Online"], 1.0, 0.95], cerf: [["Henri Online", "Rémy"], 0.92, 0.88],
+    "ours-polaire": [["Denise Online", "Sylvie"], 0.9, 0.95], crocodile: [["Thierry Online", "Henri"], 0.85, 0.8]
+  });
+  try { const cast = window.GAME_CONFIG.audio.cast; ["lapin", "cochon", "escargot", "poule", "vache", "mouton", "cheval", "souris", "abeille", "chat", "rhinoceros", "gorille", "lama", "paon", "aigle", "bison", "requin", "cerf", "ours-polaire", "crocodile"].forEach((id) => { if (!cast[id]) cast[id] = castOf(id); }); } catch (e) {}
+  Object.assign(CRIES, {
+    lapin: [T(1400, 0, 0.05, "triangle", 0.04), T(1600, 0.08, 0.05, "triangle", 0.04)],
+    cochon: [T(180, 0, 0.12, "sawtooth", 0.06), T(150, 0.14, 0.12, "sawtooth", 0.06), T(200, 0.35, 0.15, "sawtooth", 0.06)],
+    escargot: [T(300, 0, 0.5, "sine", 0.05), T(260, 0.45, 0.6, "sine", 0.04)],
+    poule: [T(700, 0, 0.08, "square", 0.04), T(700, 0.12, 0.08, "square", 0.04), T(900, 0.24, 0.25, "square", 0.04)],
+    vache: [T(140, 0, 0.6, "sawtooth", 0.06), T(120, 0.5, 0.6, "sawtooth", 0.05)],
+    mouton: [T(420, 0, 0.5, "sawtooth", 0.04), T(400, 0.1, 0.4, "triangle", 0.04)],
+    cheval: [T(1100, 0, 0.1, "sawtooth", 0.04), T(950, 0.08, 0.1, "sawtooth", 0.04), T(800, 0.16, 0.1, "sawtooth", 0.04), T(650, 0.24, 0.25, "sawtooth", 0.035)],
+    souris: [T(2600, 0, 0.04), T(2900, 0.07, 0.04), T(2600, 0.14, 0.05)],
+    abeille: [T(220, 0, 0.6, "sawtooth", 0.03), T(240, 0.3, 0.5, "sawtooth", 0.03)],
+    chat: [T(600, 0, 0.15, "triangle", 0.06), T(800, 0.12, 0.2, "triangle", 0.06), T(500, 0.3, 0.3, "triangle", 0.05)],
+    rhinoceros: [T(90, 0, 0.3, "sawtooth", 0.07), T(110, 0.28, 0.2, "sawtooth", 0.06)],
+    gorille: [T(160, 0, 0.12, "square", 0.05), T(160, 0.18, 0.12, "square", 0.05), T(160, 0.36, 0.12, "square", 0.05), T(130, 0.54, 0.3, "triangle", 0.06)],
+    lama: [T(300, 0, 0.3, "triangle", 0.06), T(340, 0.3, 0.35, "triangle", 0.05)],
+    paon: [T(700, 0, 0.18, "square", 0.05), T(1000, 0.18, 0.3, "square", 0.05)],
+    aigle: [T(2000, 0, 0.12, "triangle", 0.05), T(1700, 0.12, 0.3, "triangle", 0.05)],
+    bison: [T(100, 0, 0.5, "sawtooth", 0.07), T(85, 0.45, 0.5, "sawtooth", 0.06)],
+    requin: [T(250, 0, 0.12), T(350, 0.12, 0.12), T(220, 0.26, 0.2)],
+    cerf: [T(180, 0, 0.7, "sawtooth", 0.06), T(140, 0.6, 0.8, "sawtooth", 0.05)],
+    "ours-polaire": [T(110, 0, 0.4, "sawtooth", 0.07), T(140, 0.35, 0.4, "sawtooth", 0.06)],
+    crocodile: [T(70, 0, 0.5, "sawtooth", 0.08), T(60, 0.45, 0.5, "sawtooth", 0.07)]
   });
 
   /* ---------- VRAIS CRIS D'ANIMAUX ----------

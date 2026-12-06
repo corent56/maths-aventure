@@ -380,7 +380,7 @@ apparaissent, et les animaux dorment plus souvent. Les animaux ont une ombre et 
 bas (effet de profondeur). Ils laissent des traces en bougeant : poussière, bulles, gouttes, flocons pour le manchot.
 **🔍** agrandit l'enclos en grand écran.
 
-**Voix disponibles hors ligne.** Les 96 cartes de leçon sont lues par la voix Vivienne de Microsoft Edge. Les
+**Voix disponibles hors ligne.** Les 96 cartes de leçon des 32 premiers méga défis sont lues par la voix Vivienne de Microsoft Edge. Les
 32 animaux ont chacun quatre répliques préenregistrées, avec une voix et un débit adaptés. Ces 224 MP3 se
 trouvent dans `media/audio/`. Les phrases des animaux s'affichent dans une bulle pendant qu'ils parlent.
 Les énoncés et les explications construits en cours de jeu utilisent la voix du navigateur.
@@ -403,14 +403,21 @@ parmi ceux qu'on n'a pas encore**. La carte affiche ensuite l'animal obtenu. Sau
 `state.megas = { done, zoo, won }`, où `won` = quel animal chaque méga défi a donné. Les anciennes parties sont
 reprises automatiquement.
 
-| Classe | Méga défis (16 par classe, 32 animaux à découvrir) |
+| Classe | Méga défis (26 par classe, 52 animaux à découvrir) |
 |---|---|
-| CP (notions de CE1) | fractions en parts égales · grammes et kilogrammes · angles droits · lecture de tableaux · multiplication · nombres jusqu'à 1 000 · partage · heures et minutes · addition posée avec retenue · mètre et centimètre · pair ou impair · soustraction posée · tables de 2, 5 et 10 · euros et monnaie · compléments à 100 · astuces +9, +19, −9 |
-| CE2 (notions de CM1) | fractions au-delà de 1 · périmètre · litres, centilitres et millilitres · tirages au hasard · nombres à virgule · grands nombres · aire · multiples et diviseurs · proportionnalité · division posée · fractions · kilomètres et mètres · multiplier par 10, 100, 1 000 · calculer une durée · prix à virgule · multiplication à 2 chiffres |
+| CP (notions de CE1) | fractions en parts égales · grammes et kilogrammes · angles droits · lecture de tableaux · multiplication · nombres jusqu'à 1 000 · partage · heures et minutes · addition posée avec retenue · mètre et centimètre · pair ou impair · soustraction posée · tables de 2, 5 et 10 · euros et monnaie · compléments à 100 · astuces +9, +19, −9 · doubles et moitiés · figures planes · compter de 2 en 2, de 5 en 5… · jours, semaines et mois · tables de 3 et de 4 · calculer avec les centaines · combien de plus, combien de moins · cubes et pavés · additionner trois nombres · faire des paquets : le reste |
+| CE2 (notions de CM1) | fractions au-delà de 1 · périmètre · litres, centilitres et millilitres · tirages au hasard · nombres à virgule · grands nombres · aire · multiples et diviseurs · proportionnalité · division posée · fractions · kilomètres et mètres · multiplier par 10, 100, 1 000 · calculer une durée · prix à virgule · multiplication à 2 chiffres · arrondir et estimer · calculs avec parenthèses · fraction d'une quantité · dixièmes et centièmes · chiffres romains · tonnes et kilogrammes · programmes de calcul · multiplier par 20, 30, 200… · diagramme en barres · cercle : rayon et diamètre |
 
 Les animaux : girafe, panda, kangourou, paresseux, zèbre, flamant rose, dauphin, baleine, hérisson, perroquet,
 ours, chameau, manchot, koala, écureuil, pieuvre, guépard, éléphante, tortue, grenouille, phoque, lion,
-hippopotame, tigre, raton laveur, castor, chien, coccinelle, blaireau, loup, canard et chauve-souris.
+hippopotame, tigre, raton laveur, castor, chien, coccinelle, blaireau, loup, canard, chauve-souris, lapine,
+cochon, escargot, poule, vache, brebis, cheval, souris, abeille, chat, rhinocéros, gorille, lama, paon, aigle,
+bison, requin-baleine, cerf, ourse polaire et crocodile.
+
+Les 20 derniers méga défis n'ont pas encore de voix préenregistrées : leurs leçons et leurs animaux sont lus par
+la voix du navigateur (régénération possible avec `--mega-edge`, voir plus bas). Leurs dessins (figures, cube et
+pavé, cercle, diagramme en barres) sont en SVG ou en CSS, sans image à télécharger. Dans un énoncé de problème,
+`{R:a}` écrit le nombre `a` en chiffres romains (`js/bonus.js`).
 
 Tout est dans `js/mega.js` (leçons, générateurs de questions, problèmes au format de `bonus.js`, enclos) et
 `css/mega.css`. Pour ajouter un méga défi, il suffit d'ajouter une entrée dans `MEGAS` : son animal s'ajoute au
